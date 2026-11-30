@@ -22,3 +22,4 @@
 - 2026-11-30 — Чернетка інтерактивної презентації про дрони (32 слайди, тест з переходами) — збережено, викладачка поки обрала Go Getter 4 «Fashion Time Machine».
 - 2026-11-30 — «Robots at Work: Ukraine» (Go Getter 4, Unit 2, артефакт) перенесено в .pptx для Google Slides: 48 слайдів, 10 тестових питань із переходами Correct/Try again, відповіді Quick check і True/False на окремих слайдах. Посилання на Google Slides викладачка створює сама (файл завеликий для завантаження через конектор).
 - 2026-11-30 — Обидві інтерактивні презентації (Robots at Work: Ukraine, Drones) завантажено в Google Drive викладачки як Google Slides, доступ «усі з посиланням — читач». Посилання: teaching/presentations/google-slides-links.md.
+- 2026-11-30 — Збережено 2D-котика Лінго з Drive (shared/brand/mascot/) і фони «зошит у клітинку» для серіалу граматики (teaching/presentations/assets/grammar-series/). Епізод 1 «A or AN?» чекає на файл 3D-котика.
