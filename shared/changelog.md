@@ -19,3 +19,4 @@
 - 2026-11-10 — Перенесено Macmillan Unit 10 Test: Standard (B1) у ReadyTo: 20 блоків, відповіді з answer key, фото для Speaking.
 - 2026-11-10 — Презентація-гра «Tech Talk Challenge» (Unit 10, B1): 13 слайдів, 9 раундів говоріння, нотатки для вчителя → teaching/presentations/.
 - 2026-11-10 — Презентація-гра «Fashion Time Machine» до Go Getter 4, 1.5 Teenage fashions (13 слайдів, картинки з SB). Попередню «Tech Talk Challenge» (Unit 10 B1) залишено для групи з тестом.
+- 2026-11-30 — Чернетка інтерактивної презентації про дрони (32 слайди, тест з переходами) — збережено, викладачка поки обрала Go Getter 4 «Fashion Time Machine».
