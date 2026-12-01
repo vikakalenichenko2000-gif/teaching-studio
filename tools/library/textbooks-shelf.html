@@ -1,0 +1,389 @@
+<title>Мої підручники</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a teacher's shelf — book covers in a wrapping grid, quick links below, one narrow column on phones. */
+:root{
+  --bg:#F6F2FC; --surface:#FFFFFF; --ink:#152547; --muted:#5A5F7A; --line:#E1D6F3;
+  --lilac:#E1D4F8; --accent:#7C5AA1; --olive:#C4CBA7; --olive-ink:#3E4528; --gold:#EDC35F; --danger:#B4344E;
+  --cover-1:#E1D4F8; --cover-2:#DCE2C6; --cover-3:#F6E3B0; --cover-4:#D6E4F5;
+  --display:'Playfair Display', Georgia, serif; --text:'Nunito', 'Segoe UI', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10182F; --surface:#18223F; --ink:#EEE8FA; --muted:#B4B9D3; --line:#2B3762;
+  --lilac:#3A2E5C; --accent:#C3A8F0; --olive:#4C5536; --olive-ink:#E3E8CF; --gold:#EDC35F; --danger:#FF8FA6;
+  --cover-1:#3A2E5C; --cover-2:#3B4430; --cover-3:#54452A; --cover-4:#2A3D5C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10182F; --surface:#18223F; --ink:#EEE8FA; --muted:#B4B9D3; --line:#2B3762;
+  --lilac:#3A2E5C; --accent:#C3A8F0; --olive:#4C5536; --olive-ink:#E3E8CF; --gold:#EDC35F; --danger:#FF8FA6;
+  --cover-1:#3A2E5C; --cover-2:#3B4430; --cover-3:#54452A; --cover-4:#2A3D5C; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.brand svg{width:22px;height:16px;border-radius:2px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:62ch}
+h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+button,.btn{font:inherit;font-weight:800;border-radius:12px;border:1px solid transparent;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.primary{background:var(--accent);color:var(--bg)}
+.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+.danger{background:var(--danger);color:var(--bg)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.meter{display:flex;flex-direction:column;gap:4px;min-width:220px;font-size:13px;color:var(--muted)}
+.meter .track{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter .fill{height:100%;width:0;background:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+input,select{font:inherit;font-weight:600;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.status{font-weight:700;color:var(--accent);margin:0;min-height:1.5em}
+.status.err{color:var(--danger)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.book{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cover{padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
+.cover h3{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 10px}
+.files{list-style:none;margin:0;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.file{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px;border-radius:10px}
+.file:hover{background:var(--bg)}
+.kind{font-size:11px;font-weight:800;letter-spacing:.05em;border-radius:6px;padding:3px 6px;background:var(--lilac);color:var(--ink)}
+.fname{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:14px}
+.fsize{display:block;font-weight:600;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.open{font-weight:800;color:var(--accent);text-decoration:none;white-space:nowrap}
+.open:hover{text-decoration:underline}
+.x{background:none;border:none;color:var(--muted);padding:4px 6px;font-size:13px}
+.more{background:none;border:none;color:var(--accent);padding:6px 8px;font-size:14px;align-self:flex-start}
+.bookbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 16px;margin-top:auto}
+.bookbar button{padding:8px 12px;font-size:14px}
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;background:var(--bg);font-size:14px;font-weight:700}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:8px;align-items:center}
+.empty strong{color:var(--ink);font-size:18px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.group{display:flex;flex-direction:column;gap:8px}
+.group h3{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.link{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.link a{font-weight:800;color:var(--ink);text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.link a:hover{color:var(--accent)}
+.link .host{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: no-preference){.book{transition:transform .15s ease}.book:hover{transform:translateY(-2px)}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><svg viewBox="0 0 60 44" aria-hidden="true"><rect width="60" height="44" fill="#1F3A8A"/><path d="M0 0L60 44M60 0L0 44" stroke="#fff" stroke-width="9"/><path d="M0 0L60 44M60 0L0 44" stroke="#C8102E" stroke-width="3.5"/><path d="M30 0V44M0 22H60" stroke="#fff" stroke-width="13"/><path d="M30 0V44M0 22H60" stroke="#C8102E" stroke-width="7"/></svg>lingo english school</div>
+    <h1>Мої підручники</h1>
+    <p class="lede">Підручники й матеріали до уроків завжди під рукою: натисніть «Відкрити», і файл відкриється в новій вкладці, на комп'ютері чи телефоні.</p>
+  </header>
+
+  <section class="bar" aria-label="Дії">
+    <button class="primary" id="addBookBtn" type="button" hidden>+ Додати підручник</button>
+    <div class="meter" id="meter" hidden><span id="meterText">Сховище</span><div class="track"><div class="fill" id="meterFill"></div></div></div>
+  </section>
+
+  <form class="panel" id="addForm" hidden>
+    <h2>Новий підручник</h2>
+    <div class="grid2">
+      <label for="bookTitle">Назва підручника<input id="bookTitle" required maxlength="80" placeholder="напр. Round-Up 1"></label>
+      <label for="bookGroup">Група або рівень (необов'язково)<input id="bookGroup" maxlength="60" placeholder="напр. Round-Up 1 · A1"></label>
+    </div>
+    <label for="bookFiles">Файли: PDF або фото сторінок<input id="bookFiles" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,video/mp4" multiple required></label>
+    <p class="hint">PDF понад 20 МБ розділиться на частини автоматично. Аудіо (mp3) сюди не завантажується.</p>
+    <div class="bar"><button class="primary" type="submit" id="saveBook">Завантажити</button><button class="ghost" type="button" id="cancelAdd">Скасувати</button></div>
+    <p class="status" id="formStatus" role="status"></p>
+  </form>
+
+  <section aria-labelledby="shelfTitle" style="display:flex;flex-direction:column;gap:14px">
+    <h2 id="shelfTitle">Полиця</h2>
+    <p class="status" id="shelfStatus" role="status"></p>
+    <div class="shelf" id="shelf"></div>
+    <div class="empty" id="emptyShelf"><strong>Тут поки немає підручників</strong><span>Натисніть «Додати підручник» і виберіть PDF або фото сторінок, наприклад Round-Up 1.</span></div>
+  </section>
+
+  <section aria-labelledby="linksTitle" style="display:flex;flex-direction:column;gap:14px">
+    <h2 id="linksTitle">Наші матеріали</h2>
+    <div class="links" id="links"></div>
+    <p class="hint" id="linksEmpty">Посилання на презентації та ігри з'являться тут.</p>
+    <details id="addLinkBox" hidden>
+      <summary class="btn ghost">+ Додати посилання</summary>
+      <form class="panel" id="linkForm" style="margin-top:12px">
+        <div class="grid2">
+          <label for="linkTitle">Назва<input id="linkTitle" required maxlength="80"></label>
+          <label for="linkUrl">Посилання (https://…)<input id="linkUrl" required type="url" placeholder="https://"></label>
+          <label for="linkKind">Розділ<select id="linkKind"><option>Презентації</option><option>Grammar Show</option><option>Ігри та платформи</option><option>Інше</option></select></label>
+        </div>
+        <div class="bar"><button class="primary" type="submit">Зберегти</button></div>
+        <p class="status" id="linkStatus" role="status"></p>
+      </form>
+    </details>
+  </section>
+
+  <footer>Файли зберігаються тут, у Claude, і їх бачите лише ви (та ті, кому ви відкриєте доступ). Claude теж може відкрити ці підручники, коли ви просите урок за сторінками.</footer>
+</div>
+
+<script>
+(function(){
+  const MiB = 1048576, LIMIT = 20 * MiB, TARGET = 17 * MiB;
+  const COLORS = ['var(--cover-1)','var(--cover-2)','var(--cover-3)','var(--cover-4)'];
+  const KINDS = ['Презентації','Grammar Show','Ігри та платформи','Інше'];
+  const TYPES = {pdf:'application/pdf', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png', webp:'image/webp', gif:'image/gif', mp4:'video/mp4', webm:'video/webm'};
+  const ACCEPTED = new Set(Object.values(TYPES));
+  const $ = (id) => document.getElementById(id);
+  let db = null, assets = null, books = [], links = [], openConfirm = null, expanded = new Set(), busy = false;
+
+  const fmtSize = (b) => b >= MiB ? (b / MiB).toFixed(1).replace('.', ',') + ' МБ' : Math.max(1, Math.round(b / 1024)) + ' КБ';
+  const typeOf = (f) => {
+    if (ACCEPTED.has(f.type)) return f.type;
+    const ext = (f.name.split('.').pop() || '').toLowerCase();
+    return TYPES[ext] || null;
+  };
+  const kindLabel = (t) => t === 'application/pdf' ? 'PDF' : t.startsWith('video/') ? 'ВІДЕО' : 'ФОТО';
+  const baseName = (n) => n.replace(/\.[^.]+$/, '');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const setStatus = (node, text, err) => { node.textContent = text || ''; node.classList.toggle('err', !!err); };
+  const errText = (e) => {
+    const c = e && e.code;
+    if (c === 'too_large') return 'Файл завеликий (понад 20 МБ).';
+    if (c === 'quota_or_state') return 'Сховище заповнене. Видаліть непотрібні файли й спробуйте ще раз.';
+    if (c === 'rate_limited') return 'Забагато завантажень поспіль. Зачекайте хвилину й спробуйте ще раз.';
+    if (c === 'unsupported_type') return 'Такий формат не підтримується. Підходять PDF, JPG, PNG, WEBP, MP4.';
+    if (c === 'upstream_auth') return 'Оновіть сторінку або увійдіть у Claude ще раз.';
+    return 'Не вдалося. Спробуйте ще раз трохи пізніше.';
+  };
+
+  // ---------- PDF splitting for files over 20 MB ----------
+  let pdfLibPromise = null;
+  function loadPdfLib(){
+    if (window.PDFLib) return Promise.resolve();
+    if (!pdfLibPromise) pdfLibPromise = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+      s.onload = () => res(); s.onerror = () => rej(new Error('pdf-lib'));
+      document.head.appendChild(s);
+    });
+    return pdfLibPromise;
+  }
+  async function splitPdf(file, report){
+    await loadPdfLib();
+    const src = await PDFLib.PDFDocument.load(new Uint8Array(await file.arrayBuffer()), {ignoreEncryption: true, updateMetadata: false});
+    const n = src.getPageCount(), out = [];
+    async function build(a, b){
+      report('Ділю «' + file.name + '» на частини: с. ' + (a + 1) + '–' + b + ' з ' + n + '…');
+      const d = await PDFLib.PDFDocument.create();
+      const idx = []; for (let i = a; i < b; i++) idx.push(i);
+      (await d.copyPages(src, idx)).forEach((p) => d.addPage(p));
+      const u8 = await d.save({useObjectStreams: true});
+      if (u8.length > LIMIT && b - a > 1) { const m = Math.floor((a + b) / 2); await build(a, m); await build(m, b); return; }
+      if (u8.length > LIMIT) throw {code: 'too_large'};
+      out.push({blob: new Blob([u8], {type: 'application/pdf'}), from: a + 1, to: b});
+    }
+    const parts = Math.max(2, Math.ceil(file.size / TARGET)), step = Math.ceil(n / parts);
+    for (let a = 0; a < n; a += step) await build(a, Math.min(n, a + step));
+    return out;
+  }
+
+  async function uploadFiles(fileList, report){
+    const items = [], skipped = [];
+    for (const f of fileList) {
+      const type = typeOf(f);
+      if (!type) { skipped.push(f.name); continue; }
+      if (f.size <= LIMIT) { items.push({blob: f, name: f.name, type}); continue; }
+      if (type !== 'application/pdf') { skipped.push(f.name + ' (понад 20 МБ)'); continue; }
+      try {
+        const parts = await splitPdf(f, report);
+        parts.forEach((p) => items.push({blob: p.blob, name: baseName(f.name) + ' · с. ' + p.from + '–' + p.to + '.pdf', type, pages: [p.from, p.to]}));
+      } catch (e) { skipped.push(f.name + ' (не вдалося розділити)'); }
+    }
+    const done = [];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      report('Завантажую ' + (i + 1) + ' з ' + items.length + ': ' + it.name);
+      let r;
+      try { r = await assets.upload(it.blob, {type: it.type}); }
+      catch (e) {
+        if (e && e.code === 'store_unavailable') { await new Promise((z) => setTimeout(z, 1500)); try { r = await assets.upload(it.blob, {type: it.type}); } catch (e2) { throw Object.assign(e2 || {}, {done}); } }
+        else throw Object.assign(e || {}, {done});
+      }
+      const rec = {id: r.id, name: it.name, size: r.sizeBytes, type: r.contentType};
+      if (it.pages) rec.pages = it.pages;
+      done.push(rec);
+    }
+    return {done, skipped};
+  }
+
+  // ---------- rendering ----------
+  function renderShelf(){
+    const shelf = $('shelf');
+    shelf.replaceChildren();
+    $('emptyShelf').hidden = books.length > 0;
+    books.forEach((b, i) => {
+      const card = el('article', 'book');
+      const cover = el('div', 'cover'); cover.style.background = COLORS[(b.color ?? i) % COLORS.length];
+      cover.append(el('h3', null, b.title || 'Без назви'));
+      if (b.group) cover.append(el('span', 'tag', b.group));
+      const files = Array.isArray(b.files) ? b.files : [];
+      cover.append(el('span', 'fsize', files.length + ' ' + (files.length === 1 ? 'файл' : files.length < 5 ? 'файли' : 'файлів')));
+      card.append(cover);
+      const ul = el('ul', 'files');
+      const show = expanded.has(b.id) ? files : files.slice(0, 6);
+      show.forEach((f) => {
+        const li = el('li', 'file');
+        li.append(el('span', 'kind', kindLabel(f.type || '')));
+        const nm = el('span', 'fname', f.name); nm.append(el('span', 'fsize', fmtSize(f.size || 0)));
+        li.append(nm);
+        const right = el('span');
+        const a = el('a', 'open', 'Відкрити'); a.href = '/_blob/' + f.id; a.target = '_blank'; a.rel = 'noopener';
+        right.append(a);
+        if (assets) {
+          const x = el('button', 'x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Видалити файл ' + f.name);
+          x.addEventListener('click', () => { openConfirm = {kind: 'file', book: b.id, file: f.id}; renderShelf(); });
+          right.append(x);
+        }
+        li.append(right);
+        ul.append(li);
+        if (openConfirm && openConfirm.kind === 'file' && openConfirm.file === f.id) {
+          const c = el('li', 'confirm'); c.append(el('span', null, 'Видалити цей файл назавжди?'));
+          const yes = el('button', 'danger', 'Так, видалити'); yes.type = 'button'; yes.addEventListener('click', () => removeFile(b, f));
+          const no = el('button', 'ghost', 'Скасувати'); no.type = 'button'; no.addEventListener('click', () => { openConfirm = null; renderShelf(); });
+          c.append(yes, no); ul.append(c);
+        }
+      });
+      card.append(ul);
+      if (files.length > 6) {
+        const m = el('button', 'more', expanded.has(b.id) ? 'Згорнути' : 'Показати всі (' + files.length + ')'); m.type = 'button';
+        m.addEventListener('click', () => { expanded.has(b.id) ? expanded.delete(b.id) : expanded.add(b.id); renderShelf(); });
+        card.append(m);
+      }
+      if (assets) {
+        const bar = el('div', 'bookbar');
+        const add = el('button', 'ghost', '+ Додати файли'); add.type = 'button';
+        const inp = el('input'); inp.type = 'file'; inp.multiple = true; inp.hidden = true; inp.id = 'add-' + b.id; inp.accept = 'application/pdf,image/jpeg,image/png,image/webp,video/mp4';
+        add.addEventListener('click', () => inp.click());
+        inp.addEventListener('change', () => { if (inp.files.length) addToBook(b, inp.files); });
+        const del = el('button', 'ghost', 'Видалити підручник'); del.type = 'button';
+        del.addEventListener('click', () => { openConfirm = {kind: 'book', book: b.id}; renderShelf(); });
+        bar.append(add, inp, del); card.append(bar);
+        if (openConfirm && openConfirm.kind === 'book' && openConfirm.book === b.id) {
+          const c = el('div', 'confirm'); c.append(el('span', null, 'Видалити «' + (b.title || '') + '» і всі його файли?'));
+          const yes = el('button', 'danger', 'Так, видалити'); yes.type = 'button'; yes.addEventListener('click', () => removeBook(b));
+          const no = el('button', 'ghost', 'Скасувати'); no.type = 'button'; no.addEventListener('click', () => { openConfirm = null; renderShelf(); });
+          c.append(yes, no); card.append(c);
+        }
+      }
+      shelf.append(card);
+    });
+  }
+
+  function renderLinks(){
+    const box = $('links'); box.replaceChildren();
+    $('linksEmpty').hidden = links.length > 0;
+    KINDS.forEach((k) => {
+      const items = links.filter((l) => (KINDS.includes(l.kind) ? l.kind : 'Інше') === k).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+      if (!items.length) return;
+      const g = el('div', 'group'); g.append(el('h3', null, k));
+      items.forEach((l) => {
+        const row = el('div', 'link');
+        const safe = typeof l.url === 'string' && l.url.startsWith('https://');
+        const a = el(safe ? 'a' : 'span', null, l.title || l.url || '');
+        if (safe) { a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; try { a.append(el('span', 'host', new URL(l.url).hostname.replace(/^www\./, ''))); } catch (e) {} }
+        row.append(a);
+        if (assets) {
+          const x = el('button', 'x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Прибрати посилання ' + (l.title || ''));
+          x.addEventListener('click', async () => { if (x.dataset.armed) { try { await db.doc('links/' + l.id).delete(); } catch (e) {} } else { x.dataset.armed = '1'; x.textContent = 'Прибрати?'; } });
+          row.append(x);
+        }
+        g.append(row);
+      });
+      box.append(g);
+    });
+  }
+
+  async function refreshMeter(){
+    if (!assets) return;
+    try {
+      const {usage} = await assets.list();
+      $('meter').hidden = false;
+      $('meterText').textContent = 'Сховище: ' + fmtSize(usage.bytes) + ' з ' + fmtSize(usage.maxBytes);
+      $('meterFill').style.width = Math.min(100, usage.maxBytes ? usage.bytes / usage.maxBytes * 100 : 0) + '%';
+    } catch (e) {}
+  }
+
+  // ---------- actions ----------
+  async function addToBook(b, fileList){
+    if (busy) return; busy = true;
+    const st = $('shelfStatus');
+    try {
+      const {done, skipped} = await uploadFiles(fileList, (t) => setStatus(st, t));
+      if (done.length) await db.doc('books/' + b.id).update({files: [...(b.files || []), ...done]});
+      setStatus(st, 'Додано файлів: ' + done.length + (skipped.length ? '. Пропущено: ' + skipped.join(', ') : '.'), skipped.length > 0);
+    } catch (e) {
+      if (e && e.done && e.done.length) { try { await db.doc('books/' + b.id).update({files: [...(b.files || []), ...e.done]}); } catch (_) {} }
+      setStatus(st, errText(e), true);
+    }
+    busy = false; refreshMeter();
+  }
+  async function removeFile(b, f){
+    openConfirm = null;
+    try { await assets.delete(f.id); await db.doc('books/' + b.id).update({files: (b.files || []).filter((x) => x.id !== f.id)}); }
+    catch (e) { setStatus($('shelfStatus'), errText(e), true); }
+    refreshMeter();
+  }
+  async function removeBook(b){
+    openConfirm = null;
+    try {
+      for (const f of (b.files || [])) await assets.delete(f.id);
+      await db.doc('books/' + b.id).delete();
+      setStatus($('shelfStatus'), '«' + (b.title || '') + '» видалено.');
+    } catch (e) { setStatus($('shelfStatus'), errText(e), true); }
+    refreshMeter();
+  }
+
+  $('addBookBtn').addEventListener('click', () => { $('addForm').hidden = false; $('bookTitle').focus(); });
+  $('cancelAdd').addEventListener('click', () => { $('addForm').hidden = true; setStatus($('formStatus'), ''); });
+  $('addForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (busy) return;
+    const title = $('bookTitle').value.trim(), group = $('bookGroup').value.trim(), fl = $('bookFiles').files;
+    if (!title || !fl.length) return;
+    busy = true; $('saveBook').disabled = true;
+    const st = $('formStatus');
+    let done = [], skipped = [], failed = null;
+    try { ({done, skipped} = await uploadFiles(fl, (t) => setStatus(st, t))); }
+    catch (e) { failed = e; done = (e && e.done) || []; }
+    if (done.length) {
+      try {
+        await db.collection('books').add({title, group, color: books.length % COLORS.length, createdAt: Date.now(), files: done});
+        if (!failed) { $('addForm').reset(); $('addForm').hidden = true; }
+        setStatus($('shelfStatus'), '«' + title + '» на полиці.' + (skipped.length ? ' Пропущено: ' + skipped.join(', ') : ''), skipped.length > 0);
+      } catch (e) { failed = failed || e; }
+    }
+    setStatus(st, failed ? errText(failed) : (!done.length ? 'Жоден файл не підійшов. Підходять PDF, JPG, PNG, WEBP, MP4.' : ''), !!failed || !done.length);
+    busy = false; $('saveBook').disabled = false; refreshMeter();
+  });
+  $('linkForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const title = $('linkTitle').value.trim(), url = $('linkUrl').value.trim(), kind = $('linkKind').value;
+    if (!url.startsWith('https://')) { setStatus($('linkStatus'), 'Посилання має починатися з https://', true); return; }
+    try { await db.collection('links').add({title: title || url, url, kind, order: 50}); $('linkForm').reset(); setStatus($('linkStatus'), 'Збережено.'); }
+    catch (e) { setStatus($('linkStatus'), 'Не вдалося зберегти. Спробуйте ще раз.', true); }
+  });
+
+  // ---------- start ----------
+  (async () => {
+    if (!window.claude || !window.claude.use) { setStatus($('shelfStatus'), 'Відкрийте сторінку в Claude, щоб побачити підручники.'); return; }
+    [db, assets] = await Promise.all([window.claude.use('db'), window.claude.use('assets')]);
+    if (!db) { setStatus($('shelfStatus'), 'Полиця зараз недоступна. Оновіть сторінку.', true); return; }
+    if (assets) { $('addBookBtn').hidden = false; $('addLinkBox').hidden = false; refreshMeter(); }
+    db.collection('books').onSnapshot((snap) => {
+      books = snap.docs.map((d) => Object.assign({id: d.id}, d.data())).sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'uk'));
+      renderShelf();
+    }, () => setStatus($('shelfStatus'), 'Полиця зараз недоступна. Оновіть сторінку.', true));
+    db.collection('links').onSnapshot((snap) => { links = snap.docs.map((d) => Object.assign({id: d.id}, d.data())); renderLinks(); }, () => {});
+  })();
+})();
+</script>
