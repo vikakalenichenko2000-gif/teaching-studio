@@ -8,9 +8,9 @@
 | Go Getter 4 (Pearson) | ❓ клас (A2+) | у викладачки; у хмарі — надіслані сторінки | ❓ | Unit 1, урок 1.5 Reading «Teenage fashions» (с.17): hippies, punks, skaters; Vocabulary Hairstyles; аудіо 1.24, 1.25. Урок у ReadyTo вже є (lid=1538561). |
 | Round-Up 1 (Pearson) | група Round-Up 1 (A1) | у `textbooks/` на комп'ютері викладачки; у хмарі — надіслані сторінки | ❓ | Unit 6 «There is / There are»: діалог-картинка, таблиця (affirmative/negative/interrogative), вправа 1 (circle There is/There are, аудіо 23–24). |
 
-## Полиця «Мої підручники» в Claude (з 2026-12-01)
-- Сторінка: https://claude.ai/artifact/5YUH5K3aHQZpCunVqJBXFa — закріплена в бічній панелі claude.ai викладачки. Вона завантажує туди PDF/фото підручників (PDF > 20 МБ сторінка ділить на частини «· с. N–M»).
-- Для Claude: перед тим як просити фото сторінок, прочитай полицю: `ArtifactData list` колекції `books` (назва, група, files[{id, name, pages}]) → потрібний PDF відкрий через `Artifact read` з `path` = id файлу. Нумерація «с. N–M» у частинах — це сторінки PDF, не друковані.
-- Там же колекція `links` — посилання на презентації, Grammar Show, Wordwall/ReadyTo/Baamboozle. Нові матеріали можна додавати туди (ArtifactData).
-- Джерело сторінки: `tools/library/textbooks-shelf.html`.
-
+## Полиця «Мої підручники» в Claude (головна)
+- **Справжня полиця (створена раніше в сесії «Пам'ять в Teaching Studio»):** https://claude.ai/artifact/LE8xMdWZ5Fj1C9awxJSp2j — закріплена в бічній панелі. Поділена за підручниками: Prepare 6, Round Up 1, Go Get 4, Gateway 3, Gateway 4, Beehive 3, Beehive Starter, Smart Junior 4, Anfisa (EN/UA), «Школа», «Розподілити».
+- Дані: колекція `books` (id підручника, клас, рівень, **rules** — правила стилю для кожного підручника, читати перед роботою!) і `items` (book, kind: interactive/slides/pdf/image/file/doc, title, desc, url, order, date). Нові матеріали — додавати в `items` з потрібним `book`; PDF — завантажити як asset (Artifact publish asset:true) і вказати `/_blob/<id>`.
+- Prepare 6 = рівень A2 (6 клас, учениця 12 років, любить K-pop) — НЕ B2. Round Up 1 = 3 клас, стиль «Obby Quest» (Sam, Max, Mia, Anna, Tom, робопес Pixel).
+- ⚠️ 2026-12-01 я помилково створив другу полицю https://claude.ai/artifact/5YUH5K3aHQZpCunVqJBXFa (порожня, з посиланнями) — відкріплена; видалити лише з дозволу викладачки.
+- Джерело моєї (зайвої) сторінки: `tools/library/textbooks-shelf.html`.
