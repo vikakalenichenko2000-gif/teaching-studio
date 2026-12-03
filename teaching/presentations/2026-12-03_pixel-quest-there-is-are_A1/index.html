@@ -1,0 +1,359 @@
+<title>Pixel Quest · There is</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&family=Playfair+Display:wght@800&display=swap">
+<style>
+/* One 1280x720 game stage, scaled to fit. A bright blocky "pixel world" look (sky, grass blocks, chunky shadows) for a group of 3rd-grade boys. */
+:root{--sky1:#7FD0FF;--sky2:#CDEEFF;--grass:#5BBF3A;--grass2:#3E9A24;--dirt:#9A6234;--ink:#1E2340;--muted:#55607E;--card:#FFFFFF;--line:#1E2340;
+ --yellow:#FFD23F;--purple:#7B4DFF;--red:#FF4D5E;--blue:#2F7BFF;--green:#22B455;--orange:#FF8A2B;--ok:#22B455;--bad:#FF4D5E;--soft:#EEF4FF;--page:#14182E;--white:#fff;
+ --pix:'Press Start 2P',monospace;--display:'Fredoka','Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;--logo:'Playfair Display',Georgia,serif;color-scheme:light}
+html,body{height:100%;margin:0;background:var(--page);color:var(--ink);font-family:var(--body);overflow:hidden}
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1280px;height:720px;position:relative;flex:none;border-radius:20px;overflow:hidden;transform-origin:center;color:var(--ink);
+ background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+ background:linear-gradient(#fff 0 0) 80px 60px/120px 24px no-repeat,linear-gradient(#fff 0 0) 104px 36px/72px 24px no-repeat,linear-gradient(#fff 0 0) 980px 90px/144px 24px no-repeat,linear-gradient(#fff 0 0) 1010px 66px/72px 24px no-repeat}
+#stage::after{content:"";position:absolute;left:0;right:0;bottom:62px;height:22px;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,var(--grass) 0 12px,var(--dirt) 12px),repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 44px)}
+[hidden]{display:none!important}
+button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.logo{display:flex;align-items:center;gap:9px}.logo svg{flex:none;border-radius:8px}
+.logo .w{display:flex;flex-direction:column;line-height:1}.logo b{font-family:var(--logo);font-weight:800;color:#152547}
+.logo small{font:800 9.5px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.logo.mini{position:absolute;right:26px;top:20px;z-index:5;transform:scale(.8);transform-origin:right top;background:rgba(255,255,255,.85);padding:6px 10px;border-radius:10px}
+.slide{position:absolute;inset:0 0 84px;padding:22px 40px 10px;display:none;flex-direction:column;gap:12px;z-index:2}
+.slide.on{display:flex;animation:sin .3s steps(4)}
+@keyframes sin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hd{display:flex;flex-direction:column;gap:4px;padding-right:230px}
+.tag{align-self:flex-start;font:10px/1 var(--pix);letter-spacing:.04em;color:var(--white);background:var(--purple);padding:8px 10px;box-shadow:4px 4px 0 var(--ink)}
+.t-y{background:var(--yellow);color:var(--ink)}.t-g{background:var(--green)}.t-r{background:var(--red)}.t-b{background:var(--blue)}.t-o{background:var(--orange)}
+h2{margin:4px 0 0;font:700 40px/1.08 var(--display);color:var(--ink);text-shadow:2px 2px 0 rgba(255,255,255,.7)}
+.ua{font:800 16px/1.3 var(--body);color:#2E3A5C}
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);border-radius:6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.g6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:var(--purple);color:#fff;font:11px var(--pix);box-shadow:3px 3px 0 var(--ink)}
+.hint{font:800 16px var(--body);color:#2E3A5C}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto}
+.kp{color:var(--purple)}.kr{color:var(--red)}.kg{color:var(--green)}.kb{color:var(--blue)}.ko{color:var(--orange)}
+.rev{display:inline-block;min-width:80px;padding:0 8px;cursor:pointer;user-select:none;color:transparent;background:repeating-linear-gradient(45deg,#D9E4FF 0 8px,#C3D3FF 8px 16px);border-radius:4px}
+.rev.shown{color:var(--purple);background:transparent;font-weight:900;min-width:0;animation:pop .3s}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* MC */
+.q{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;background:var(--card);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);border-radius:6px;padding:7px 12px}
+.q.hasimg{grid-template-columns:auto auto 1fr}.q.hasimg .n,.q.hasimg .qi{grid-row:span 2}
+.qt{display:block;font:800 19px/1.3 var(--body)}
+.qi{display:inline-flex;align-items:center;justify-content:center}
+.gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--muted);text-align:center;color:var(--ok);font-weight:900;padding:0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;grid-column:-2/-1}
+.opt{font:800 17px var(--body);background:var(--white);border:3px solid var(--line);border-radius:4px;padding:3px 13px;box-shadow:3px 3px 0 var(--line)}
+.opt:hover{background:#FFF6CC}
+.opt.good{background:var(--ok);color:#fff}.opt.bad{background:var(--bad);color:#fff;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q.done{background:#EFFFF3}
+.inl .q{grid-template-columns:auto 1fr auto;padding:6px 12px}.inl .opts{grid-column:auto;flex-wrap:nowrap}.inl .opt{font-size:16px;padding:3px 11px}
+.tagimg{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:92px}
+.tagimg b{font:800 12.5px var(--body);background:var(--ink);color:#fff;padding:1px 7px;white-space:nowrap;border-radius:3px}
+/* cover */
+.cover{position:absolute;inset:0 0 84px;padding:40px 60px;display:flex;flex-direction:column;justify-content:center;gap:18px;z-index:2}
+.cover h1{margin:0;font:46px/1.25 var(--pix);color:var(--ink);text-shadow:5px 5px 0 #fff}
+.cover h1 span{color:var(--purple)}
+.lead{font:800 23px/1.35 var(--body);color:#24304F;max-width:620px}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.float{position:absolute;animation:bob 2.6s steps(6) infinite alternate;z-index:1}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.blocks{position:absolute;right:60px;bottom:0;display:grid;grid-template-columns:repeat(5,72px);gap:0;z-index:1}
+.blk{width:72px;height:72px;box-sizing:border-box;border:3px solid rgba(0,0,0,.25)}
+.blk.g{background:linear-gradient(180deg,var(--grass) 0 26%,var(--dirt) 26%)}.blk.d{background:var(--dirt)}.blk.s{background:#9AA3B5}.blk.e{visibility:hidden}
+/* map */
+.map{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:16px}
+.lv{position:relative;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;background:var(--white);border:3px solid var(--line);box-shadow:6px 6px 0 var(--line);border-radius:6px}
+.lv:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--line)}
+.lv .ln{font:10px var(--pix);color:var(--muted)}.lv b{display:block;font:700 24px/1.1 var(--display);margin:6px 0 4px}.lv small{font:800 15px var(--body);color:var(--purple)}
+.lv.boss{background:#1E2340;color:#fff}.lv.boss .ln{color:var(--yellow)}.lv.boss small{color:var(--yellow)}
+.lv .ck{position:absolute;right:10px;top:10px;font:9px var(--pix);background:var(--ok);color:#fff;padding:5px 7px;display:none}
+.lv.done .ck{display:block}
+/* talk */
+.tk{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer}
+.tk .qq{font:800 21px/1.3 var(--body)}.tk .st{font:800 16px/1.3 var(--body);color:var(--purple);opacity:0;transition:.25s}
+.tk.shown .st{opacity:1}.tk .tx{display:flex;flex-direction:column;gap:6px}
+/* a/an */
+.aan{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:12px}
+.dc{position:relative;display:flex;align-items:center;gap:10px;padding:6px 10px}
+.dc .dw{font:700 22px var(--display)}.dc .gap{min-width:44px;color:var(--purple)}
+.abs{display:flex;gap:6px;margin-top:6px}
+.ab{font:12px var(--pix);min-width:52px;padding:8px 8px;background:#E7DEFF;color:var(--purple);border:3px solid var(--line);box-shadow:3px 3px 0 var(--line)}
+.ab.good{background:var(--ok);color:#fff}.ab.bad{background:var(--bad);color:#fff;animation:shake .35s}
+.dc.done{background:#EFFFF3}
+.tricky{position:absolute;right:6px;top:-12px;font:8px var(--pix);background:var(--yellow);border:2px solid var(--ink);padding:3px 5px}
+/* possessive pairs */
+.pos{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;cursor:pointer;text-align:center}
+.pos{padding:6px}.pos .p1{font:700 28px var(--display)}.pos .rev{font:700 30px var(--display);min-width:80px}.pos .pe{font:800 15px var(--body);color:var(--muted)}
+.gbox{padding:12px 18px;font:800 20px/1.55 var(--body)}.gbox .h{font:700 22px var(--display)}
+/* plural rules + cards */
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.rl{padding:12px 14px;display:flex;flex-direction:column;gap:4px;font:800 20px/1.45 var(--body)}
+.rl .h{font:11px/1.4 var(--pix);padding:6px 8px;color:#fff;align-self:flex-start;margin-bottom:4px}
+.pl{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;cursor:pointer;text-align:center}
+.pl .one{font:700 22px var(--display)}.pl .many{font:700 22px var(--display);color:transparent;background:repeating-linear-gradient(45deg,#D9E4FF 0 8px,#C3D3FF 8px 16px);min-width:90px;border-radius:4px}
+.pl.shown .many{color:var(--red);background:transparent;animation:pop .3s}
+.pl .imgs{display:flex;align-items:flex-end;height:64px}
+.pl .imgs img{transition:.3s}
+.pl.shown .imgs .x2{display:inline-block}.pl .imgs .x2{display:none;margin-left:-26px}
+.excl{position:absolute;right:6px;top:6px;font:8px var(--pix);background:var(--red);color:#fff;padding:3px 5px}
+/* boss rules */
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:700 24px var(--display)}
+.fx span{padding:8px 14px;color:#fff;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line)}
+.fx b{font-size:26px}
+.ex{display:flex;align-items:center;gap:14px;padding:10px 16px;font:800 22px/1.35 var(--body)}
+.bossbar{display:flex;align-items:center;gap:12px;background:#1E2340;color:#fff;padding:10px 16px;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);font:800 18px var(--body)}
+.bossbar b{font:10px var(--pix);color:var(--yellow)}
+/* game room scene */
+.scene{position:relative;width:600px;height:330px;overflow:hidden;border:4px solid var(--line);box-shadow:6px 6px 0 var(--line);flex:none;
+ background:linear-gradient(180deg,transparent 0 228px,#5A3A22 228px 236px,#8B5A34 236px),repeating-linear-gradient(90deg,#3B4A8C 0 30px,#34427D 30px 60px)}
+.scene .fl{position:absolute;left:0;right:0;bottom:0;height:94px;background:repeating-linear-gradient(90deg,#9A6234 0 60px,#8B5A2B 60px 64px)}
+.scene .shelf{position:absolute;left:426px;top:112px;width:166px;height:12px;background:#C58A4E;border:3px solid #5A3A22}
+.scene img{position:absolute}
+.scene .it{opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s;pointer-events:none;cursor:pointer}
+.scene .it.show{opacity:1;transform:none;pointer-events:auto}.scene.static .it.show{pointer-events:none}
+.bed2{flex:1;min-height:0;display:grid;grid-template-columns:420px 1fr;gap:22px}
+.sent{padding:12px 16px;display:flex;flex-direction:column;justify-content:space-around;gap:4px}
+.sent div{display:flex;gap:10px;align-items:center;font:800 20px/1.3 var(--body)}
+.sent .mk{flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font:10px var(--pix);background:var(--soft);border:2px solid var(--ink)}
+.sent .ok .mk{background:var(--ok);color:#fff}.sent .no .mk{background:var(--bad);color:#fff}
+.palette{display:flex;gap:8px;flex-wrap:wrap}
+.pal{display:flex;flex-direction:column;align-items:center;background:#fff;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);padding:4px 6px;width:66px}
+.pal span{font:800 12px var(--body);color:var(--muted)}.pal.bad{animation:shake .35s;background:#FFE3E6}
+.bigb{font:11px var(--pix);padding:13px 16px;background:var(--green);color:#fff;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.bigb.ghost{background:#fff;color:var(--ink)}.bigb.y{background:var(--yellow);color:var(--ink)}
+.brmsg{font:800 18px var(--body)}
+.smallroom{width:432px;height:238px;flex:none}.smallroom .scene{transform:scale(.72);transform-origin:top left}
+/* true/false */
+.tf{display:flex;align-items:center;gap:12px;padding:8px 14px}
+.tf .s{flex:1;font:800 20px/1.3 var(--body)}
+.tfb{font:10px var(--pix);padding:9px 10px;border:3px solid var(--line);background:#fff;box-shadow:3px 3px 0 var(--line)}
+.tf.ok-t .tfb.t,.tf.ok-f .tfb.f{background:var(--ok);color:#fff}
+.tf .fix{display:none;font:800 18px var(--body);color:var(--green)}.tf.ok-f .fix{display:block}
+.tfb.no{background:var(--bad)!important;color:#fff;animation:shake .35s}
+/* word builder */
+.wb{display:grid;grid-template-columns:auto 1fr 300px;gap:6px 14px;align-items:center;padding:7px 14px}
+.wbl{display:flex;gap:12px;align-items:center;min-width:0}
+.wbans{flex:none;min-width:140px;min-height:46px;box-sizing:border-box;border:3px dashed var(--muted);padding:4px 8px;display:flex;gap:6px;align-items:center}
+.wbans::after{content:attr(data-end);font:700 24px var(--display);color:var(--muted)}
+.wb.ok .wbans{border-style:solid;border-color:var(--ok);background:#EFFFF3}.wb.bad .wbans{border-color:var(--bad);animation:shake .35s}
+.wbt{flex:1;display:flex;flex-wrap:wrap;gap:7px}
+.tile{font:700 20px var(--display);background:#fff;border:3px solid var(--line);padding:2px 12px;box-shadow:3px 3px 0 var(--line)}
+.wbans .tile{background:#FFF6CC}
+.wba{display:flex;align-items:center;gap:10px;font:800 18px var(--body)}.wba .rev{flex:1;line-height:1.3}
+.wbr{width:36px;height:36px;border:2px solid var(--ink);background:#fff;font-size:18px}
+/* level done */
+.lvb{font:10px var(--pix);color:var(--ink);background:var(--yellow);padding:13px 14px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);white-space:nowrap}
+.lvb.done{background:var(--ok);color:#fff}
+.toast{position:absolute;left:50%;top:110px;transform:translateX(-50%);z-index:35;background:#1E2340;color:var(--yellow);border:3px solid #fff;padding:14px 22px;font:14px var(--pix);animation:pop .4s}
+.spk{position:absolute;z-index:30;width:12px;height:12px;pointer-events:none;animation:spk .7s steps(6) forwards}
+@keyframes spk{from{transform:translate(-50%,-50%);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)));opacity:0}}
+.score{position:absolute;right:30px;top:84px;font:12px var(--pix);background:#1E2340;color:var(--yellow);padding:10px 14px;z-index:4;border:3px solid #fff}
+.coin{padding:2px;filter:grayscale(1);opacity:.45}.coin.on{filter:none;opacity:1;animation:pop .4s}
+/* nav */
+.nav{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:8;display:flex;align-items:center;gap:10px;padding:0 18px;background:#1E2340;color:#fff}
+.nav .sec{font:9px var(--pix);color:var(--yellow);min-width:170px}
+.nb{width:42px;height:42px;background:var(--green);color:#fff;font-size:18px;border:3px solid #fff;display:flex;align-items:center;justify-content:center}
+.nb:disabled{opacity:.3}
+#cnt{font:10px var(--pix);min-width:64px;text-align:center}
+.prog{flex:1;height:14px;background:#2F3760;border:2px solid #fff}.prog i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--green) 0 10px,#7BE36A 10px 20px);transition:width .3s}
+.pill{font:9px var(--pix);padding:10px 10px;background:#fff;color:var(--ink);border:2px solid #fff}
+#ans{background:var(--yellow)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<div id="wrap"><div id="stage"></div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const FLAG=s=>`<svg width="${s}" height="${s}" viewBox="0 0 60 60" aria-hidden="true"><clipPath id="c${s}"><rect width="60" height="60" rx="9"/></clipPath><g clip-path="url(#c${s})"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="12"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="4.5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="18"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></g></svg>`;
+const LOGO=(s=40,cls='')=>`<div class="logo ${cls}">${FLAG(s)}<div class="w"><b style="font-size:${Math.round(s*.82)}px">lingo</b><small>english school</small></div></div>`;
+const IMG=(n,w,st='')=>`<img src="img/${n}.webp" alt="" style="width:${w}px;height:${w}px;${st}">`;
+const R=a=>`<span class="rev">${a}</span>`;
+const TAG=(n,t)=>`<span class="tagimg">${IMG(n,48)}<b>${t}</b></span>`;
+const SL=[];const LSTART={};let MAP=1,BOSS=0,TEST=0;
+function slide(sec,tag,tc,title,ua,body){SL.push({sec,html:`${LOGO(36,'mini')}<div class="hd"><span class="tag ${tc}">${tag}</span><h2>${title}</h2>${ua?`<div class="ua">${ua}</div>`:''}</div><div class="bd">${body}</div>`})}
+let rs=7;const rnd=()=>{rs=(rs*9301+49297)%233280;return rs/233280};
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function MC(n,q,opts,img){const ok=opts[0];return `<div class="q${img?' hasimg':''}" data-ans="${ok}"><span class="n">${n}</span>${img?`<span class="qi">${img}</span>`:''}<span class="qt">${q.replace('___','<span class="gap">&nbsp;</span>')}</span><div class="opts">${shuffle(opts).map(o=>`<button class="opt" data-ok="${o===ok?1:0}">${o}</button>`).join('')}</div></div>`}
+const LEVELS={W1:['World 1','a / an','egg'],W2:['World 2','I, you, he, she…','friends'],W3:['World 3','my, your, his…','sword'],W4:['World 4','plurals: men, teeth…','sheep'],W5:['World 5','this, these, there, their','key'],BOSS:['BOSS LEVEL','there is / there are','boss']};
+const LV=k=>{LSTART[k]=SL.length};
+const LVBTN=k=>`<button class="lvb" data-level="${k}">★ LEVEL COMPLETE</button>`;
+
+/* 1 TITLE */
+SL.push({sec:'Start',html:`<div class="blocks">${['e','e','e','e','g','e','e','g','g','d','e','g','d','d','s','g','d','s','d','d'].map(c=>`<div class="blk ${c}"></div>`).join('')}</div>
+<div class="float" style="right:250px;top:150px">${IMG('robot',150)}</div><div class="float" style="right:110px;top:70px;animation-delay:-1s">${IMG('gem',80)}</div><div class="float" style="right:440px;top:60px;animation-delay:-.6s">${IMG('trophy',80)}</div>
+<div class="cover">${LOGO(48)}<div class="chips"><span class="tag t-y">ROUND UP 1 · REVIEW</span><span class="tag t-r">NEW: THERE IS / THERE ARE</span></div>
+<h1>PIXEL<br><span>QUEST</span></h1><div class="lead">Pass 5 worlds, beat the BOSS and win the trophy! Robodog Pixel is ready. Are you?</div></div>`});
+/* 2 MAP */
+SL.push({sec:'World map',html:`${LOGO(36,'mini')}<div class="hd"><span class="tag t-b">WORLD MAP</span><h2>Choose your world!</h2><div class="ua">Світи 1–5 — повторення. BOSS LEVEL — нова тема: усі види речень з there is / there are.</div></div>
+<div class="bd"><div class="map">${Object.entries(LEVELS).map(([k,[a,b,im]])=>`<button class="lv${k==='BOSS'?' boss':''}" data-go="${k}" data-room="${k}">${IMG(im,90)}<span><span class="ln">${a}</span><b>${b}</b><small>${k==='BOSS'?'new topic!':'review'} ▶</small></span><span class="ck">DONE</span></button>`).join('')}</div>
+<div class="foot"><span class="hint">⏱ 60 хв: warming up 3 · світи 1–5 ≈ 20 · BOSS (there is / are) ≈ 27 · final test 7 · coins</span><button class="bigb y" data-goto="TEST">FINAL TEST ▶</button></div></div>`});
+/* 3 WARM UP */
+const TALK=[['joystick','What games do you like?','I like …'],['computer','Have you got a computer or a tablet?','Yes, I have. / No, I haven’t.'],['robot','Can you build a robot?','Yes, I can. / No, I can’t.'],
+['tv','Is there a TV in your room?','Yes, there is. / No, there isn’t.'],['gamepad','How many gamepads are there in your home?','There is one… / There are two…'],['pizza','What’s your favourite food?','My favourite food is …']];
+slide('Warming up','WARMING UP','t-g','Hello, gamers!','Клік на картку — питання прозвучить і з’явиться підказка. Питання 4–5 — уже про сьогоднішню тему!',
+`<div class="g3" style="flex:1;grid-template-rows:1fr 1fr">${TALK.map(([im,q,s],k)=>`<div class="card tk" data-q="${q}"><span class="n">${k+1}</span>${IMG(im,80)}<div class="tx"><div class="qq">${q}</div><div class="st">${s}</div></div></div>`).join('')}</div>`);
+/* W1 a/an */
+LV('W1');
+const AN=[['sword','sword','a'],['egg','egg','an'],['robot','robot','a'],['apple','apple','an'],['alien','alien','an'],['key','key','a'],['umbrella','umbrella','an'],['dragon','dragon','a'],['orange','orange','an'],['castle','castle','a'],['owl','owl','an'],['unicorn','unicorn','a']];
+slide('World 1 · a / an','WORLD 1','t-y','Collect the items: a or an?','a + приголосний звук (a sword), an + голосний звук a, e, i, o, u (an egg).',
+`<div class="aan">${AN.map(([im,w,a])=>`<div class="card dc" data-a="${a}" data-w="${a} ${w}">${w==='unicorn'?'<span class="tricky">TRICKY</span>':''}${IMG(im,62)}<div><div class="dw"><span class="gap">&nbsp;</span> ${w}</div><div class="abs"><button class="ab" data-v="a">a</button><button class="ab" data-v="an">an</button></div></div></div>`).join('')}</div>
+<div class="foot"><span class="hint">🦄 a unicorn: u звучить як «ю» [ju:] → <b>a</b></span>${LVBTN('W1')}</div>`);
+/* W2 pronouns */
+LV('W2');
+const PR=[[TAG('boy','Max'),'Max → ___ is a gamer.',['He','She','It']],[TAG('girl','Mia'),'Mia → ___ is in the game.',['She','He','They']],[TAG('robot','Pixel'),'the robodog → ___ is fast.',['It','He','They']],[TAG('friends','Sam & Tom'),'Sam and Tom → ___ are friends.',['They','We','He']],
+[TAG('heartg','Max & I'),'Max and I → ___ are a team.',['We','They','You']],[TAG('zombie','zombies'),'the zombies → ___ are green.',['They','It','We']],[TAG('girl','Anna'),'Anna → ___ has got a sword.',['She','He','It']],[TAG('gamepad','you'),'“Are you ready?” — “Yes, ___ am!”',['I','you','he']]];
+slide('World 2 · pronouns','WORLD 2','t-g','Who is in the game?','Замініть ім’я на займенник: I · you · he · she · it · we · they.',
+`<div class="g2" style="gap:10px 16px">${PR.map((x,i)=>MC(i+1,x[1],x[2],x[0])).join('')}</div><div class="foot"><span class="hint">💡 одна людина · кілька людей · тварина чи річ?</span>${LVBTN('W2')}</div>`);
+/* W3 possessives */
+LV('W3');
+const POS=[['I','my','gamepad','my gamepad'],['you','your','sword','your sword'],['he','his','shield','his shield'],['she','her','key','her key'],['it','its','bomb','its bomb'],['we','our','castle','our castle'],['they','their','chest','their chest']];
+const WH=[[TAG('sword','Max'),'Max’s sword → It’s ___ sword.',['his','her','its']],[TAG('key','Mia'),'Mia’s key → It’s ___ key.',['her','his','their']],[TAG('chest','Sam & Tom'),'Sam and Tom’s chest → It’s ___ chest.',['their','there','our']],
+[TAG('robot','Pixel'),'the robodog’s ball → It’s ___ ball.',['its','it’s','it']],[TAG('castle','Max & I'),'Max and I: “It’s ___ castle!”',['our','we','their']],[TAG('gamepad','I'),'I: “It’s ___ gamepad!”',['my','me','I']]];
+slide('World 3 · my, your…','WORLD 3','t-o','my, your, his, her…','Скажіть пару, потім клікніть: I → my, you → your …',
+`<div class="g6" style="grid-template-columns:repeat(7,1fr)">${POS.map(([p,m,im,e])=>`<div class="card pos" data-say="${p}, ${m}"><span class="p1">${p} →</span>${R(m)}${IMG(im,42)}</div>`).join('')}</div>
+<div class="g2" style="gap:10px 16px">${WH.map((x,i)=>MC(i+1,x[1],x[2],x[0])).join('')}</div><div class="foot"><span class="hint">⚠️ <b>their</b> = їхній · <b>there</b> = там · <b>its</b> = його / її (тварини, речі)</span>${LVBTN('W3')}</div>`);
+/* W4 plurals */
+LV('W4');
+const PLR=[['+ s','var(--blue)','a sword → swords<br>a key → keys'],['+ es','var(--green)','-s, -x, -sh, -ch:<br>a bus → buses<br>a box → boxes<br>a watch → watches'],['y → ies','var(--orange)','a baby → babies<br>a city → cities<br>(але a toy → toys)'],['f → ves','var(--purple)','a knife → knives<br>a wolf → wolves<br>a leaf → leaves'],['EXCEPTIONS','var(--red)','man → men · woman → women<br>child → children<br>foot → feet · tooth → teeth<br>mouse → mice<br>sheep → sheep · fish → fish']];
+slide('World 4 · plurals','WORLD 4','t-r','One → many: plural nouns','Правила множини. Винятки треба знати напам’ять!',
+`<div class="rules" style="flex:1">${PLR.map(([h,c,t])=>`<div class="card rl"><span class="h" style="background:${c}">${h}</span>${t}</div>`).join('')}</div>
+<div class="card gbox" style="display:flex;align-items:center;gap:16px">${IMG('sheep',64)}<span>🧠 <b class="kr">One</b> sheep, <b class="kr">two</b> sheep! · <b class="kr">One</b> fish, <b class="kr">three</b> fish! · <b>One child</b>, <b>two children</b>.</span>${IMG('fish',64)}</div>`);
+const PC=[['man','man','men',1],['woman','woman','women',1],['child','child','children',1],['foot','foot','feet',1],['tooth','tooth','teeth',1],['mouse','mouse','mice',1],['sheep','sheep','sheep',1],['fish','fish','fish',1],['bus','bus','buses',0],['baby','baby','babies',0],['knife','knife','knives',0],['wolf','wolf','wolves',0]];
+slide('World 4 · plurals','WORLD 4','t-r','Make it many!','Скажіть множину, потім клікніть на картку. Червоний значок = виняток.',
+`<div class="g6" style="flex:1;grid-template-rows:1fr 1fr">${PC.map(([im,o,m,x])=>`<div class="card pl" data-say="one ${o}, two ${m}" style="position:relative">${x?'<span class="excl">!</span>':''}<span class="imgs">${IMG(im,60)}${IMG(im,60,'').replace('<img','<img class="x2"')}</span><span class="one">one ${o}</span><span class="many">two ${m}</span></div>`).join('')}</div>
+<div class="foot"><span class="hint">🎮 Гра: вчитель називає слово — хто швидше скаже множину?</span>${LVBTN('W4')}</div>`);
+/* W5 this / these / there / their */
+LV('W5');
+const TT=[['___ is my sword. (тут, одне)',['This','These','There']],['___ are my gamepads. (тут, багато)',['These','This','Their']],['___ is a dragon in the castle.',['There','This','Their']],['Sam and Tom? ___ robot is fast.',['Their','There','These']],
+['Look! ___ are three keys on the table.',['There','Their','This']],['___ apple is red. (тут, одне)',['This','These','There']],['___ are two zombies in the game.',['There','These','Their']],['Max and Mia love ___ dog.',['their','there','these']]];
+slide('World 5 · this, these…','WORLD 5','t-b','this · these · there · their','Не плутаємо! Подивіться на підказки й оберіть слово.',
+`<div class="g4"><div class="card gbox"><span class="h kb">this is</span><br>це (одне, тут)</div><div class="card gbox"><span class="h kg">these are</span><br>це (багато, тут)</div><div class="card gbox"><span class="h kr">there is / are</span><br>є (десь)</div><div class="card gbox"><span class="h kp">their</span><br>їхній · t<b>HERE</b> = HERE</div></div>
+<div class="g2 inl" style="gap:9px 16px">${TT.map((x,i)=>MC(i+1,x[0],x[1])).join('')}</div><div class="foot"><span class="hint">⚠️ there ≠ their: однаково звучать, різне значення!</span>${LVBTN('W5')}</div>`);
+
+/* ===== BOSS LEVEL: there is / there are ===== */
+LV('BOSS');BOSS=SL.length;
+SL.push({sec:'BOSS · new topic',html:`<div class="blocks">${['e','e','e','e','g','e','e','g','g','d','e','g','d','d','s','g','d','s','d','d'].map(c=>`<div class="blk ${c}"></div>`).join('')}</div>
+<div class="float" style="right:230px;top:110px">${IMG('boss',190)}</div><div class="float" style="right:90px;top:80px;animation-delay:-1s">${IMG('fire',80)}</div>
+<div class="cover"><span class="tag t-r">NEW TOPIC</span><h1>BOSS<br><span>LEVEL</span></h1><div class="lead">To beat the BOSS, learn all the sentences with <b class="kr">there is</b> and <b class="kr">there are</b>: + , − , ? and short answers.</div></div>`});
+slide('BOSS · rule 1','BOSS · RULE 1 (+)','t-r','There is… / There are…','Ми кажемо, що десь щось є. Одне → there is, багато → there are.',
+`<div class="fx"><span style="background:var(--red)">There is</span><b>+</b><span style="background:var(--blue)">a / an + ONE</span><b>=</b><span style="background:var(--green)">There’s</span></div>
+<div class="card ex">${IMG('dragon',64)}<span><b class="kr">There is</b> a dragon in the castle. · <b class="kr">There’s</b> an egg.</span></div>
+<div class="fx"><span style="background:var(--red)">There are</span><b>+</b><span style="background:var(--blue)">MANY (plural)</span></div>
+<div class="card ex">${IMG('zombie',58)}${IMG('zombie',58,'margin-left:-30px')}<span><b class="kr">There are</b> two zombies. · <b class="kr">There are</b> three keys. · <b class="kr">There are</b> five men.</span></div>
+<div class="bossbar"><b>TIP</b> Спершу місце — потім there is? <span class="kp">There is a chest <u>on the table</u>.</span> Місце можна ставити в кінці.</div>`);
+slide('BOSS · rule 2','BOSS · RULE 2 (−)','t-r','There isn’t… / There aren’t any…','Заперечення: not. З багатьма — any.',
+`<div class="fx"><span style="background:var(--red)">There isn’t</span><b>+</b><span style="background:var(--blue)">a / an + ONE</span></div>
+<div class="card ex">${IMG('computer',62)}<span><b class="kr">There isn’t</b> a computer in my room. (= There is not)</span></div>
+<div class="fx"><span style="background:var(--red)">There aren’t any</span><b>+</b><span style="background:var(--blue)">MANY (plural)</span></div>
+<div class="card ex">${IMG('book',62)}<span><b class="kr">There aren’t any</b> books in the game room. (= There are not any)</span></div>
+<div class="bossbar"><b>TIP</b> isn’t = is not · aren’t = are not · any ставимо тільки з множиною</div>`);
+slide('BOSS · rule 3','BOSS · RULE 3 (?)','t-r','Is there…? Are there any…? How many…?','Питання: is / are стрибає на початок!',
+`<div class="g2" style="flex:1">
+<div class="card gbox"><span class="h kr">Is there</span> a TV? <br>✔ Yes, there <b class="kg">is</b>. <br>✘ No, there <b class="kr">isn’t</b>.<br><br><span class="h kr">Are there any</span> robots?<br>✔ Yes, there <b class="kg">are</b>.<br>✘ No, there <b class="kr">aren’t</b>.</div>
+<div class="card gbox"><span class="h kb">How many</span> gamepads <b class="kb">are there</b>?<br>— There <b class="kg">are</b> three gamepads.<br>— There <b class="kg">is</b> one gamepad.<br><br>⚠️ Коротка відповідь — без скорочення в «так»:<br>✔ Yes, there is. <s style="color:var(--bad)">Yes, there’s.</s></div></div>
+<div class="bossbar"><b>MAGIC</b> There is a TV. → <span style="color:var(--yellow)">Is there</span> a TV? &nbsp;·&nbsp; There are robots. → <span style="color:var(--yellow)">Are there</span> any robots?</div>`);
+/* game room */
+const BR={tv:[[226,110,130]],gamepad:[[236,262,50],[300,268,50],[364,262,50],[428,268,50]],robot:[[20,140,92],[100,140,92],[170,150,82]],trophy:[[436,42,72],[506,48,66]],pizza:[[490,262,62]],cat:[[30,246,76]],computer:[[400,148,96]],book:[[520,64,50],[556,64,50]]};
+const BR_T={tv:1,gamepad:3,robot:2,trophy:1,pizza:1,cat:1,computer:0,book:0};
+const BR_N={tv:'TV',gamepad:'gamepad',robot:'robot',trophy:'trophy',pizza:'pizza',cat:'cat',computer:'computer',book:'book'};
+const BR_S=[['There is a big TV.','tv'],['There are three gamepads on the floor.','gamepad'],['There are two robots next to the window.','robot'],['There is a trophy on the shelf.','trophy'],['There is a pizza on the floor.','pizza'],['There is a cat.','cat'],['There isn’t a computer.','computer'],['There aren’t any books.','book']];
+const ORD=['book','trophy','tv','computer','robot','cat','gamepad','pizza'];
+const SCENE=(id,state,stat)=>`<div class="scene${stat?' static':''}" id="${id}"><div class="fl"></div><div class="shelf"></div>${IMG('window',96,'left:34px;top:26px')}
+${ORD.map(t=>BR[t].map(([x,y,w],s)=>`<img src="img/${t}.webp" alt="${BR_N[t]}" class="it${state&&s<(state[t]||0)?' show':''}" data-t="${t}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px">`).join('')).join('')}</div>`;
+slide('BOSS · build','BOSS · BUILD IT','t-r','Build the game room!','Прочитайте речення і поставте речі в кімнату (скільки треба — стільки кліків). Клік на річ у кімнаті прибирає її.',
+`<div class="bed2"><div class="card sent" id="brs">${BR_S.map(([s,t],i)=>`<div data-t="${t}"><span class="mk">${i+1}</span><span>${s}</span></div>`).join('')}</div>
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0">${SCENE('br')}
+<div class="palette">${Object.keys(BR_N).map(t=>`<button class="pal" data-add="${t}">${IMG(t,40)}<span>${BR_N[t]}</span></button>`).join('')}</div>
+<div style="display:flex;gap:12px;align-items:center"><button class="bigb" id="brCheck">✓ CHECK</button><button class="bigb ghost" id="brClear">↺ CLEAR</button><span class="brmsg" id="brMsg"></span></div></div></div>`);
+const BQ=[['There ___ a big TV.',['is','are','am']],['There ___ three gamepads.',['are','is','isn’t']],['___ there a computer? — No, there isn’t.',['Is','Are','Am']],['Are there any robots? — ___',['Yes, there are.','Yes, there is.','No, there aren’t.']],
+['Is there a cat? — ___',['Yes, there is.','Yes, there’s.','No, there isn’t.']],['There ___ any books.',['aren’t','isn’t','not']],['How many robots ___ there? — Two.',['are','is','have']],['There ___ a trophy on the shelf.',['is','are','be']]];
+slide('BOSS · questions','BOSS · HIT 1','t-r','Look at the game room','Подивіться на кімнату й оберіть правильну відповідь.',
+`<div class="bed2" style="grid-template-columns:432px 1fr"><div style="display:flex;flex-direction:column;gap:12px"><div class="smallroom">${SCENE('br2',BR_T,true)}</div>
+<div class="card gbox" style="font-size:17px">+ There is / There are<br>− There isn’t / There aren’t any<br>? Is there…? / Are there any…?</div></div>
+<div class="inl" style="display:flex;flex-direction:column;gap:7px;min-width:0">${BQ.map((x,i)=>MC(i+1,x[0],x[1])).join('')}</div></div>`);
+const TF=[['There are two robots.','t',''],['There is a computer.','f','There isn’t a computer.'],['There are four gamepads.','f','There are three gamepads.'],['There is a pizza on the floor.','t',''],['There are some books on the shelf.','f','There aren’t any books.'],['There isn’t a dog.','t','']];
+slide('BOSS · true / false','BOSS · HIT 2','t-r','True or false?','Подивіться на кімнату. Неправда? Скажіть правильне речення!',
+`<div class="bed2" style="grid-template-columns:432px 1fr"><div class="smallroom">${SCENE('br3',BR_T,true)}</div>
+<div style="display:flex;flex-direction:column;gap:8px">${TF.map(([s,a,f],i)=>`<div class="card tf" data-a="${a}"><span class="n">${i+1}</span><div class="s">${s}<div class="fix">✔ ${f}</div></div><button class="tfb t">TRUE</button><button class="tfb f">FALSE</button></div>`).join('')}</div></div>`);
+const WB=[['Is there a dragon in the castle','?','Yes, there is. / No, there isn’t.'],['Are there any zombies in the game','?','Yes, there are. / No, there aren’t.'],['How many keys are there','?','There are … keys.'],['There isn’t a computer in my room','.','(− речення)'],['There aren’t any books on the shelf','.','(− речення)']];
+const WBS=WB.map(([t,e,a],i)=>{const w=t.split(' ');let s=shuffle(w),g=0;while(s.join(' ')===t&&g++<9)s=shuffle(w);
+return `<div class="card wb" data-t="${t}"><span class="n">${i+1}</span><div class="wbl"><div class="wbans" data-end="${e}"></div><div class="wbt">${s.map(x=>`<button class="tile">${x}</button>`).join('')}</div></div><div class="wba"><button class="wbr" aria-label="Start again">↺</button>${R(a)}</div></div>`}).join('');
+slide('BOSS · word order','BOSS · HIT 3','t-r','Make the sentences!','Натискайте слова по порядку. Потім дайте відповідь на питання.',`<div style="display:flex;flex-direction:column;gap:11px">${WBS}</div>`);
+const SP=[['tv','Is there a TV in your room?'],['robot','Are there any toys on your bed?'],['book','How many books are there in your school bag?'],['chair','How many chairs are there in our classroom?'],['window','Is there a window next to your desk?'],['cat','Is there a pet in your home?']];
+slide('BOSS · speaking','BOSS · FINAL HIT','t-r','Ask your friend!','Працюйте в парах: питання — коротка відповідь — повне речення.',
+`<div class="g2" style="flex:1;grid-template-rows:repeat(3,1fr)">${SP.map(([im,q],i)=>`<div class="card tk" data-q="${q}"><span class="n">${i+1}</span>${IMG(im,62)}<div class="tx"><div class="qq">${q}</div><div class="st">Yes, there is / are. · No, there isn’t / aren’t. · There are …</div></div></div>`).join('')}</div>
+<div class="foot"><span class="hint">🏆 Бос переможений, коли кожен поставив і відповів на 2 питання!</span>${LVBTN('BOSS')}</div>`);
+/* FINAL TEST */
+TEST=SL.length;
+const FT=[['I’ve got ___ apple.',['an','a','two']],['Max and Tom? ___ are my friends.',['They','We','He']],['Mia has got a key. It’s ___ key.',['her','his','their']],['one tooth → two ___',['teeth','tooths','teeths']],['one child → three ___',['children','childs','childrens']],
+['___ are my gamepads. (тут, багато)',['These','This','There']],['There ___ a robot in the game.',['is','are','am']],['There ___ five sheep.',['are','is','isn’t']],['___ there any zombies? — No, there aren’t.',['Are','Is','Have']],['Is there a dragon? — Yes, ___ .',['there is','there are','it is']]];
+slide('Final test','FINAL TEST · 7 MIN','t-y','Final test: get the trophy!','10 питань. Рахуємо відповіді з першої спроби.',
+`<div class="score" id="score">SCORE 0/10</div><div class="g2 test" style="gap:8px 16px">${FT.map((x,i)=>MC(i+1,x[0],x[1])).join('')}</div>`);
+SL.push({sec:'Finish',html:`${LOGO(36,'mini')}<div class="blocks">${['e','e','e','e','g','e','e','g','g','d','e','g','d','d','s','g','d','s','d','d'].map(c=>`<div class="blk ${c}"></div>`).join('')}</div>
+<div class="float" style="right:240px;top:120px">${IMG('trophy',190)}</div>
+<div class="cover"><span class="tag t-g">QUEST COMPLETE</span><h1>YOU<br><span>WIN!</span></h1><div class="lead">You beat the BOSS: there is / there are. Great job, gamers!</div>
+<div class="hint">Lingo Coins — клік, щоб видати (до 5):</div><div style="display:flex;gap:8px">${[1,2,3,4,5].map(i=>`<button class="coin" aria-label="Lingo Coin ${i}">${IMG('coin',58)}</button>`).join('')}</div></div>`});
+
+/* ---------- build + engine ---------- */
+const st=$('#stage');
+st.insertAdjacentHTML('beforeend',SL.map((s,i)=>`<section class="slide" data-i="${i}">${s.html}</section>`).join('')+
+`<nav class="nav"><span class="sec" id="sec"></span><button class="nb" id="prev" aria-label="Previous slide">◀</button><span id="cnt"></span><button class="nb" id="next" aria-label="Next slide">▶</button><div class="prog"><i id="pg"></i></div><span class="pill" id="xp">XP 0</span><button class="pill" id="home">MAP</button><button class="pill" id="ans">ANSWERS</button><button class="pill" id="fs" aria-label="Full screen">⛶</button></nav>`);
+const sl=$$('.slide',st);let cur=0,xp=0,score=0;const done=new Set();
+function go(n){cur=Math.max(0,Math.min(sl.length-1,n));sl.forEach((s,i)=>s.classList.toggle('on',i===cur));$('#cnt').textContent=(cur+1)+'/'+sl.length;$('#sec').textContent=SL[cur].sec;
+ $('#pg').style.width=((cur+1)/sl.length*100)+'%';$('#prev').disabled=cur===0;$('#next').disabled=cur===sl.length-1;try{speechSynthesis.cancel()}catch(e){}try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+function fit(){const g=parseFloat(getComputedStyle(document.body).paddingLeft)||16;st.style.transform=`scale(${Math.max(.1,Math.min((innerWidth-2*g)/1280,(innerHeight-12)/720))})`}
+addEventListener('resize',fit);fit();
+let ac;function tone(f,d,type='square',delay=0,vol=.06){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+delay;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const yay=()=>{tone(523,.08);tone(784,.08,'square',.08);tone(1047,.14,'square',.16)},boo=()=>tone(140,.25,'sawtooth',0,.05),fanfare=()=>{[523,659,784,1047,1319].forEach((f,i)=>tone(f,.14,'square',i*.1))};
+let VO=null;function pickV(){try{const vs=speechSynthesis.getVoices();for(const n of ['Google UK English','Daniel','Arthur','Libby','Sonia','Ryan','Google US English','Samantha','Aria','Guy']){const v=vs.find(v=>v.name.includes(n)&&/^en/i.test(v.lang));if(v)return v}return vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){return null}}
+try{speechSynthesis.onvoiceschanged=()=>{VO=pickV()}}catch(e){}
+function say(t){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/→/g,',').replace(/\//g,' or ').replace(/\(.*?\)/g,''));VO=VO||pickV();if(VO)u.voice=VO;u.lang=VO?VO.lang:'en-GB';u.rate=.88;s.speak(u)}catch(e){}}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(el){if(RM||!el)return;const sr=st.getBoundingClientRect(),r=el.getBoundingClientRect(),k=sr.width/1280;const cx=(r.left+r.width/2-sr.left)/k,cy=(r.top+r.height/2-sr.top)/k;
+ for(let i=0;i<8;i++){const s=document.createElement('span');s.className='spk';s.style.background=['#FFD23F','#22B455','#7B4DFF','#FF4D5E'][i%4];const a=i/8*6.283,d=46+Math.random()*30;s.style.left=cx+'px';s.style.top=cy+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');st.appendChild(s);setTimeout(()=>s.remove(),750)}}
+function addxp(n){xp+=n||10;$('#xp').textContent='XP '+xp}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;st.appendChild(d);setTimeout(()=>d.remove(),2000)}
+function upd(){$$('[data-room]',st).forEach(r=>r.classList.toggle('done',done.has(r.dataset.room)));$$('.lvb',st).forEach(b=>b.classList.toggle('done',done.has(b.dataset.level)))}
+function fillQ(q){const g=$('.gap',q);if(g)g.textContent=q.dataset.ans;q.classList.add('done');$$('.opt',q).forEach(o=>{if(o.dataset.ok==='1')o.classList.add('good')})}
+function brCount(sc){const c={};Object.keys(BR_T).forEach(t=>c[t]=$$(`.it.show[data-t="${t}"]`,sc).length);return c}
+function brCheck(){const c=brCount($('#br'));let all=true;$$('#brs > div').forEach(d=>{const ok=c[d.dataset.t]===BR_T[d.dataset.t];d.classList.toggle('ok',ok);d.classList.toggle('no',!ok);$('.mk',d).textContent=ok?'✓':'✗';if(!ok)all=false});
+ $('#brMsg').textContent=all?'PERFECT! Room complete! 🏆':'Look at the ✗ sentences and try again.';if(all){yay();burst($('#brCheck'));addxp(30)}else boo()}
+function brSet(state){const sc=$('#br');$$('.it',sc).forEach(i=>i.classList.remove('show'));if(state)Object.keys(BR).forEach(t=>$$(`.it[data-t="${t}"]`,sc).slice(0,state[t]||0).forEach(i=>i.classList.add('show')));
+ $$('#brs > div').forEach((d,i)=>{d.classList.remove('ok','no');$('.mk',d).textContent=i+1});$('#brMsg').textContent=''}
+function wbReset(wb){wb.classList.remove('ok','bad');const t=$('.wbt',wb);$$('.wbans .tile',wb).forEach(x=>t.appendChild(x))}
+function wbCheck(wb){if($$('.wbt .tile',wb).length)return;const words=$$('.wbans .tile',wb).map(t=>t.textContent).join(' ');
+ if(words===wb.dataset.t){wb.classList.add('ok');$('.rev',wb).classList.add('shown');yay();burst($('.wbans',wb));addxp();say(words)}else{wb.classList.add('bad');boo();setTimeout(()=>wbReset(wb),700)}}
+function wbFill(wb){wbReset(wb);const t=$('.wbt',wb),a=$('.wbans',wb);wb.dataset.t.split(' ').forEach(w=>{const x=$$('.tile',t).find(x=>x.textContent===w);if(x)a.appendChild(x)});wb.classList.add('ok');$('.rev',wb).classList.add('shown')}
+function dcOn(c){c.classList.add('done');$('.gap',c).textContent=c.dataset.a;$$('.ab',c).forEach(b=>b.classList.toggle('good',b.dataset.v===c.dataset.a))}
+st.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#next'))return go(cur+1);if(t.closest('#prev'))return go(cur-1);if(t.closest('#home'))return go(MAP);if(t.closest('#ans'))return showAll();
+ if(t.closest('#fs')){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}return}
+ const lvb=t.closest('.lvb');if(lvb){done.add(lvb.dataset.level);upd();fanfare();addxp(50);burst(lvb);toast(lvb.dataset.level==='BOSS'?'BOSS DEFEATED! +50 XP':'LEVEL COMPLETE! +50 XP');return}
+ const lv=t.closest('[data-go]');if(lv)return go(LSTART[lv.dataset.go]);const gt=t.closest('[data-goto]');if(gt)return go(TEST);
+ const coin=t.closest('.coin');if(coin){coin.classList.toggle('on');if(coin.classList.contains('on')){tone(988,.12);burst(coin)}return}
+ const ab=t.closest('.ab');if(ab){const c=ab.closest('.dc');if(c.classList.contains('done'))return;if(ab.dataset.v===c.dataset.a){yay();burst(c);addxp();say(c.dataset.w);dcOn(c)}else{boo();ab.classList.remove('bad');void ab.offsetWidth;ab.classList.add('bad')}return}
+ const pal=t.closest('.pal');if(pal){const f=$$(`#br .it[data-t="${pal.dataset.add}"]:not(.show)`)[0];if(f){f.classList.add('show');tone(700,.06)}else{pal.classList.remove('bad');void pal.offsetWidth;pal.classList.add('bad');boo()}return}
+ const it=t.closest('#br .it');if(it){it.classList.remove('show');tone(400,.06);return}
+ if(t.closest('#brCheck'))return brCheck();if(t.closest('#brClear'))return brSet(null);
+ const tile=t.closest('.tile');if(tile){const wb=tile.closest('.wb');if(wb.classList.contains('ok'))return;const inA=tile.parentElement.classList.contains('wbans');(inA?$('.wbt',wb):$('.wbans',wb)).appendChild(tile);tone(inA?420:620,.05);if(!inA)wbCheck(wb);return}
+ const wbr=t.closest('.wbr');if(wbr){const wb=wbr.closest('.wb');wbReset(wb);$('.rev',wb).classList.remove('shown');return}
+ const tfb=t.closest('.tfb');if(tfb){const c=tfb.closest('.tf'),a=tfb.classList.contains('t')?'t':'f';if(a===c.dataset.a){c.classList.add('ok-'+a);yay();burst(tfb);addxp()}else{tfb.classList.remove('no');void tfb.offsetWidth;tfb.classList.add('no');boo();setTimeout(()=>tfb.classList.remove('no'),450)}return}
+ const opt=t.closest('.opt');if(opt){const q=opt.closest('.q');if(q.classList.contains('done'))return;const first=!q.dataset.tried;q.dataset.tried=1;
+  if(opt.dataset.ok==='1'){yay();burst(opt);fillQ(q);addxp();if(q.closest('.test')&&first){score++;$('#score').textContent='SCORE '+score+'/10'}}else{boo();opt.classList.remove('bad');void opt.offsetWidth;opt.classList.add('bad')}return}
+ const pl=t.closest('.pl');if(pl){pl.classList.toggle('shown');if(pl.classList.contains('shown'))say(pl.dataset.say);return}
+ const pos=t.closest('.pos');if(pos){const r=$('.rev',pos);r.classList.toggle('shown');if(r.classList.contains('shown'))say(pos.dataset.say);return}
+ const tk=t.closest('.tk');if(tk){tk.classList.add('shown');say(tk.dataset.q);return}
+ const rv=t.closest('.rev');if(rv){rv.classList.toggle('shown');return}
+});
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+function showAll(){const s=sl[cur];$$('.rev',s).forEach(x=>x.classList.add('shown'));$$('.q:not(.done)',s).forEach(fillQ);$$('.dc:not(.done)',s).forEach(dcOn);if($('#br',s))brSet(BR_T);
+ $$('.wb:not(.ok)',s).forEach(wbFill);$$('.tf',s).forEach(c=>c.classList.add('ok-'+c.dataset.a));$$('.pl,.tk',s).forEach(x=>x.classList.add('shown'))}
+let start=0;try{const m=location.hash.match(/^#s(\d+)$/);if(m)start=+m[1]-1}catch(e){}go(start);
+</script>
