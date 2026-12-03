@@ -1,0 +1,900 @@
+<title>Lulu’s Dream House</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@800&display=swap">
+<style>
+/* Layout: one 1280x720 game stage scaled to fit. Part 1 = a pastel dollhouse game (pink, lilac, mint) for the Round Up 1 review;
+   Part 2 keeps the sunny Egypt palette of the Smart Junior 4 lesson. One deliberate light look for screen sharing. */
+:root{
+  --pink:#FF5C9E; --pink2:#FF9CC8; --pinkL:#FFE1EE; --lilac:#8C5FD6; --lilacL:#EDE3FF; --mint:#1FA98D; --mintL:#D6F6EE;
+  --peach:#FF8A5C; --gold:#F4B227; --sky:#3D94E6;
+  --ink:#34204E; --muted:#7B6994; --card:#FFFFFF; --line:#F2D1E4; --soft:#FFF1F8; --shadow:rgba(214,96,156,.2);
+  --revA:#FFDCEC; --revB:#FFC7E0; --nbg:#FF5C9E; --acc:#8C5FD6; --grad:linear-gradient(90deg,#FF5C9E,#B07BF0);
+  --sand1:#FFF5DE; --sand2:#FBE0A8; --nile:#0E9AA7; --terra:#E0663A; --lapis:#2856B8; --palm:#2E9E4B; --rose:#E0457B;
+  --ok:#22A866; --bad:#EC4A67; --page:#2B1A3B; --white:#FFFFFF;
+  --display:'Fredoka','Nunito',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif; --logo:'Playfair Display',Georgia,'Times New Roman',serif;
+  color-scheme:light;
+}
+html,body{height:100%;margin:0;background:var(--page);color:var(--ink);font-family:var(--body);overflow:hidden}
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1280px;height:720px;position:relative;flex:none;border-radius:24px;overflow:hidden;transform-origin:center;color:var(--ink);
+  background:radial-gradient(circle,rgba(255,92,158,.11) 2.6px,transparent 3.2px) 0 0/34px 34px,linear-gradient(155deg,#FFF5FA 0%,#FCEFFF 55%,#F1E8FF 100%);
+  box-shadow:0 24px 70px rgba(0,0,0,.45)}
+#stage.p2{--ink:#3A2A1A;--muted:#7A6448;--card:#FFFDF6;--line:#F0DDB4;--soft:#FFF3D6;--shadow:rgba(140,96,40,.16);--revA:#FBE0A8;--revB:#F6CF85;
+  --nbg:#0E9AA7;--acc:#0E9AA7;--grad:linear-gradient(90deg,#E0663A,#F2B705);--gold:#F2B705;
+  background:linear-gradient(180deg,var(--sand1) 0%,var(--sand1) 55%,var(--sand2) 100%)}
+#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;z-index:3;
+  background:repeating-linear-gradient(90deg,#FF8DBF 0 28px,#C7A6F4 28px 56px,#8EE0CD 56px 84px,#FFD37A 84px 112px)}
+#stage.p2::before{background:repeating-linear-gradient(90deg,var(--lapis) 0 28px,var(--gold) 28px 56px,var(--nile) 56px 84px,var(--terra) 84px 112px)}
+[hidden]{display:none!important}
+button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+img{max-width:none}
+/* logo */
+.logo{display:flex;align-items:center;gap:9px}
+.logo svg{flex:none;border-radius:8px}
+.logo .w{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:var(--logo);font-weight:800;color:#152547;letter-spacing:-.01em}
+.logo small{font:800 9.5px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.logo.mini{position:absolute;right:28px;top:24px;z-index:5;transform:scale(.8);transform-origin:right top}
+/* slide shell */
+.slide{position:absolute;inset:14px 0 62px;padding:18px 40px 12px;display:none;flex-direction:column;gap:12px;z-index:2}
+.slide.on{display:flex;animation:sin .35s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes sin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hd{display:flex;flex-direction:column;gap:2px;padding-right:230px}
+.tag{align-self:flex-start;font:700 15px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--white);background:var(--terra);padding:5px 14px;border-radius:999px}
+.tag.t-pink{background:var(--pink)}.tag.t-lilac{background:var(--lilac)}.tag.t-mint{background:var(--mint)}.tag.t-peach{background:var(--peach)}.tag.t-gold{background:var(--gold);color:var(--ink)}.tag.t-sky{background:var(--sky)}
+.tag.tag-n{background:var(--nile)}.tag.tag-l{background:var(--lapis)}.tag.tag-g{background:var(--gold);color:var(--ink)}.tag.tag-p{background:var(--palm)}.tag.tag-r{background:var(--rose)}
+h2{margin:2px 0 0;font:700 40px/1.08 var(--display);color:var(--ink);text-wrap:balance}
+.ua{font:700 16px/1.3 var(--body);color:var(--muted)}
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border-radius:20px;border:3px solid var(--line);box-shadow:0 6px 0 var(--shadow)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--nbg);color:var(--white);font:700 17px var(--display)}
+.hint{font:700 16px var(--body);color:var(--muted)}
+.strip{display:flex;align-items:center;gap:12px;padding:10px 16px;font:800 19px/1.35 var(--body)}
+.k{color:var(--terra)}.kn{color:var(--nile)}.kl{color:var(--lapis)}.kg{color:#B98500}.kp{color:var(--pink)}.kl2{color:var(--lilac)}.km{color:var(--mint)}
+s.x{color:var(--bad);text-decoration-thickness:3px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto}
+/* reveal */
+.rev{display:inline-block;min-width:90px;padding:0 10px;border-radius:9px;cursor:pointer;user-select:none;color:transparent;
+  background:repeating-linear-gradient(45deg,var(--revA) 0 8px,var(--revB) 8px 16px);transition:.25s}
+.rev.shown{color:var(--pink);background:transparent;font-weight:900;min-width:0;animation:popin .35s}
+#stage.p2 .rev.shown{color:var(--terra)}
+@keyframes popin{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* multiple choice */
+.q{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
+.q.hasimg{grid-template-columns:auto auto 1fr}
+.q.hasimg .n,.q.hasimg .qi{grid-row:span 2}
+.qt{display:block;font:800 21px/1.35 var(--body)}
+.qi{display:inline-flex;align-items:center;justify-content:center}
+.gap{display:inline-block;min-width:84px;border-bottom:3px solid var(--muted);text-align:center;color:var(--ok);font-weight:900;padding:0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:9px;grid-column:-2/-1}
+.opt{font:800 19px var(--body);background:var(--card);border:3px solid var(--line);border-radius:14px;padding:5px 15px;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.opt:hover{border-color:var(--acc)}
+.opt.good{background:var(--ok);border-color:var(--ok);color:var(--white);box-shadow:0 3px 0 #17804c}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:var(--white);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mcg .q{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 12px;box-shadow:0 5px 0 var(--shadow)}
+.mcg .qt{font-size:19px}
+.mcg .opt{font-size:17px;padding:4px 13px}
+.mcg.inl .q{grid-template-columns:auto 1fr auto;padding:6px 12px}
+.mcg.inl .opts{grid-column:auto;flex-wrap:nowrap;justify-content:flex-end}
+.mcg.inl .qt{font-size:18.5px;line-height:1.28}
+.mcg.inl .opt{font-size:16px;padding:4px 11px}
+.mcg .q.done{border-color:#BDEBD2}
+.say{width:38px;height:38px;border-radius:50%;background:var(--soft);border:2px solid var(--line);font-size:18px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.say:hover{border-color:var(--acc)}
+/* level button + popup */
+.lvb{font:700 19px var(--display);color:var(--white);background:linear-gradient(180deg,#FF7DB3,#F2478E);padding:11px 20px;border-radius:16px;box-shadow:0 5px 0 #C22F6E;white-space:nowrap}
+.lvb:hover{filter:brightness(1.05)}
+.lvb.done{background:linear-gradient(180deg,#5FD3A8,#22A877);box-shadow:0 5px 0 #17805a}
+.lvpop{position:absolute;inset:0;z-index:40;background:rgba(52,32,78,.45);display:flex;align-items:center;justify-content:center}
+.lvbox{background:var(--white);border-radius:28px;border:4px solid var(--pink2);padding:26px 40px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:520px;box-shadow:0 18px 0 rgba(255,92,158,.25);animation:popin .45s}
+.lvst{display:flex;gap:6px}
+.lvbox h3{margin:0;font:700 44px var(--display);color:var(--pink)}
+.lvbox p{margin:0;font:800 21px var(--body);color:var(--ink)}
+.lvroom{display:flex;gap:10px;align-items:flex-end;padding:12px 24px;border-radius:20px;background:var(--rc,#FFE1EE)}
+.lvbtns{display:flex;gap:14px;margin-top:6px}
+.bigb{font:700 21px var(--display);padding:11px 24px;border-radius:16px;background:var(--pink);color:var(--white);box-shadow:0 5px 0 #C22F6E}
+.bigb.ghost{background:var(--lilacL);color:var(--ink);box-shadow:0 5px 0 #CBB6F2}
+.bigb.mint{background:var(--mint);box-shadow:0 5px 0 #13806a}
+.toast{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:35;background:var(--white);border:3px solid var(--pink2);border-radius:999px;padding:10px 26px;font:700 26px var(--display);color:var(--pink);box-shadow:0 8px 0 rgba(255,92,158,.2);animation:popin .4s}
+.spk{position:absolute;z-index:30;pointer-events:none;font-size:24px;animation:spk .8s ease-out forwards}
+@keyframes spk{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15);opacity:0}}
+/* cover */
+.cover{position:absolute;inset:0;padding:36px 60px;display:flex;flex-direction:column;justify-content:center;gap:16px;z-index:2}
+.cover h1{margin:0;font:700 88px/.98 var(--display);color:var(--ink)}
+.cover h1 span{color:var(--pink)}
+.cover h1.eg span{color:var(--terra)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.lead{font:800 23px/1.35 var(--body);color:var(--muted);max-width:560px}
+.coverdoll{position:absolute;right:70px;bottom:6px;z-index:1}
+.coverdoll .doll{height:640px}
+.covercat{display:flex;align-items:flex-end;gap:12px}
+.bubble{position:relative;background:var(--white);border:3px solid var(--line);border-radius:18px;padding:9px 16px;font:800 18px/1.3 var(--body);color:var(--ink);box-shadow:0 5px 0 var(--shadow)}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:18px;border:9px solid transparent;border-right-color:var(--line)}
+.float{position:absolute;animation:bob 3.4s ease-in-out infinite alternate;z-index:1}
+@keyframes bob{from{transform:translateY(0) rotate(var(--r,0deg))}to{transform:translateY(-14px) rotate(var(--r,0deg))}}
+.sunb{position:absolute;right:120px;top:60px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#FFE27A 0 55%,rgba(255,226,122,0) 72%)}
+.walk{position:absolute;bottom:20px;animation:walk 18s linear infinite}
+@keyframes walk{from{transform:translateX(0)}to{transform:translateX(-1500px)}}
+/* doll */
+.doll{display:block;overflow:visible}
+.doll .lay{opacity:0;transition:opacity .35s;transform-box:fill-box;transform-origin:center}
+.doll .lay.on{opacity:1;animation:lpop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lpop{from{transform:scale(.6)}to{transform:none}}
+/* map / house */
+.mapbd{flex-direction:row;gap:26px;align-items:stretch}
+.house{width:640px;flex:none;display:flex;flex-direction:column}
+.roof{position:relative;height:80px}
+.roof svg{position:absolute;inset:0;width:100%;height:100%}
+.roof span{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:700 26px var(--display);color:var(--white);text-shadow:0 2px 0 rgba(194,47,110,.45)}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#FFC9E0;border-radius:0 0 18px 18px;border:4px solid #F28DB8;border-top:none}
+.room{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;column-gap:8px;text-align:left;
+  background:var(--white);border:3px dashed #E9B6D0;border-radius:14px;padding:6px 10px;min-height:92px;transition:.3s}
+.room:hover{border-color:var(--pink)}
+.room .rl{font:800 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.room .rn{font:700 20px/1.1 var(--display);color:var(--ink);grid-column:1}
+.room .rt{font:800 14px var(--body);color:var(--lilac);grid-column:1}
+.room .rf{grid-column:2;grid-row:1/4;display:flex;align-items:flex-end;gap:2px;filter:grayscale(1);opacity:.28;transition:.4s}
+.room .rk{position:absolute;right:8px;top:6px;font:800 12px var(--body);color:var(--pink);background:var(--pinkL);border-radius:999px;padding:1px 8px}
+.room.done{background:var(--rc);border:3px solid rgba(52,32,78,.12)}
+.room.done .rf{filter:none;opacity:1;animation:popin .5s}
+.room.done .rk{background:var(--ok);color:var(--white)}
+.ground{height:14px;background:#9ED98A;border-radius:0 0 12px 12px;margin:0 -14px}
+.house.mini{width:520px}
+.house.mini .roof{height:56px}.house.mini .roof span{font-size:20px;bottom:6px}
+.house.mini .room{min-height:66px;padding:4px 8px}.house.mini .room .rn{font-size:16px}.house.mini .room .rt{font-size:12px}.house.mini .room .rl{font-size:10px}
+.mapside{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.catbox{display:flex;align-items:flex-end;gap:12px}
+.ticket{display:flex;align-items:center;gap:14px;text-align:left;background:var(--white);border:3px solid var(--line);border-radius:18px;padding:10px 16px;box-shadow:0 5px 0 var(--shadow)}
+.ticket b{display:block;font:700 22px var(--display);color:var(--ink)}
+.ticket small{font:800 14px var(--body);color:var(--muted)}
+.ticket:hover{border-color:var(--pink)}
+.plan{font:800 15px/1.45 var(--body);color:var(--muted);background:var(--soft);border-radius:14px;padding:10px 14px}
+/* talk cards */
+.tk{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 12px;cursor:pointer;text-align:center}
+.tk .qq{font:800 21px/1.3 var(--body)}
+.tk .st{font:800 17px/1.3 var(--body);color:var(--acc);background:var(--soft);border-radius:12px;padding:6px 10px;opacity:0;transform:translateY(6px);transition:.3s}
+.tk.shown{border-color:var(--acc)}
+.tk.shown .st{opacity:1;transform:none}
+.talk .tk{flex-direction:row;text-align:left;align-items:center;align-content:center;gap:14px;flex-wrap:wrap;padding:14px 18px}
+.talk .tk .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+/* level 1: dress-up */
+.dress{flex:1;min-height:0;display:grid;grid-template-columns:350px 1fr 350px;gap:18px}
+.dcol{display:flex;flex-direction:column;gap:11px}
+.dc{position:relative;display:flex;align-items:center;gap:12px;padding:7px 12px;flex:1}
+.dc .dct{display:flex;flex-direction:column;gap:6px}
+.dc .dw{font:700 25px var(--display);color:var(--ink)}
+.dc .dw .gap{min-width:58px;color:var(--pink)}
+.abs{display:flex;gap:8px}
+.ab{font:700 21px var(--display);min-width:62px;padding:3px 12px;border-radius:12px;background:var(--lilacL);color:var(--lilac);box-shadow:0 4px 0 #CDB9F3}
+.ab:hover{filter:brightness(1.04)}
+.ab.good{background:var(--ok);color:var(--white);box-shadow:0 4px 0 #17804c}
+.ab.bad{background:var(--bad);color:var(--white);animation:shake .35s}
+.dc.done{border-color:#FFB3D2;background:#FFF6FA}
+.tricky{position:absolute;right:10px;top:-11px;font:800 13px var(--body);background:var(--gold);color:var(--ink);border-radius:999px;padding:2px 10px}
+.dmid{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.dmid .doll{height:372px}
+.rulep{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rulep span{font:800 15px var(--body);background:var(--white);border:2px solid var(--line);border-radius:999px;padding:4px 12px}
+.unitip{font:800 16px var(--body);background:#FFF5D6;border:2px solid #F4D27A;border-radius:14px;padding:6px 12px}
+/* pronouns */
+.pchips{display:flex;gap:8px;flex-wrap:wrap}
+.pchip{font:700 21px var(--display);color:var(--lilac);background:var(--white);border:3px solid var(--lilacL);border-radius:14px;padding:2px 16px}
+/* possessives */
+.pos{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;cursor:pointer;text-align:center}
+.pos{justify-content:center}
+.pos .pp1{font:700 34px var(--display);color:var(--ink)}
+.pos .arr{font:900 18px var(--body);color:var(--muted)}
+.pos .rev{font:700 32px var(--display);min-width:84px}
+.pos .pe{font-size:17px}
+.pos .pe{font:800 15px var(--body);color:var(--muted)}
+.gbox{padding:12px 18px;font:800 21px/1.6 var(--body)}
+.gbox .h{font:700 21px var(--display)}
+.gbox.sm{font-size:18px;line-height:1.55}
+.tagimg{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:96px}
+.tagimg b{font:800 12.5px var(--body);background:var(--lilac);color:var(--white);border-radius:8px;padding:1px 8px;white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+/* this / that */
+.dm{flex:1;min-height:0;display:grid;grid-template-columns:300px 1fr;gap:20px}
+.dgrid{display:grid;grid-template-columns:58px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:10px}
+.dh{font:700 21px var(--display);text-align:center;color:var(--muted)}
+.dv{font:700 21px/1.1 var(--display);color:var(--ink);display:flex;flex-direction:column;justify-content:center}
+.dv small{font:800 14px var(--body);color:var(--muted)}
+.dcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px}
+.dcell .dw2{font:700 32px var(--display)}
+.dcell{text-align:center}
+.dcell i{font:800 16px var(--body);color:var(--muted);font-style:normal}
+.dcell.far{background:linear-gradient(180deg,#F6F0FF,#FFFFFF)}
+.nf{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:80px;flex:none}
+.nf i{font:800 11px var(--body);font-style:normal;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.nf.near i{background:var(--pinkL);color:#C22F6E}
+.nf.far i{background:var(--lilacL);color:var(--lilac)}
+.nf .shelf{display:flex;gap:2px;align-items:flex-end;padding:8px 10px 2px;border-bottom:5px solid #C9A27A;margin-top:10px}
+.nf.near span{display:flex}
+/* bedroom */
+.bed2{flex:1;min-height:0;display:grid;grid-template-columns:420px 1fr;gap:20px}
+.sent{padding:12px 16px;display:flex;flex-direction:column;justify-content:space-around;gap:5px}
+.sent div{display:flex;gap:10px;align-items:center;font:800 20.5px/1.3 var(--body)}
+.sent .mk{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:900 16px var(--body);background:var(--soft);color:var(--muted)}
+.sent .ok .mk{background:var(--ok);color:var(--white)}
+.sent .no .mk{background:var(--bad);color:var(--white)}
+.scene{position:relative;width:600px;height:330px;border-radius:20px;overflow:hidden;border:4px solid #F2B8D3;flex:none;
+  background:linear-gradient(180deg,transparent 0 228px,#E0A879 228px 236px,#EEC093 236px),repeating-linear-gradient(90deg,#FFE4F0 0 26px,#FFD6E8 26px 52px)}
+.scene .fl{position:absolute;left:0;right:0;bottom:0;height:94px;background:repeating-linear-gradient(90deg,#EFC497 0 74px,#E6B585 74px 78px)}
+.scene img{position:absolute}
+.scene .it{opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.2,1.4,.4,1);pointer-events:none;cursor:pointer}
+.scene .it.show{opacity:1;transform:none;pointer-events:auto}
+.scene.static .it.show{pointer-events:none}
+.palette{display:flex;gap:8px;flex-wrap:wrap}
+.pal{display:flex;flex-direction:column;align-items:center;gap:0;background:var(--white);border:3px solid var(--line);border-radius:14px;padding:4px 6px;width:68px;box-shadow:0 4px 0 var(--shadow)}
+.pal span{font:800 12px var(--body);color:var(--muted)}
+.pal:hover{border-color:var(--pink)}
+.pal.bad{animation:shake .35s;border-color:var(--bad)}
+.brbtns{display:flex;gap:12px;align-items:center}
+.brmsg{font:800 18px var(--body);color:var(--muted)}
+.smallroom{width:432px;height:238px;flex:none}
+.smallroom .scene{transform:scale(.72);transform-origin:top left}
+/* party / to be */
+.party{flex:1;min-height:0;display:grid;grid-template-columns:350px 1fr;gap:18px}
+.prof{display:flex;gap:12px;align-items:center;padding:8px 12px}
+.prof .pn{font:700 22px var(--display);color:var(--ink)}
+.prof .pf{font:800 15px/1.45 var(--body);color:var(--muted)}
+.prof .pf b{color:var(--ink)}
+.mcg.cols2{grid-template-columns:1fr 1fr;gap:10px 14px;align-content:start}
+.mcg.cols2 .q{padding:6px 10px;gap:6px}
+.mcg.cols2 .qt{font-size:18px}
+.mcg.cols2 .opts{gap:7px}
+.mcg.cols2 .opt{font-size:16px;padding:3px 11px}
+/* word builder */
+.wb{display:grid;grid-template-columns:auto 1fr 340px;gap:6px 14px;align-items:center;padding:8px 14px}
+.wbl{display:flex;flex-direction:row;gap:12px;align-items:center;min-width:0}
+.wbans{flex:none;min-width:150px;min-height:48px;box-sizing:border-box;border:3px dashed var(--line);border-radius:14px;padding:4px 8px;display:flex;flex-wrap:nowrap;gap:6px;align-items:center;font:700 20px var(--display)}
+.wbans::after{content:"?";font:700 24px var(--display);color:var(--muted)}
+.wb.ok .wbans{border-style:solid;border-color:var(--ok);background:#ECFAF2}
+.wb.bad .wbans{border-color:var(--bad);animation:shake .35s}
+.wbt{flex:1;display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+.tile{font:700 21px var(--display);background:var(--white);border:3px solid var(--lilacL);color:var(--ink);border-radius:12px;padding:2px 13px;box-shadow:0 3px 0 #D9CBF6}
+.tile:hover{border-color:var(--lilac)}
+.wbans .tile{border-color:#FFC4DE;box-shadow:0 3px 0 #FFC4DE}
+.wbr{font-size:20px;width:38px;height:38px;border-radius:50%;background:var(--soft);border:2px solid var(--line)}
+.wba{font:800 18px var(--body);display:flex;flex-direction:row;align-items:center;gap:10px}
+.wba .rev{font-size:18px;flex:1;min-height:30px;line-height:1.3}
+/* talents & pets */
+.tal{flex:1;min-height:0;display:grid;grid-template-columns:470px 1fr;gap:20px}
+.tboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;text-align:center}
+.tt span{font:800 15.5px/1.2 var(--body)}
+.tt i{position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 16px var(--body);font-style:normal;color:var(--white)}
+.tt i.y{background:var(--ok)}.tt i.x{background:var(--bad)}
+.pets{border-collapse:separate;border-spacing:5px;width:100%}
+.pets th{font:800 13px var(--body);color:var(--muted);text-align:center;vertical-align:bottom}
+.pets th img{display:block;margin:0 auto 2px}
+.pets td{background:var(--white);border:3px solid var(--line);border-radius:14px;text-align:center;height:44px;font:900 22px var(--body)}
+.pets td.who{display:flex;align-items:center;gap:8px;text-align:left;font:700 17px/1.1 var(--display);padding:3px 8px;height:auto;min-height:44px;box-sizing:border-box}
+.pets td.y{background:#E8F9EF;border-color:#A8E2C1;color:var(--ok)}
+.pets td.x{color:#E2C9D6}
+/* final test */
+.score{position:absolute;right:30px;top:82px;font:700 24px var(--display);background:var(--white);border:3px solid var(--pink2);border-radius:999px;padding:6px 18px;color:var(--pink);z-index:4}
+/* finale */
+.fin{flex:1;display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:center}
+.finl{display:flex;flex-direction:column;gap:12px}
+.finh{font-size:52px}
+.finr{display:flex;flex-direction:column;align-items:center;gap:8px}
+.finr .doll{height:440px}
+.crow{display:flex;gap:8px;justify-content:center}
+.coin{border-radius:50%;padding:2px;filter:grayscale(1);opacity:.45;transition:.3s}
+.coin.on{filter:none;opacity:1;animation:popin .4s}
+/* ====== Egypt (Part 2) components ====== */
+.pp{display:flex;align-items:center;gap:12px;padding:9px 14px}
+.pp .s{flex:1;font:800 19px/1.3 var(--body)}
+.ppb{font:700 16px var(--display);padding:7px 12px;border-radius:12px;border:3px solid var(--line);background:var(--white)}
+.ppb.pa{color:var(--terra)}.ppb.pr{color:var(--nile)}
+.pp.ok-pa{background:#FFE8DC;border-color:var(--terra)}.pp.ok-pr{background:#DDF6F6;border-color:var(--nile)}
+.pp.ok-pa .ppb.pa{background:var(--terra);color:var(--white);border-color:var(--terra)}
+.pp.ok-pr .ppb.pr{background:var(--nile);color:var(--white);border-color:var(--nile)}
+.pp .no{animation:shake .35s;background:var(--bad)!important;color:var(--white)!important}
+.fc{perspective:900px;cursor:pointer;min-height:0}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:3px solid var(--line);background:var(--card);box-shadow:0 6px 0 var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;box-sizing:border-box;text-align:center}
+.fc .b{transform:rotateY(180deg);background:#FFF8E6;border-color:var(--gold)}
+.fc .w{font:700 28px var(--display);color:var(--ink)}
+.fc .w2{font:700 22px var(--display);color:var(--terra)}
+.fc .d{font:800 16px/1.3 var(--body)}
+.fc .e{font:700 15px/1.3 var(--body);color:var(--nile);font-style:italic}
+.fc .u{font:800 14px var(--body);color:var(--muted)}
+.fc .say{position:absolute;right:8px;top:8px;width:32px;height:32px;font-size:15px}
+.fc .tap{font:800 12px var(--body);color:#C9A86A;letter-spacing:.06em}
+.vb .w{font-size:26px}.vb .w2{font-size:30px}
+.rd{display:flex;gap:12px;align-items:center;padding:12px 16px;cursor:pointer}
+.rd .t{flex:1;font:800 19px/1.35 var(--body)}
+.rd .a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:110px;filter:blur(9px);opacity:.35;transition:.35s}
+.rd .a b{font:700 22px var(--display);color:var(--terra)}
+.rd.shown .a{filter:none;opacity:1;animation:popin .4s}
+.rd.shown{border-color:var(--gold)}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:700 25px var(--display)}
+.fx span{padding:9px 16px;border-radius:14px;color:var(--white)}
+.fx b{font-size:28px;color:var(--muted)}
+.tl{position:relative;height:150px;margin:6px 20px 0}
+.tl .ln{position:absolute;left:0;right:70px;top:70px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--terra),var(--gold))}
+.tl .now{position:absolute;right:0;top:44px;font:700 22px var(--display);background:var(--nile);color:var(--white);border-radius:14px;padding:12px 14px}
+.tl .ch{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.tl .ch span{font:800 17px var(--body);background:var(--white);border:3px solid var(--terra);color:var(--terra);border-radius:12px;padding:4px 10px;white-space:nowrap}
+.tl .ch i{width:16px;height:16px;border-radius:50%;background:var(--terra);margin-top:34px;box-shadow:0 0 0 5px var(--white)}
+.rule{display:flex;flex-direction:column;gap:8px;padding:12px 14px}
+.rule .rh{font:700 22px var(--display)}
+.vp{display:flex;align-items:center;gap:8px;font:800 20px var(--body);cursor:pointer}
+.vp .rev{min-width:110px;font-size:20px}
+.irr{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;cursor:pointer}
+.irr .v{font:700 23px var(--display)}
+.irr .p{font:700 23px var(--display);color:transparent;background:repeating-linear-gradient(45deg,#FBE0A8 0 8px,#F6CF85 8px 16px);border-radius:9px;padding:0 10px;min-width:70px;text-align:center}
+.irr.shown .p{background:transparent;color:var(--terra);animation:popin .35s}
+.bg{padding:10px 16px;font:800 21px/1.4 var(--body);display:flex;gap:12px;align-items:center}
+.bug{cursor:pointer;border-bottom:3px dashed var(--terra);padding:0 2px}
+.bug .fix{display:none;color:var(--ok);margin-left:8px}
+.bug.shown{border-bottom-color:transparent}
+.bug.shown .w{text-decoration:line-through;text-decoration-thickness:3px;color:var(--bad)}
+.bug.shown .fix{display:inline;animation:popin .35s}
+.panel{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;position:relative}
+.panel .pic{height:120px;display:flex;align-items:center;justify-content:center;gap:4px}
+.panel p{margin:0;font:800 18px/1.4 var(--body);text-align:center}
+.panel .num{position:absolute;left:10px;top:10px}
+.panel .say{position:absolute;right:10px;top:10px}
+.mail{background:var(--white);border-radius:20px;border:3px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.mail .top{display:flex;align-items:center;gap:12px;padding:9px 18px;background:#E6F6F7;font:800 17px var(--body)}
+.mail .tx{padding:12px 20px;font:700 20px/1.65 var(--body)}
+.hl-a{background:#D9F2D6;border-radius:6px;padding:0 4px;color:var(--palm);font-weight:900}
+.hl-b{background:#FFE0D3;border-radius:6px;padding:0 4px;color:var(--terra);font-weight:900}
+.adj{color:var(--lapis);font-weight:900}
+.deck{display:flex;flex-direction:column;align-items:center;gap:14px}
+.big{width:440px;height:250px}
+.big .f .w{font-size:64px}.big .b .w2{font-size:64px}
+.bar{width:440px;height:12px;border-radius:6px;background:#F3DDB0;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--palm),var(--gold),var(--terra));transform-origin:left;transform:scaleX(0)}
+.bar i.run{animation:cnt 5s linear forwards}
+@keyframes cnt{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.bigb.eg{background:var(--terra);box-shadow:0 5px 0 #A9441F}
+.bigb.bn{background:var(--nile);box-shadow:0 5px 0 #08707A}
+.cnt{font:700 22px var(--display);color:var(--palm)}
+.p2doll{position:absolute;right:330px;bottom:8px;z-index:1;display:flex;align-items:flex-end}
+.p2doll .doll{height:470px}
+/* nav */
+.nav{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:8;display:flex;align-items:center;gap:10px;padding:0 18px;background:rgba(255,255,255,.92);border-top:3px solid var(--line)}
+.nav .sec{font:800 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);min-width:150px}
+.nb{width:42px;height:42px;border-radius:50%;background:var(--nbg);color:var(--white);font-size:18px;display:flex;align-items:center;justify-content:center}
+.nb:disabled{opacity:.3}
+#cnt{font:800 15px var(--body);min-width:52px;text-align:center}
+.prog{flex:1;height:10px;border-radius:5px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--grad);transition:width .3s}
+.pill{font:800 14px var(--body);padding:9px 14px;border-radius:999px;background:var(--white);border:2px solid var(--line);color:var(--ink)}
+#ans{background:var(--gold);border-color:var(--gold)}
+#stars{min-width:62px;text-align:center}
+#stars.pop{animation:popin .35s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="gSkin" cx=".45" cy=".4" r=".62"><stop offset="0" stop-color="#FFEBDF"/><stop offset=".75" stop-color="#FAD3BD"/><stop offset="1" stop-color="#F1BFA3"/></radialGradient>
+  <linearGradient id="gLimb" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F0BEA2"/><stop offset=".5" stop-color="#FBDCCB"/><stop offset="1" stop-color="#F0BEA2"/></linearGradient>
+  <linearGradient id="gHair" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9A5637"/><stop offset="1" stop-color="#5E2D1B"/></linearGradient>
+  <radialGradient id="gIris" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#B07A52"/><stop offset="1" stop-color="#4A2614"/></radialGradient>
+  <linearGradient id="gShoe" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D3A2F0"/><stop offset="1" stop-color="#9658CF"/></linearGradient>
+  <linearGradient id="gDress" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFA2CF"/><stop offset="1" stop-color="#FF4F98"/></linearGradient>
+  <linearGradient id="gStraw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FBE2A6"/><stop offset="1" stop-color="#E6B35C"/></linearGradient>
+  <linearGradient id="gScarf" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8AE8D2"/><stop offset="1" stop-color="#26B393"/></linearGradient>
+</defs></svg>
+
+<div id="wrap"><div id="stage"></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const FLAG=s=>`<svg width="${s}" height="${s}" viewBox="0 0 60 60" aria-hidden="true"><clipPath id="c${s}"><rect width="60" height="60" rx="9"/></clipPath><g clip-path="url(#c${s})"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="12"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="4.5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="18"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></g></svg>`;
+const LOGO=(s=40,cls='')=>`<div class="logo ${cls}">${FLAG(s)}<div class="w"><b style="font-size:${Math.round(s*.82)}px">lingo</b><small>english school</small></div></div>`;
+const IMG=(n,w,st='')=>`<img src="img/${n}.webp" alt="" style="width:${w}px;height:${w}px;${st}">`;
+const R=a=>`<span class="rev">${a}</span>`;
+const SAY=t=>`<button class="say" data-say="${t.replace(/"/g,'&quot;')}" aria-label="Listen">🔊</button>`;
+
+/* ---------- Lulu the doll (my own drawing; items switch on as layers) ---------- */
+function DOLL(on,id,extra,vb){on=on||[];const L=(k,s)=>`<g class="lay${on.includes(k)?' on':''}" data-l="${k}">${s}</g>`;
+const dots=[[118,360],[146,336],[178,350],[206,382],[132,396],[168,404],[104,404],[196,318],[124,326],[218,404]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff" opacity=".7"/>`).join('');
+return `<svg class="doll"${id?` id="${id}"`:''} viewBox="${vb||'-40 0 400 560'}" role="img" aria-label="Lulu the doll">
+<ellipse cx="160" cy="538" rx="80" ry="11" fill="#B27BA6" opacity=".22"/>
+${L('unicorn',`<path d="M104,352 C86,300 46,220 10,112" stroke="#B88BD0" stroke-width="2.4" fill="none"/><image href="img/unicorn.webp" x="-38" y="16" width="98" height="98"/>`)}
+${extra||''}
+<path d="M82,138 C70,220 76,300 98,338 C130,354 190,354 222,338 C244,300 250,220 238,138 Z" fill="url(#gHair)"/>
+<rect x="137" y="380" width="20" height="146" rx="10" fill="url(#gLimb)"/><rect x="163" y="380" width="20" height="146" rx="10" fill="url(#gLimb)"/>
+<ellipse cx="146" cy="526" rx="19" ry="9.5" fill="url(#gShoe)"/><ellipse cx="174" cy="526" rx="19" ry="9.5" fill="url(#gShoe)"/>
+<path d="M136,521 Q146,515 156,521 M164,521 Q174,515 184,521" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>
+<rect x="150" y="186" width="20" height="56" rx="9" fill="#F1C2A7"/>
+<path d="M124,346 L196,346 L201,394 L166,394 L160,380 L154,394 L119,394 Z" fill="#CDB6F5"/>
+<path d="M126,236 Q160,252 194,236 L199,352 L121,352 Z" fill="#FFFFFF" stroke="#F2D5E6" stroke-width="2"/>
+<path d="M160,300 c-6,-8 -16,-2 -10,6 l10,9 l10,-9 c6,-8 -4,-14 -10,-6 Z" fill="#FF8DBA"/>
+${L('dress',`<path d="M126,236 Q160,252 194,236 L198,298 C216,330 228,372 236,412 Q160,436 84,412 C92,372 104,330 122,298 Z" fill="url(#gDress)"/>
+<path d="M84,412 Q160,436 236,412 L238,422 Q160,448 82,422 Z" fill="#FFB8D8"/>${dots}
+<rect x="120" y="290" width="80" height="12" rx="6" fill="#fff"/><path d="M160,296 l-15,-9 v18 Z M160,296 l15,-9 v18 Z" fill="#fff"/><circle cx="160" cy="296" r="4.5" fill="#FF9CC8"/>`)}
+<path d="M131,248 C117,284 109,320 105,354" stroke="#F8D2BE" stroke-width="19" stroke-linecap="round" fill="none"/>
+<path d="M189,248 C203,284 211,320 215,354" stroke="#F8D2BE" stroke-width="19" stroke-linecap="round" fill="none"/>
+<ellipse cx="131" cy="250" rx="18" ry="14" fill="#FFFFFF" stroke="#F2D5E6" stroke-width="2"/><ellipse cx="189" cy="250" rx="18" ry="14" fill="#FFFFFF" stroke="#F2D5E6" stroke-width="2"/>
+${L('dress',`<ellipse cx="131" cy="249" rx="21" ry="16" fill="#FF86BD"/><ellipse cx="189" cy="249" rx="21" ry="16" fill="#FF86BD"/><path d="M114,256 Q131,264 148,256 M172,256 Q189,264 206,256" stroke="#FFC2DD" stroke-width="3" fill="none"/>`)}
+${L('scarf',`<path d="M134,222 Q160,238 186,222 L190,242 Q160,260 130,242 Z" fill="url(#gScarf)"/><path d="M168,246 L180,302 L163,306 L155,250 Z" fill="url(#gScarf)"/><path d="M166,305 v8 M171,304 v8 M176,303 v8" stroke="#1E9C83" stroke-width="2.5" stroke-linecap="round"/>`)}
+<circle cx="160" cy="124" r="80" fill="url(#gSkin)"/>
+<ellipse cx="107" cy="160" rx="13" ry="8" fill="#FF8DB0" opacity=".5"/><ellipse cx="213" cy="160" rx="13" ry="8" fill="#FF8DB0" opacity=".5"/>
+<ellipse cx="128" cy="140" rx="13.5" ry="16.5" fill="#3A2116"/><ellipse cx="128" cy="145" rx="10" ry="10.5" fill="url(#gIris)"/>
+<circle cx="133.5" cy="133.5" r="5" fill="#fff"/><circle cx="123" cy="149" r="2.3" fill="#fff" opacity=".9"/>
+<ellipse cx="192" cy="140" rx="13.5" ry="16.5" fill="#3A2116"/><ellipse cx="192" cy="145" rx="10" ry="10.5" fill="url(#gIris)"/>
+<circle cx="197.5" cy="133.5" r="5" fill="#fff"/><circle cx="187" cy="149" r="2.3" fill="#fff" opacity=".9"/>
+<path d="M113.5,134 Q128,119 142.5,132 M177.5,132 Q192,119 206.5,134" stroke="#2A150D" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M115,131 L108,126 M118.5,127 L114,121 M205,131 L212,126 M201.5,127 L206,121" stroke="#2A150D" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M116,114 Q128,107 140,112 M180,112 Q192,107 204,114" stroke="#7A4330" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+<path d="M156.5,158 Q160,161.5 163.5,158" stroke="#E2A086" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M147,168 Q160,184 173,168 Q160,175 147,168 Z" fill="#E04F79"/><path d="M153,174 Q160,178 167,174" stroke="#FF9DB8" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M80,136 C74,70 116,38 160,38 C204,38 246,70 240,136 C232,112 222,98 210,90 C204,102 188,106 174,96 C166,104 148,108 136,98 C122,106 104,104 98,92 C90,100 84,116 80,136 Z" fill="url(#gHair)"/>
+<path d="M82,118 C70,170 76,228 92,264 C99,238 99,196 101,148 Z M238,118 C250,170 244,228 228,264 C221,238 221,196 219,148 Z" fill="url(#gHair)"/>
+<path d="M112,62 Q160,46 208,62" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".28"/>
+${L('bow',`<image href="img/bow.webp" x="206" y="88" width="68" height="68" transform="rotate(16 240 122)"/>`)}
+${L('hat',`<ellipse cx="160" cy="64" rx="110" ry="23" fill="url(#gStraw)"/><path d="M108,62 C106,14 214,14 212,62 Z" fill="url(#gStraw)"/><path d="M109,48 C140,57 180,57 211,48 L212,61 C180,70 140,70 108,61 Z" fill="#F2416D"/><path d="M196,56 l-14,-10 v20 Z M196,56 l14,-10 v20 Z" fill="#F2416D"/><circle cx="196" cy="56" r="5" fill="#C92553"/><path d="M62,68 Q160,96 258,68" stroke="#D9A54E" stroke-width="2" fill="none" opacity=".7"/>`)}
+${L('owl',`<image href="img/owl.webp" x="184" y="170" width="72" height="72"/>`)}
+${L('icecream',`<image href="img/icecream.webp" x="67" y="300" width="76" height="76"/>`)}
+${L('bag',`<image href="img/bag.webp" x="171" y="349" width="88" height="88"/>`)}
+<circle cx="105" cy="356" r="11.5" fill="#F8D2BE"/><circle cx="215" cy="356" r="11.5" fill="#F8D2BE"/>
+</svg>`}
+const ALL=['dress','hat','bow','scarf','bag','icecream','owl','unicorn'];
+
+/* ---------- Egypt drawings (from the Smart Junior 4 lesson) ---------- */
+const SV={
+pyr:(w=140)=>`<svg width="${w}" height="${Math.round(w*.7)}" viewBox="0 0 200 140" aria-label="Pyramids"><path d="M0 132 H200" stroke="#E2B862" stroke-width="10" stroke-linecap="round"/><path d="M8 130 L78 30 L148 130Z" fill="#F4C66A" stroke="#9A6A2E" stroke-width="4" stroke-linejoin="round"/><path d="M78 30 L148 130 L104 130Z" fill="#D99D45"/><path d="M110 130 L156 66 L198 130Z" fill="#F4C66A" stroke="#9A6A2E" stroke-width="4" stroke-linejoin="round"/><path d="M156 66 L198 130 L170 130Z" fill="#D99D45"/><path d="M40 86 H112 M26 106 H128" stroke="#C88A3A" stroke-width="3" opacity=".5"/></svg>`,
+mummy:(w=100)=>`<svg width="${w}" height="${Math.round(w*1.3)}" viewBox="0 0 120 156" aria-label="Mummy"><rect x="22" y="6" width="76" height="144" rx="38" fill="#F6EEDB" stroke="#8A6A45" stroke-width="4"/><path d="M26 32 L94 24 M24 74 L96 64 M24 96 L96 86 M26 118 L94 108 M32 138 L88 130" stroke="#D6C29C" stroke-width="6" stroke-linecap="round"/><rect x="32" y="34" width="56" height="26" rx="13" fill="#3A2A1A"/><circle cx="49" cy="47" r="8" fill="#fff"/><circle cx="71" cy="47" r="8" fill="#fff"/><circle cx="50" cy="48" r="4" fill="#3A2A1A"/><circle cx="72" cy="48" r="4" fill="#3A2A1A"/><path d="M48 70 Q60 80 72 70" stroke="#8A6A45" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="40" cy="68" r="5" fill="#F7B7B0" opacity=".8"/><circle cx="80" cy="68" r="5" fill="#F7B7B0" opacity=".8"/></svg>`,
+tomb:(w=120)=>`<svg width="${w}" height="${Math.round(w*.85)}" viewBox="0 0 160 136" aria-label="Tomb"><rect x="8" y="14" width="144" height="116" rx="10" fill="#DDBB7E" stroke="#9A6A2E" stroke-width="4"/><path d="M8 44 H152 M8 74 H152 M8 104 H152 M50 14 V44 M110 14 V44 M30 44 V74 M130 44 V74" stroke="#B88D4A" stroke-width="3"/><path d="M52 130 V70 Q80 44 108 70 V130Z" fill="#3A2A1A"/><rect x="66" y="78" width="28" height="48" rx="14" fill="#F2B705" stroke="#B98500" stroke-width="3"/><circle cx="80" cy="92" r="5" fill="#2856B8"/></svg>`,
+wig:(w=110)=>`<svg width="${w}" height="${w}" viewBox="0 0 140 140" aria-label="Wig"><path d="M22 72 Q22 14 70 14 Q118 14 118 72 L122 122 L94 122 L94 74 Q70 62 46 74 L46 122 L18 122Z" fill="#1F1A33"/><path d="M26 92 H42 M26 106 H42 M98 92 H114 M98 106 H114" stroke="#2856B8" stroke-width="5"/><rect x="30" y="38" width="80" height="11" rx="5" fill="#F2B705"/><circle cx="70" cy="43" r="8" fill="#0E9AA7" stroke="#F2B705" stroke-width="3"/><path d="M60 128 H80" stroke="#9A6A2E" stroke-width="6" stroke-linecap="round"/><path d="M70 74 V128" stroke="#9A6A2E" stroke-width="5"/></svg>`,
+stomach:(w=100)=>`<svg width="${w}" height="${w}" viewBox="0 0 140 140" aria-label="Stomach"><path d="M52 10 C52 36 60 44 72 50 C112 56 122 92 102 114 C82 134 40 130 30 106 C24 92 36 80 48 86 C60 92 74 88 72 74 C68 60 42 56 40 12Z" fill="#FF92AA" stroke="#C94A6A" stroke-width="5" stroke-linejoin="round"/><path d="M48 112 Q70 118 92 104" stroke="#E36A88" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+egypt:(w=110)=>`<svg width="${w}" height="${Math.round(w*.7)}" viewBox="0 0 150 100" aria-label="Flag of Egypt"><rect x="2" y="2" width="146" height="96" rx="10" fill="#fff" stroke="#3A2A1A" stroke-width="3"/><path d="M4 33 H146 V4 Q146 4 140 4 H10 Q4 4 4 10Z" fill="#CE1126"/><path d="M4 67 H146 V90 Q146 96 140 96 H10 Q4 96 4 90Z" fill="#1A1A1A"/><circle cx="75" cy="50" r="11" fill="#C09300"/></svg>`};
+
+/* ---------- slide helpers ---------- */
+const SL=[];const LSTART={};let MAP=1,P2=0,TEST=0;
+function slide(sec,tag,tc,title,ua,body,o){o=o||{};SL.push({sec,p2:!!o.p2,html:`${LOGO(36,'mini')}<div class="hd"><span class="tag ${tc}">${tag}</span><h2>${title}</h2>${ua?`<div class="ua">${ua}</div>`:''}</div><div class="bd">${body}</div>`})}
+const eslide=(...a)=>slide(...a,{p2:true});
+let rs=11;const rnd=()=>{rs=(rs*9301+49297)%233280;return rs/233280};
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function MC(n,q,opts,img){const ok=opts[0];const sh=shuffle(opts);return `<div class="q${img?' hasimg':''}" data-ans="${ok}"><span class="n">${n}</span>${img?`<span class="qi">${img}</span>`:''}<span class="qt">${q.replace('___','<span class="gap">&nbsp;</span>')}</span><div class="opts">${sh.map(o=>`<button class="opt" data-ok="${o===ok?1:0}">${o}</button>`).join('')}</div></div>`}
+const ROOMS={L1:{name:'Dressing room',topic:'a / an',f:['dress','bow','hat'],c:'#FFD9EB'},
+L2:{name:'Living room',topic:'I, you, he, she…',f:['couch','tv','plant'],c:'#DDF5EC'},
+L3:{name:'Playroom',topic:'my, your, his, her…',f:['teddy','football','puzzle'],c:'#FFF0C4'},
+L4:{name:'Kitchen',topic:'this, that, these, those',f:['cupcake','teapot','cake'],c:'#FFE2D4'},
+L5:{name:'Bedroom',topic:'there is / there are',f:['bed','mirror','picture'],c:'#E8DDFF'},
+L6:{name:'Party room',topic:'am / is / are',f:['balloon','cakeb','tada'],c:'#FFDDEA'},
+L7:{name:'Music room',topic:'can / can’t',f:['mic','piano','dance'],c:'#DCEEFF'},
+L8:{name:'Pet corner',topic:'have got / has got',f:['dog','rabbit','hamster'],c:'#E4F6D6'}};
+const LV=k=>{LSTART[k]=SL.length};
+const LVBTN=k=>`<button class="lvb" data-level="${k}">🏠 Level complete! Decorate the ${ROOMS[k].name.toLowerCase()}</button>`;
+function HOUSE(mini){return `<div class="house${mini?' mini':''}"><div class="roof"><svg viewBox="0 0 640 80" preserveAspectRatio="none" aria-hidden="true"><path d="M8,78 L320,6 L632,78 Z" fill="#FF8DBF" stroke="#F06AA4" stroke-width="5" stroke-linejoin="round"/><circle cx="320" cy="42" r="14" fill="#FFE1EE" stroke="#F06AA4" stroke-width="4"/></svg><span>Lulu’s House</span></div>
+<div class="rooms">${Object.entries(ROOMS).map(([k,r],i)=>`<button class="room" data-room="${k}" data-go="${k}" style="--rc:${r.c}"><span class="rl">Level ${i+1}</span><span class="rn">${r.name}</span><span class="rt">${r.topic}</span><span class="rf">${r.f.map(n=>IMG(n,mini?30:46)).join('')}</span><span class="rk"></span></button>`).join('')}</div><div class="ground"></div></div>`}
+
+/* =========================== PART 1 · ROUND UP 1 REVIEW =========================== */
+/* 1 TITLE */
+SL.push({sec:'Start',html:`<div class="float" style="left:600px;top:40px;--r:-8deg">${IMG('balloon',90)}</div>
+<div class="float" style="left:690px;top:430px;animation-delay:-1.2s">${IMG('sparkles',64)}</div>
+<div class="float" style="right:40px;top:60px;animation-delay:-2s">${IMG('heart',70)}</div>
+<div class="coverdoll">${DOLL(['dress','bow','unicorn','icecream'])}</div>
+<div class="cover">${LOGO(48)}
+<div class="chips"><span class="tag t-pink">Round Up 1 · Review</span><span class="tag t-gold">Smart Junior 4 · Unit 3</span></div>
+<h1>Lulu’s<br><span>Dream House</span></h1>
+<div class="lead">Hi, Katya! Dress up the doll, decorate the rooms and fly to Egypt. Let’s play in English!</div>
+<div class="covercat">${IMG('lingo-cat',150,'height:188px;width:150px')}<div class="bubble" style="margin-bottom:40px">I’m Lingo! Let’s build<br>a dream house together! 🏠</div></div></div>`});
+
+/* 2 MAP */
+SL.push({sec:'Lesson map',html:`${LOGO(36,'mini')}<div class="hd"><span class="tag t-lilac">Lesson map</span><h2>Your dream house</h2><div class="ua">Кожен рівень — нова кімната. Пройдіть рівень, і кімната стане гарною! Натисніть на кімнату, щоб грати.</div></div>
+<div class="bd mapbd">${HOUSE()}<div class="mapside">
+<div class="catbox">${IMG('lingo-cat',112,'height:140px;width:112px')}<div class="bubble">Finish a level, and Lulu’s room gets new things! ✨</div></div>
+<button class="ticket" data-goto="P2">${IMG('plane',52)}<span><b>Part 2 · Egypt</b><small>Smart Junior 4 · Unit 3 review</small></span></button>
+<button class="ticket" data-goto="TEST">${IMG('crown',52)}<span><b>Final test</b><small>5–7 min · Round Up + Egypt</small></span></button>
+<div class="plan">⏱ План на 60 хв: warming up 3 хв → рівні 1–8 (Round Up 1) ≈ 25 хв → Egypt (Smart Junior 4) ≈ 25 хв → final test 5–7 хв.</div>
+<button class="bigb mint" id="cont" hidden>Continue ▶</button>
+</div></div>`});
+
+/* 3 WARMING UP */
+const TALK=[['wave','What’s your name? How are you?','My name is … I’m fine, thanks!'],['cakeb','How old are you? When is your birthday?','I’m … . My birthday is in …'],['dog','Have you got a pet?','Yes, I have. I’ve got a … / No, I haven’t.'],
+['swim','Can you swim?','Yes, I can. / No, I can’t.'],['tv','Is there a TV in your room?','Yes, there is. / No, there isn’t.'],['gamepad','What games do you like?','I like …']];
+slide('Warming up','Warming up','t-mint','Hello, Katya! Let’s chat','Клікніть на картку: питання прозвучить, і з’явиться підказка для відповіді.',
+`<div class="g3 talk" style="flex:1;grid-template-rows:1fr 1fr">${TALK.map(([im,q,s],k)=>`<div class="card tk" data-q="${q}"><span class="n">${k+1}</span>${IMG(im,84)}<div class="tx"><div class="qq">${q}</div><div class="st">${s}</div></div></div>`).join('')}</div>`);
+
+/* 4 LEVEL 1 · a / an — dress up */
+LV('L1');
+const DR=[['dress','dress','a','dress'],['hat','hat','a','hat'],['bow','bow','a','bow'],['scarf','scarf','a','scarf'],['bag','bag','an','orange bag'],['icecream','icecream','an','ice cream'],['owl','owl','an','owl'],['unicorn','unicorn','a','unicorn']];
+const DC=([l,im,a,w])=>`<div class="card dc" data-l="${l}" data-a="${a}" data-w="${a} ${w}">${l==='unicorn'?'<span class="tricky">Tricky!</span>':''}${IMG(im,78)}<div class="dct"><div class="dw"><span class="gap">&nbsp;</span> ${w}</div><div class="abs"><button class="ab" data-v="a">a</button><button class="ab" data-v="an">an</button></div></div></div>`;
+slide('Level 1 · a / an','Level 1 · Dressing room','t-pink','Dress up Lulu: a or an?','Оберіть a або an — і річ одразу з’явиться на Лулу!',
+`<div class="dress"><div class="dcol">${DR.slice(0,4).map(DC).join('')}</div>
+<div class="dmid">${DOLL([],'dd')}<div class="rulep"><span><b class="kp">a</b> + приголосний звук: a dress</span><span><b class="kl2">an</b> + a, e, i, o, u: an owl</span></div>
+<div class="unitip" id="unitip" hidden>🦄 <b>a unicorn</b>: u тут звучить як «ю» [ju:], тому <b>a</b>!</div>${LVBTN('L1')}</div>
+<div class="dcol">${DR.slice(4).map(DC).join('')}</div></div>`);
+
+/* 5 LEVEL 2 · personal pronouns */
+LV('L2');
+const LULU=DOLL(['bow'],null,'','58 34 204 204').replace('class="doll"','class="doll" style="width:50px;height:50px"');
+const TAG=(n,t,raw)=>`<span class="tagimg">${raw||IMG(n,50)}<b>${t}</b></span>`;
+const PR=[[TAG('girl','Mia'),'Mia → ___ is on the sofa.',['She','He','It']],
+[TAG('boy','Leo'),'Leo → ___ is ten.',['He','She','They']],
+[TAG('cat','the cat'),'the cat → ___ is under the table.',['It','They','We']],
+[TAG('twins','Bella & Rosie'),'Bella and Rosie → ___ are sisters.',['They','We','She']],
+[TAG('heart','Lulu & Katya'),'Lulu & Katya: “___ are friends!”',['We','They','You']],
+[TAG('grandma','Grandma'),'Grandma → ___ is in the kitchen.',['She','He','It']],
+[TAG('dad','Dad & Leo'),'Dad and Leo → ___ are in the garden.',['They','We','He']],
+[TAG('','Lulu',LULU),'“Are you Lulu?” — “Yes, ___ am.”',['I','you','she']]];
+slide('Level 2 · pronouns','Level 2 · Living room','t-mint','Who is in the living room?','Замініть ім’я на займенник. Скажіть усе речення вголос.',
+`<div class="g2 mcg" style="gap:10px 16px">${PR.map((x,i)=>MC(i+1,x[1],x[2],x[0])).join('')}</div>
+<div class="foot"><div class="pchips">${['I','you','he','she','it','we','they'].map(p=>`<span class="pchip">${p}</span>`).join('')}</div>${LVBTN('L2')}</div>`);
+
+/* 6 LEVEL 3 · possessive adjectives */
+LV('L3');
+const POS=[['I','my','teddy','my teddy'],['you','your','gamepad','your game'],['he','his','football','his ball'],['she','her','bike','her bike'],['it','its','dog','its bed'],['we','our','puzzle','our puzzle'],['they','their','backpack','their bags']];
+slide('Level 3 · my, your…','Level 3 · Playroom','t-gold','my, your, his, her…','Кожен займенник має «друга», який показує, чиє це. Скажіть пару, потім клікніть.',
+`<div class="g7" style="flex:1">${POS.map(([p,m,im,e])=>`<div class="card pos" data-say="${p}, ${m}"><span class="pp1">${p}</span><span class="arr">↓</span>${R(m)}${IMG(im,84)}<span class="pe">${e}</span></div>`).join('')}</div>
+<div class="g2"><div class="card gbox"><span class="h kp">’s = чиє?</span><br>Mia’s bike = <b class="kl2">her</b> bike 🚲<br>Leo’s ball = <b class="kl2">his</b> ball ⚽</div>
+<div class="card gbox"><span class="h kp">Whose…?</span><br>Whose bike is it? — It’s <b class="kl2">Mia’s</b>.<br>⚠️ <b>their</b> = їхній, <b>there</b> = там</div></div>`);
+const WH=[[TAG('teddy','Mia'),'Whose teddy is it? — It’s ___ teddy.',['Mia’s','Mia','Mias']],
+[TAG('football','Leo'),'It’s Leo’s ball. It’s ___ ball.',['his','her','its']],
+[TAG('bike','Mia'),'This is Mia’s bike. It’s ___ bike.',['her','his','their']],
+[TAG('dog','the dog'),'The dog has got a bed. It’s ___ bed.',['its','it’s','it']],
+[TAG('backpack','Bella & Rosie'),'The twins’ bags? They’re ___ bags.',['their','there','our']],
+[TAG('gamepad','Katya'),'Katya says: “This is ___ game!”',['my','your','her']],
+[TAG('puzzle','Leo & I'),'Leo and I: “It’s ___ puzzle!”',['our','we','their']],
+[TAG('crayon','Lulu'),'“Lulu, is this ___ crayon?” — “Yes!”',['your','you','my']]];
+slide('Level 3 · Whose?','Level 3 · Playroom','t-gold','Whose is it?','Подивіться на бирочки з іменами й оберіть правильне слово.',
+`<div class="g2 mcg" style="gap:10px 16px">${WH.map((x,i)=>MC(i+1,x[1],x[2],x[0])).join('')}</div>
+<div class="foot"><span class="hint">🗣 Katya, whose pencil case is it? Whose phone is it?</span>${LVBTN('L3')}</div>`);
+
+/* 8 LEVEL 4 · this / that / these / those */
+LV('L4');
+const NEAR=(n,k)=>{k=k||1;return `<span class="nf near"><span>${Array(k).fill(IMG(n,k>2?27:k>1?38:58)).join('')}</span><i>near · here</i></span>`};
+const FAR=(n,k)=>{k=k||1;return `<span class="nf far"><span class="shelf">${Array(k).fill(IMG(n,28)).join('')}</span><i>far · there</i></span>`};
+const DMQ=[[NEAR('cupcake'),'___ cupcake is pink.',['This','That','These']],
+[FAR('teapot'),'___ is Grandma’s teapot.',['That','Those','These']],
+[NEAR('strawberry',3),'___ strawberries are yummy!',['These','This','Those']],
+[FAR('cookie',2),'___ cookies are for Leo.',['Those','That','These']],
+[FAR('cake'),'Is ___ your cake? — Yes, it is.',['that','those','these']],
+[NEAR('donut',2),'What are ___ ? — They’re donuts.',['these','this','that']]];
+slide('Level 4 · this, that…','Level 4 · Kitchen','t-peach','This or that? These or those?','Близько (here) чи далеко (there)? Одне чи багато?',
+`<div class="dm"><div class="dgrid"><span></span><b class="dh">one</b><b class="dh">many</b>
+<b class="dv">near<small>here</small></b><div class="card dcell"><span class="dw2 kp">this</span>${IMG('cupcake',56)}<i>this cupcake</i></div><div class="card dcell"><span class="dw2 kp">these</span><span>${IMG('cupcake',44)}${IMG('cupcake',44)}</span><i>these cupcakes</i></div>
+<b class="dv">far<small>there</small></b><div class="card dcell far"><span class="dw2 kl2">that</span>${IMG('cake',34)}<i>that cake</i></div><div class="card dcell far"><span class="dw2 kl2">those</span><span>${IMG('cookie',30)}${IMG('cookie',30)}</span><i>those cookies</i></div></div>
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0"><div class="g2 mcg" style="gap:10px 14px;grid-template-columns:1fr 1fr">${DMQ.map((x,i)=>MC(i+1,x[1],x[2],x[0])).join('')}</div>
+<div class="foot">${LVBTN('L4')}</div></div></div>`);
+
+/* 9 LEVEL 5 · there is / there are — decorate the bedroom */
+LV('L5');
+const BR={bed:[[300,92,240]],teddy:[[346,156,56],[402,150,56],[458,156,56]],mirror:[[496,20,82]],picture:[[176,26,60],[244,16,60],[312,26,60],[380,16,60]],
+plant:[[2,182,86],[140,182,86],[70,236,82]],cat:[[226,250,78]],tv:[[216,136,84]],chair:[[524,206,72],[172,252,66]]};
+const BR_T={bed:1,teddy:2,mirror:1,picture:3,plant:2,cat:1,tv:0,chair:0};
+const BR_N={bed:'bed',teddy:'teddy bear',mirror:'mirror',picture:'picture',plant:'plant',cat:'cat',tv:'TV',chair:'chair'};
+const BR_S=[['There is a big bed.','bed'],['There are two teddy bears on the bed.','teddy'],['There is a mirror on the wall.','mirror'],['There are three pictures on the wall.','picture'],
+['There are two plants next to the window.','plant'],['There is a cat next to the bed.','cat'],['There isn’t a TV.','tv'],['There aren’t any chairs.','chair']];
+const ORDER=['picture','mirror','plant','tv','bed','teddy','chair','cat'];
+const SCENE=(id,state,stat)=>`<div class="scene${stat?' static':''}" id="${id}"><div class="fl"></div>${IMG('window',112,'left:36px;top:30px')}
+${ORDER.map(t=>BR[t].map(([x,y,w],s)=>`<img src="img/${t==='teddy'?'teddy':t}.webp" alt="${BR_N[t]}" class="it${state&&s<(state[t]||0)?' show':''}" data-t="${t}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px">`).join('')).join('')}</div>`;
+slide('Level 5 · there is / are','Level 5 · Bedroom','t-lilac','Decorate Lulu’s bedroom!','Прочитайте речення і поставте речі в кімнату: скільки треба — стільки разів і натискайте. Клік на річ у кімнаті прибирає її.',
+`<div class="bed2"><div class="card sent" id="brs">${BR_S.map(([s,t],i)=>`<div data-t="${t}"><span class="mk">${i+1}</span><span>${s}</span></div>`).join('')}</div>
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0">${SCENE('br')}
+<div class="palette">${Object.keys(BR_N).map(t=>`<button class="pal" data-add="${t}">${IMG(t,40)}<span>${BR_N[t]}</span></button>`).join('')}</div>
+<div class="brbtns"><button class="bigb" id="brCheck">✓ Check</button><button class="bigb ghost" id="brClear">↺ Clear</button><span class="brmsg" id="brMsg"></span></div></div></div>`);
+const BQ=[['Is there a TV in the room? — No, ___ .',['there isn’t','there aren’t','it isn’t']],
+['Are there any plants? — Yes, ___ .',['there are','there is','they is']],
+['Is there a cat next to the bed? — ___',['Yes, there is.','Yes, there are.','No, there isn’t.']],
+['How many pictures ___ there? — Three.',['are','is','am']],
+['___ there any chairs? — No, there aren’t.',['Are','Is','Am']],
+['There ___ a mirror on the wall.',['is','are','am']]];
+slide('Level 5 · questions','Level 5 · Bedroom','t-lilac','Is there…? Are there…?','Подивіться на кімнату Лулу й дайте коротку відповідь.',
+`<div class="bed2" style="grid-template-columns:432px 1fr"><div style="display:flex;flex-direction:column;gap:12px"><div class="smallroom">${SCENE('br2',BR_T,true)}</div>
+<div class="card gbox sm"><b class="kl2">Is there</b> a …? — Yes, there <b class="kp">is</b>. / No, there <b class="kp">isn’t</b>.<br><b class="kl2">Are there any</b> …? — Yes, there <b class="kp">are</b>. / No, there <b class="kp">aren’t</b>.</div><div class="foot" style="justify-content:flex-start">${LVBTN('L5')}</div></div>
+<div class="mcg inl" style="display:flex;flex-direction:column;gap:9px;min-width:0">${BQ.map((x,i)=>MC(i+1,x[0],x[1])).join('')}</div></div>`);
+
+/* 11 LEVEL 6 · to be */
+LV('L6');
+const GUESTS=[['boy','Leo','10','Ukraine','green','hungry 🍕'],['girl','Mia','11','Poland','purple','happy 😊'],['twins','Bella and Rosie','9','England','pink','excited 🎉']];
+const PROF=GUESTS.map(([im,n,a,f,c,t])=>`<div class="card prof">${IMG(im,66)}<div><div class="pn">${n}</div><div class="pf">Age: <b>${a}</b> · From: <b>${f}</b><br>Favourite colour: <b>${c}</b><br>Today: <b>${t}</b></div></div></div>`).join('');
+const BE=[['Leo ___ ten years old.',['is','are','am']],['Mia ___ from England. She’s from Poland.',['isn’t','aren’t','is']],
+['Bella and Rosie ___ hungry. They’re excited.',['aren’t','isn’t','are']],['I ___ Lulu. I’m a doll!',['am','is','are']],
+['Is Leo from Ukraine? — ___',['Yes, he is.','Yes, he are.','No, he isn’t.']],['Are the twins nine? — ___',['Yes, they are.','Yes, they is.','No, they aren’t.']],
+['How old ___ Mia? — She’s eleven.',['is','are','am']],['Where ___ Bella and Rosie from? — England.',['are','is','am']]];
+slide('Level 6 · am / is / are','Level 6 · Party room','t-pink','Meet the party guests!','am / is / are: стверджування, заперечення, питання й короткі відповіді.',
+`<div class="party"><div style="display:flex;flex-direction:column;gap:10px">${PROF}<div class="card gbox sm" style="padding:8px 14px">I <b class="kp">am</b> · he / she / it <b class="kp">is</b> · we / you / they <b class="kp">are</b><br>❌ isn’t · aren’t · I’m not</div></div>
+<div class="mcg cols2" style="display:grid">${BE.map((x,i)=>MC(i+1,x[0],x[1])).join('')}</div></div>`);
+const WB=[['Is Leo ten','Yes, he is.'],['Where is Mia from','She’s from Poland.'],['Are the twins hungry','No, they aren’t. They’re excited.'],['What is Leo’s favourite colour','It’s green.'],['Are you happy today','Yes, I am! / No, I’m not.']];
+const WBS=WB.map(([t,a],i)=>{const w=t.split(' ');let s=shuffle(w);let g=0;while(s.join(' ')===t&&g++<9)s=shuffle(w);
+return `<div class="card wb" data-t="${t}"><span class="n">${i+1}</span><div class="wbl"><div class="wbans"></div><div class="wbt">${s.map(x=>`<button class="tile">${x}</button>`).join('')}</div></div><div class="wba"><button class="wbr" aria-label="Start again">↺</button>${R(a)}</div></div>`}).join('');
+slide('Level 6 · questions','Level 6 · Party room','t-pink','Make the questions!','Натискайте слова по порядку, щоб скласти питання. Потім дайте відповідь і перевірте її кліком.',
+`<div style="display:flex;flex-direction:column;gap:11px">${WBS}</div><div class="foot"><span class="hint">💡 Питання з to be: спершу am / is / are, потім хто: <b>Is Leo…? Are you…?</b></span>${LVBTN('L6')}</div>`);
+
+/* 13 LEVEL 7 · can */
+LV('L7');
+const TAL=[['sing','sing',1],['dance','dance',1],['piano','play the piano',0],['swim','swim',1],['horse','ride a horse',0],['skate','skate',1],['palette','draw',0],['cartwheel','do a cartwheel',1]];
+const CN=[['Lulu ___ sing.',['can','can’t','cans']],['She ___ play the piano.',['can’t','can','isn’t']],
+['Can Lulu swim? — ___',['Yes, she can.','Yes, she does.','No, she can’t.']],['Can she ride a horse? — ___',['No, she can’t.','No, she isn’t.','Yes, she can.']],
+['What ___ Lulu do? — She can skate and dance.',['can','is','does']],['Can she ___ a cartwheel? — Yes, she can!',['do','does','to do']]];
+slide('Level 7 · can','Level 7 · Music room','t-sky','Lulu’s talent show','can / can’t: що Лулу вміє, а що ні? Подивіться на ✓ і ✗.',
+`<div class="tal"><div style="display:flex;flex-direction:column;gap:12px"><div class="tboard">${TAL.map(([im,v,y])=>`<div class="card tt">${IMG(im,62)}<span>${v}</span><i class="${y?'y':'x'}">${y?'✓':'✗'}</i></div>`).join('')}</div>
+<div class="card gbox sm">She <b class="kp">can</b> sing. · She <b class="kp">can’t</b> play the piano.<br><b class="kl2">Can</b> she swim? — Yes, she <b class="kl2">can</b>. / No, she <b class="kl2">can’t</b>.</div></div>
+<div style="display:flex;flex-direction:column;gap:9px;min-width:0"><div class="mcg inl" style="display:flex;flex-direction:column;gap:9px">${CN.map((x,i)=>MC(i+1,x[0],x[1])).join('')}</div>
+<div class="foot"><span class="hint">🗣 Katya, can you skate? What can you do?</span>${LVBTN('L7')}</div></div></div>`);
+
+/* 14 LEVEL 8 · have got */
+LV('L8');
+const PETS=[['dog','a puppy'],['rabbit','a rabbit'],['kitten','a kitten'],['hamster','a hamster'],['parrot','a parrot']];
+const OWN=[['girl','Mia',['dog','rabbit']],['boy','Leo',['parrot']],['twins','Bella & Rosie',['kitten','hamster']]];
+const HG=[['Mia ___ got a puppy and a rabbit.',['has','have','is']],['Bella and Rosie ___ got a kitten.',['have','has','are']],
+['Leo ___ got a puppy. He’s got a parrot.',['hasn’t','haven’t','isn’t']],['Has Mia got a rabbit? — ___',['Yes, she has.','Yes, she is.','No, she hasn’t.']],
+['Have the twins got a parrot? — ___',['No, they haven’t.','No, they hasn’t.','Yes, they have.']],['What pet ___ Leo got? — A parrot.',['has','have','does']],
+['“___ you got a pet, Katya?”',['Have','Has','Are']]];
+slide('Level 8 · have got','Level 8 · Pet corner','t-mint','Who has got a pet?','have got / has got: у кого який улюбленець?',
+`<div class="party" style="grid-template-columns:410px 1fr"><div style="display:flex;flex-direction:column;gap:10px">
+<table class="pets"><tr><th></th>${PETS.map(([im,t])=>`<th>${IMG(im,36)}${t}</th>`).join('')}</tr>
+${OWN.map(([im,n,has])=>`<tr><td class="who">${IMG(im,34)}${n}</td>${PETS.map(([p])=>has.includes(p)?'<td class="y">✓</td>':'<td class="x">·</td>').join('')}</tr>`).join('')}</table>
+<div class="card gbox sm">I / you / we / they <b class="kp">have got</b> (’ve got)<br>he / she / it <b class="kp">has got</b> (’s got)<br>❌ <b>haven’t got</b> / <b>hasn’t got</b><br><b class="kl2">Has</b> she got…? — Yes, she <b class="kl2">has</b>. / No, she <b class="kl2">hasn’t</b>.</div><div class="foot" style="justify-content:flex-start">${LVBTN('L8')}</div></div>
+<div class="mcg inl" style="display:flex;flex-direction:column;gap:8px;min-width:0">${HG.map((x,i)=>MC(i+1,x[0],x[1])).join('')}</div></div>`);
+
+/* =========================== PART 2 · SMART JUNIOR 4, UNIT 3 (EGYPT) =========================== */
+P2=SL.length;
+SL.push({sec:'Part 2 · Egypt',p2:true,html:`<div class="sunb"></div><div class="float" style="right:150px;top:84px">${IMG('sun',100)}</div>
+<div style="position:absolute;right:40px;bottom:46px">${SV.pyr(470)}</div>
+<div class="walk" style="left:1300px">${IMG('camel',110)}</div>
+<div class="float" style="right:600px;top:96px;--r:-10deg">${IMG('plane',110)}</div>
+<div class="p2doll">${DOLL(['dress','hat','scarf'])}${IMG('suitcase',110,'margin-left:-60px;margin-bottom:6px')}</div>
+<div class="cover">${LOGO(48)}<span class="tag tag-n">Part 2 · Smart Junior 4 · Unit 3 · Review</span>
+<h1 class="eg">Lulu goes<br><span>to Egypt!</span></h1>
+<div class="lead" style="max-width:520px">Pyramids, camels, mummies and the past simple. Let’s explore! 🧭</div>
+<div class="hint">Повторюємо юніт 3: слова, Past Simple, історія і лист Кевіна.</div></div>`});
+
+/* LET'S TALK */
+const TK=[['think','What did you do yesterday?','Yesterday I …'],['alarm','What time did you wake up today?','I woke up at … o’clock.'],['folder','Did you do a project at school last week?','Yes, I did. / No, I didn’t.'],
+['camel','Would you like to ride a camel in the desert? Why? / Why not?','Yes, I would, because … / No, I wouldn’t, because …'],['globe','What do you know about Egypt?','Egypt is in Africa. There are …']];
+eslide('Egypt · Warming up','Warming up','tag-n','Let’s talk!','Клікніть на картку: питання прозвучить, і з’явиться підказка для відповіді.',
+`<div class="g5" style="flex:1">${TK.map(([im,q,s],k)=>`<div class="card tk" data-q="${q}"><span class="n">${k+1}</span>${IMG(im,92)}<div class="qq">${q}</div><div class="st">${s}</div></div>`).join('')}</div>`);
+
+/* PAST OR PRESENT */
+const PP=[['There are two deserts in Egypt.','pr'],['Egyptians speak Arabic.','pr'],['Egyptians made cat mummies.','pa'],['The Nile River is in Egypt.','pr'],['Egyptian camels have got one hump.','pr'],
+['Egyptians play football.','pr'],['Egyptians taught monkeys to pick fruit from trees.','pa'],['The weather in Egypt is very hot.','pr'],['Egyptians wore wigs at celebrations.','pa']];
+eslide('Egypt · Warming up','Warming up · Egypt','tag-n','Past or Present?','Це було колись (Past) чи так є зараз (Present)? Натисніть кнопку.',
+`<div class="g3" style="gap:10px">${PP.map(([s,a],k)=>`<div class="card pp" data-a="${a}"><span class="n" style="width:28px;height:28px;font-size:15px">${k+1}</span><span class="s">${s}</span><span style="display:flex;flex-direction:column;gap:5px"><button class="ppb pa">PAST</button><button class="ppb pr">PRESENT</button></span></div>`).join('')}</div>
+<div class="card strip"><span style="color:var(--nile)">● Present:</span> now, every day, usually <span style="margin-left:18px;color:var(--terra)">● Past:</span> yesterday, last month, ago, long ago, in the past</div>`);
+
+/* VOCABULARY */
+const VC=(w,pic,d,e,u,h=218)=>`<div class="fc" style="height:${h}px" data-w="${w}"><div class="in"><div class="f">${SAY(w)}${pic}<div class="w">${w}</div><div class="tap">TAP TO FLIP</div></div><div class="b">${SAY(e)}<div class="w2">${w}</div><div class="d">${d}</div><div class="e">“${e}”</div><div class="u">${u}</div></div></div></div>`;
+const TRE=`<div style="display:flex;align-items:flex-end;gap:2px">${IMG('crown',52)}${IMG('gem',46)}${IMG('coin',48)}</div>`;
+eslide('Egypt · Words','Words · Egypt 1','tag-g','Things in Egypt','Подивіться, послухайте 🔊 і повторіть. Клік на картку — пояснення, приклад і переклад.',
+`<div class="g3" style="flex:1">
+${VC('pyramid',SV.pyr(120),'a very big old building in Egypt with a pointed top','There are big pyramids in Egypt.','піраміда')}
+${VC('tomb',SV.tomb(104),'a place for the body of a dead person','His family put the ring in his tomb.','гробниця')}
+${VC('mummy',SV.mummy(64),'a dead body wrapped in bandages','Ancient Egyptians made mummies.','мумія')}
+${VC('bandages',IMG('bandage',86),'long pieces of cloth','Egyptians wrapped mummies in bandages.','бинти')}
+${VC('treasure',TRE,'gold, jewels and other very expensive things','I liked the mummies’ treasures!','скарб')}
+${VC('gold',IMG('coin',86),'a yellow metal for rings and coins','The ring is gold.','золото')}</div>`);
+eslide('Egypt · Words','Words · Egypt 2','tag-g','Places and celebrations','Клік на картку — пояснення, приклад і переклад.',
+`<div class="g5" style="flex:1;align-content:center">
+${VC('desert',IMG('desert',96),'a hot, dry place with a lot of sand','There are two deserts in Egypt.','пустеля',300)}
+${VC('wig',SV.wig(100),'false hair you wear on your head','Egyptians wore wigs at celebrations.','перука',300)}
+${VC('celebration',IMG('party',96),'a big party; people are happy and have fun','We had a big celebration.','свято',300)}
+${VC('ring',IMG('ring',96),'you wear it on your finger','The prince always wore a special ring.','каблучка',300)}
+${VC('Egypt → Egyptian',SV.egypt(110),'Egypt is a country in Africa.','Egyptian cats are beautiful.','Єгипет → єгипетський',300)}</div>`);
+eslide('Egypt · Words','Words · people & animals','tag-g','People and animals','Клік на картку — пояснення, приклад і переклад.',
+`<div class="g5" style="flex:1;align-content:center">
+${VC('prince',IMG('prince',96),'the son of a king','He was a prince.','принц',300)}
+${VC('classmates',IMG('classmates',96),'the children in your class at school','Archie and his classmates are at the museum.','однокласники',300)}
+${VC('camel',IMG('camel',96),'a big animal with one or two humps; it lives in the desert','We rode camels to the pyramids.','верблюд',300)}
+${VC('mosquito',IMG('mosquito',96),'a very small insect; it can bite you','A mosquito bit him.','комар',300)}
+${VC('snake',IMG('snake',96),'a long animal with no legs','A snake bit him.','змія',300)}</div>`);
+eslide('Egypt · Words','Words · the body','tag-g','Parts of the body','Клік на картку — пояснення, приклад і переклад.',
+`<div class="g5" style="align-content:center">
+${VC('body',IMG('body',96),'all of you: head, arms, legs…','Our body needs water.','тіло',270)}
+${VC('stomach',SV.stomach(96),'food goes there after you eat','My stomach hurts.','шлунок',270)}
+${VC('brain',IMG('brain',96),'the part of your head you think with','We think with our brain.','мозок',270)}
+${VC('face',IMG('face',96),'eyes, nose and mouth are on it','She has a happy face.','обличчя',270)}
+${VC('hump',IMG('camel',96),'the big round part on a camel’s back','Egyptian camels have got one hump.','горб',270)}</div>
+<div class="card strip">${SV.mummy(44)}<span>🤓 <b>Mummy facts:</b> Egyptians took out the <span class="k">stomach</span> and the <span class="k">brain</span>. Mummies <span class="kn">dried</span> for 40 days. Then Egyptians <span class="kn">wrapped</span> them in bandages and sometimes painted a <span class="k">face</span> on them.</span></div>`);
+const ACT=[['dry','dried','dry','to make something not wet','Dry your hands, please.','сушити'],['wrap','wrapped','gift','to cover something with paper or cloth','Let’s wrap the present.','загортати'],['do a project','did a project','folder','to make something for school','We did a project at school.','робити проєкт'],
+['draw','drew','crayon','to make a picture with a pencil','I drew a cat.','малювати'],['wake up','woke up','alarm','to stop sleeping','I woke up at seven o’clock.','прокидатися'],['teach','taught','teacher','to help someone learn','My dad taught me to swim.','навчати'],
+['speak','spoke','speak','to say words','Egyptians speak Arabic.','говорити'],['bite','bit','mosquito','to cut something with your teeth','A mosquito bit me!','кусати'],['die','died','flower','to stop living','The prince died when he was 12.','помирати']];
+eslide('Egypt · Words','Words · actions','tag-g','Actions: now → past','Скажіть дієслово, потім клік — минула форма і приклад.',
+`<div class="g3" style="grid-template-columns:repeat(9,1fr);gap:9px;flex:1">${ACT.map(([v,p,im,d,e,u])=>`<div class="fc vb" style="height:100%;max-height:330px" data-w="${p}"><div class="in"><div class="f">${IMG(im,72)}<div class="w" style="font-size:22px">${v}</div><div class="tap">TAP</div></div><div class="b">${SAY(v+', '+p)}<div class="u">${v} →</div><div class="w2" style="font-size:22px">${p}</div><div class="e" style="font-size:14px">“${e}”</div><div class="u">${u}</div></div></div></div>`).join('')}</div>`);
+
+/* GUESS THE WORD */
+const RD=[['It’s a big animal. It lives in the desert. It has got one or two humps.','camel','camel'],['It’s a hot, dry place with a lot of sand.','desert','desert'],['It’s a very small insect. It can bite you.','mosquito','mosquito'],['He is the son of a king.','prince','prince'],
+['You wear it on your finger. It can be gold.','ring','ring'],['It’s a big party. People are happy and have fun.','celebration','party'],['It’s false hair. You wear it on your head.','wig',null],['They are the children in your class at school.','classmates','classmates']];
+eslide('Egypt · Game','Game','tag-r','Guess the word!','Прочитайте загадку й назвіть слово. Клік — відповідь.',
+`<div class="g2" style="gap:10px 18px">${RD.map(([t,w,im],k)=>`<div class="card rd" data-w="${w}"><span class="n" style="background:var(--rose)">${k+1}</span><span class="t">${t}</span><span class="a">${im?IMG(im,56):SV.wig(56)}<b>${w}</b></span></div>`).join('')}</div>`);
+
+/* GRAMMAR */
+const TW=[['long ago',8],['in the past',22],['last month',38],['last week',53],['two days ago',69],['yesterday',85]];
+eslide('Egypt · Grammar','Grammar 1','tag-l','Past Simple: when?','Past Simple — дії, які відбулися в минулому. Ці слова підказують: це минуле!',
+`<div class="card" style="padding:14px 10px 6px"><div class="tl"><div class="ln"></div>${TW.map(([w,x])=>`<div class="ch" style="left:${x}%"><span>${w}</span><i></i></div>`).join('')}<div class="now">NOW ☀️</div></div></div>
+<div class="g2" style="gap:14px"><div class="card gbox"><span class="h kl">📅 In the past</span><br>Yesterday I <b class="k">played</b> football.<br>Long ago Egyptians <b class="k">made</b> mummies.</div>
+<div class="card gbox"><span class="h kn">☀️ Now / every day</span><br>I <b class="kn">play</b> football every day.<br>Egyptians <b class="kn">speak</b> Arabic.</div></div>`);
+const RG=[['+ ed','var(--lapis)',[['paint','painted'],['play','played'],['want','wanted'],['watch','watched'],['clean','cleaned']]],
+['e → + d','var(--palm)',[['die','died'],['live','lived'],['like','liked']]],
+['y → ied','var(--terra)',[['dry','dried'],['study','studied'],['cry','cried']]],
+['double letter + ed','var(--rose)',[['wrap','wrapped'],['stop','stopped'],['drop','dropped']]]];
+eslide('Egypt · Grammar','Grammar 2','tag-l','Regular verbs: + ed','Правильні дієслова: додаємо -ed. Скажіть минулу форму, потім клікніть.',
+`<div class="g4" style="flex:1">${RG.map(([h,c,vs])=>`<div class="card rule" style="border-color:${c}"><div class="rh" style="color:${c}">${h}</div>${vs.map(([v,p])=>`<div class="vp" data-say="${p}"><span style="min-width:72px">${v}</span>→ ${R(p)}</div>`).join('')}</div>`).join('')}</div>`);
+const IR=[['be','was / were'],['bite','bit'],['buy','bought'],['do','did'],['draw','drew'],['go','went'],['have','had'],['make','made'],['put','put'],['ride','rode'],['see','saw'],['speak','spoke'],['take','took'],['teach','taught'],['wake up','woke up'],['wear','wore']];
+eslide('Egypt · Grammar','Grammar 3','tag-l','Irregular verbs: learn them by heart!','Неправильні дієслова треба запам’ятати. Клік — минула форма й вимова.',
+`<div class="g4" style="grid-template-columns:repeat(8,1fr);gap:10px;flex:1">${IR.map(([v,p])=>`<div class="card irr" data-say="${v}, ${p}"><span class="v">${v}</span><span style="color:var(--muted);font-weight:900">↓</span><span class="p">${p}</span></div>`).join('')}</div>
+<div class="hint">🎯 Mini game: teacher says a verb — you say the past form before the click!</div>`);
+eslide('Egypt · Grammar','Grammar 4','tag-l','Questions and short answers','Питання: Did + хто + дієслово (початкова форма)?',
+`<div class="fx"><span style="background:var(--terra)">(How / Where / What…)</span><b>+</b><span style="background:var(--lapis)">Did</span><b>+</b><span style="background:var(--nile)">he / she / they…</span><b>+</b><span style="background:var(--palm)">verb</span><b>?</b></div>
+<div style="display:grid;grid-template-columns:1fr 1.15fr;gap:16px;flex:1">
+<div class="card gbox" style="font-size:20px"><span class="h kl">Did … ?</span><br><b class="kl">Did</b> Alex <b class="kn">wake up</b> at ten?<br>— Yes, he <b class="kl">did</b>. / No, he <b class="kl">didn’t</b>.<br><span class="h kl">Wh- questions</span><br>How <b class="kl">did</b> he <b class="kn">die</b>? — A snake bit him.<br>Where <b class="kl">did</b> they <b class="kn">go</b>? — To the museum.<br>What <b class="k">was</b> his name? · How old <b class="k">was</b> he?</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+${MC(1,'Did Alex wake up at ten o’clock yesterday? — No, he ___ .',['didn’t','did','wasn’t'])}
+${MC(2,'Did a snake bite Prince Nebi? — Yes, it ___ .',['did','bit','was'])}
+${MC(3,'How ___ he die? — A snake bit him.',['did','was','does'])}
+${MC(4,'Where did they ___ ? — To the museum.',['go','went','going'])}</div></div>`);
+const BUG=(w,f)=>`<span class="bug"><span class="w">${w}</span><span class="fix">${f}</span></span>`;
+eslide('Egypt · Grammar','Grammar 5','tag-l','Negative: didn’t + verb','Після did / didn’t дієслово стоїть у початковій формі.',
+`<div class="fx"><span style="background:var(--nile)">I / you / he / she / it / we / they</span><b>+</b><span style="background:var(--rose)">didn’t</span><b>+</b><span style="background:var(--palm)">verb</span></div>
+<div class="g2" style="gap:16px"><div class="card gbox">A mosquito <b class="k">didn’t bite</b> him. A snake <b class="kn">bit</b> him.<br>They <b class="k">didn’t go</b> to the zoo. They <b class="kn">went</b> to the museum.</div>
+<div class="card gbox" style="border-color:var(--bad)"><span class="h" style="color:var(--bad)">⚠️ Be careful!</span><br>❌ <s class="x">Did he woke up?</s> → ✅ Did he <b class="kn">wake up</b>?<br>❌ <s class="x">He didn’t went.</s> → ✅ He didn’t <b class="kn">go</b>.</div></div>
+<div style="display:flex;flex-direction:column;gap:9px"><div class="hint">🐞 Find the mistake and click it:</div>
+<div class="card bg"><span class="n">1</span>Did she ${BUG('saw','see')} the pyramids?</div>
+<div class="card bg"><span class="n">2</span>We didn’t ${BUG('rode','ride')} camels.</div>
+<div class="card bg"><span class="n">3</span>The prince ${BUG('didn’t wore','didn’t wear')} a crown.</div></div>`);
+
+/* STORY */
+const ST=[[IMG('bus',70)+IMG('classmates',70),'It’s Thursday morning. Archie and his classmates go to the museum by bus with their teacher, Mrs Harper.'],
+[IMG('museum',70)+SV.mummy(56),'Mrs Harper shows them a mummy from Egypt. He was a prince. His name was Prince Nebi.'],
+[IMG('snake',80),'A snake bit him, and he died when he was 12 years old.'],
+[IMG('ring',64)+SV.tomb(80),'The prince always wore a special ring. When he died, his family put the ring in his tomb.']];
+eslide('Egypt · Story','Story','tag-p','Prince Nebi’s Ring','Послухайте 🔊 або прочитайте історію по частинах.',
+`<div class="g4" style="flex:1">${ST.map(([pic,t],k)=>`<div class="card panel"><span class="n num">${k+1}</span>${SAY(t)}<div class="pic">${pic}</div><p>${t}</p></div>`).join('')}</div>
+<div class="card strip">${IMG('girl',50)}<span>Valerie has got a ring too. Her dad <b class="k">bought</b> it for her birthday. <span style="margin-left:14px;color:var(--palm)">💡 Learning about history is fun!</span></span></div>`);
+const SQ=[['bus','Where did Archie’s class go?','To the museum.'],['bus','How did they get there?','By bus.'],['prince','What was the mummy’s name?','Prince Nebi.'],['snake','How did he die?','A snake bit him.'],['star','How old was he?','He was 12 years old.'],['girl','Who bought Valerie’s ring?','Her dad.']];
+eslide('Egypt · Story','Story · questions','tag-p','Answer the questions','Дайте відповідь на питання до історії. Клік — перевірка.',
+`<div class="g2" style="gap:12px 20px;flex:1">${SQ.map(([im,q,a],k)=>`<div class="card strip" style="font-size:21px"><span class="n">${k+1}</span>${IMG(im,54)}<div style="display:flex;flex-direction:column;gap:4px"><span>${q}</span>${R(a)}</div></div>`).join('')}</div>`);
+
+/* KEVIN'S EMAIL */
+eslide('Egypt · Writing','Writing','tag-r','Kevin’s trip to Egypt','Лист Кевіна: Past Simple, прикметники та and / but. Потім оберіть and або but.',
+`<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:16px;flex:1">
+<div class="mail"><div class="top">${IMG('email',34)}<span>From: Kevin · Subject: My trip to Egypt 🐪</span></div>
+<div class="tx">Last month, Kevin and his family <b class="k">went</b> on a trip to Egypt. It was very <span class="adj">hot</span> <span class="hl-a">and</span> <span class="adj">sunny</span> there. They <b class="k">rode</b> camels to the Pyramids of Giza. The pyramids were very <span class="adj">big</span>. Kevin <b class="k">took</b> a lot of photos. They <b class="k">saw</b> mummies at the museum. They were <span class="adj">scary</span>, <span class="hl-b">but</span> they were <span class="adj">interesting</span> too! Kevin <b class="k">liked</b> the mummies’ treasures. Egypt was fun!</div></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="card strip" style="font-size:17px"><span><span class="hl-a">and</span> — similar ideas · <span class="hl-b">but</span> — different ideas</span></div>
+${MC(1,'It was hot ___ sunny.',['and','but'])}
+${MC(2,'The camel was big ___ friendly.',['and','but'])}
+${MC(3,'The museum was interesting, ___ it was very busy.',['but','and'])}
+${MC(4,'I liked the pyramids, ___ I didn’t like the mosquitoes!',['but','and'])}</div></div>`);
+
+/* SAY IT IN THE PAST */
+const DECK=[['wake up','woke up'],['teach','taught'],['draw','drew'],['bite','bit'],['speak','spoke'],['wear','wore'],['buy','bought'],['ride','rode'],['dry','dried'],['wrap','wrapped'],['die','died'],['go','went'],['see','saw'],['make','made']];
+eslide('Egypt · Game','Final game','tag-r','Say it in the past!','Натисніть «New verb»: у вас 5 секунд, щоб сказати минулу форму! Клік на картку — перевірка.',
+`<div style="display:grid;grid-template-columns:1fr 360px;gap:22px;flex:1">
+<div class="deck"><div class="fc big" id="dk"><div class="in"><div class="f"><div class="tap">VERB</div><div class="w" id="dkv">Ready?</div></div><div class="b"><div class="u" id="dkv2"></div><div class="w2" id="dkp"></div></div></div></div>
+<div class="bar"><i id="dkb"></i></div>
+<div style="display:flex;gap:14px;align-items:center"><button class="bigb eg" id="dkN">🎲 New verb</button><button class="bigb bn" id="dkOk">✓ +1 point</button><span class="cnt" id="dkS">⭐ 0</span></div></div>
+<div class="card gbox" style="font-size:20px;display:flex;flex-direction:column;gap:6px"><span class="h kn">How to play</span><div>1. Click <b>New verb</b>.</div><div>2. Say the past form in 5 seconds.</div><div>3. Click the card to check.</div><div>4. Correct? Click <b>+1 point</b>!</div><div style="margin-top:auto;display:flex;justify-content:center">${IMG('trophy',90)}</div></div></div>`);
+
+/* ASK AND ANSWER */
+const AA=[['alarm','What time did you wake up yesterday?'],['folder','What did you do at school last week?'],['crayon','Did you draw anything last weekend?'],['camel','Did you ride a bike, a horse or a camel last summer?']];
+SL.push({sec:'Egypt · Speaking',p2:true,html:`${LOGO(36,'mini')}<div class="hd"><span class="tag tag-p">Ask and answer</span><h2>Your turn, explorer!</h2><div class="ua">Поставте одне одному питання. Відповідайте повним реченням у Past Simple.</div></div>
+<div class="bd"><div class="g2" style="gap:12px 20px">${AA.map(([im,q])=>`<div class="card strip" style="font-size:21px">${IMG(im,56)}<span>${q}</span>${SAY(q)}</div>`).join('')}</div>
+<div class="card" style="flex:1;display:flex;align-items:center;justify-content:center;gap:26px;padding:14px">${IMG('trophy',110)}<div><div style="font:700 46px var(--display);color:var(--terra)">Great job! 🐪</div><div class="hint" style="font-size:19px">Now — the final test! 👑</div></div>${SV.pyr(200)}</div></div>`});
+
+/* =========================== FINAL TEST + FINISH =========================== */
+TEST=SL.length;
+const FT=[['I’ve got ___ orange bag.',['an','a','the']],['Bella and Rosie? ___ are my friends.',['They','She','We']],['This is Leo’s room. It’s ___ room.',['his','her','he']],
+['Look over there! ___ dolls are pretty.',['Those','This','These']],['There ___ two lamps in my room.',['are','is','am']],['___ she from Ukraine? — Yes, she is.',['Is','Are','Does']],
+['Can you skate? — Yes, I ___ .',['can','do','am']],['___ your sister got a bike?',['Has','Have','Is']],['Yesterday we ___ to the museum.',['went','go','goed']],['Did Kevin ride a camel? — Yes, he ___ .',['did','rode','was']]];
+slide('Final test','Final test · 5–7 min','t-gold','Princess test 👑','Мінітест на все: Round Up 1 + Egypt. Рахуємо відповіді з першої спроби.',
+`<div class="score" id="score">Score: 0 / 10</div><div class="mcg cols2 test" style="display:grid;gap:9px 16px">${FT.map((x,i)=>MC(i+1,x[0],x[1])).join('')}</div>`);
+SL.push({sec:'Finish',html:`${LOGO(36,'mini')}<div class="fin" style="padding:6px 40px 0"><div class="finl"><span class="tag t-pink">The end</span><h2 class="finh">Great job, Katya! 💖</h2>
+<div class="lead">Your dream house is ready. Lulu says: “Thank you, my friend!”</div>${HOUSE(true)}</div>
+<div class="finr">${DOLL(ALL)}<div class="ua">Lingo Coins: натисніть, щоб видати (до 5)</div><div class="crow">${[1,2,3,4,5].map(i=>`<button class="coin" aria-label="Lingo Coin ${i}">${IMG('coin',54)}</button>`).join('')}</div></div></div>`});
+
+/* ---------- build + nav ---------- */
+const st=$('#stage');
+st.insertAdjacentHTML('beforeend',SL.map((s,i)=>`<section class="slide" data-i="${i}">${s.html}</section>`).join('')+
+`<nav class="nav"><span class="sec" id="sec"></span><button class="nb" id="prev" aria-label="Previous slide">◀</button><span id="cnt"></span><button class="nb" id="next" aria-label="Next slide">▶</button><div class="prog"><i id="pg"></i></div><span class="pill" id="stars" title="Stars">⭐ 0</span><button class="pill" id="home">🏠 House</button><button class="pill" id="ans">👀 Show answers</button><button class="pill" id="fs" aria-label="Full screen">⛶</button></nav>
+<div class="lvpop" id="lvpop" hidden><div class="lvbox"><div class="lvst">${IMG('star',50)}${IMG('star',64)}${IMG('star',50)}</div><h3>Level complete!</h3><p id="lvp"></p><div class="lvroom" id="lvroom"></div><div class="lvbtns"><button class="bigb ghost" id="lvmap">🏠 My house</button><button class="bigb" id="lvnext">Next level ▶</button></div></div></div>`);
+const sl=$$('.slide',st);let cur=0,stars=0,ret=null;const done=new Set();
+function go(n){cur=Math.max(0,Math.min(sl.length-1,n));sl.forEach((s,i)=>s.classList.toggle('on',i===cur));st.classList.toggle('p2',!!SL[cur].p2);
+ $('#cnt').textContent=(cur+1)+' / '+sl.length;$('#sec').textContent=SL[cur].sec;$('#pg').style.width=((cur+1)/sl.length*100)+'%';$('#prev').disabled=cur===0;$('#next').disabled=cur===sl.length-1;
+ $('#cont').hidden=!(cur===MAP&&ret!==null);if(cur===sl.length-1){Object.keys(ROOMS).forEach(k=>done.add(k));updHouse()}try{speechSynthesis.cancel()}catch(e){}try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+function fit(){const g=parseFloat(getComputedStyle(document.body).paddingLeft)||16;const s=Math.min((innerWidth-2*g)/1280,(innerHeight-12)/720);st.style.transform=`scale(${Math.max(.1,s)})`}
+addEventListener('resize',fit);fit();
+let ac;function tone(f,d,type='sine',delay=0,vol=.13){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+delay;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const yay=()=>{tone(660,.1);tone(880,.12,'sine',.09);tone(1175,.2,'triangle',.18)},boo=()=>tone(170,.25,'sawtooth',0,.06),fanfare=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',i*.12,.12))};
+let VO=null;function pickV(){try{const vs=speechSynthesis.getVoices();const pref=['Google UK English Female','Libby','Sonia','Maisie','Hazel','Serena','Kate','Stephanie','Martha','Fiona','Tessa','Karen','Samantha','Victoria','Aria','Jenny','Zira','Google US English'];
+ for(const n of pref){const v=vs.find(v=>v.name.includes(n)&&/^en/i.test(v.lang));if(v)return v}return vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){return null}}
+try{speechSynthesis.onvoiceschanged=()=>{VO=pickV()}}catch(e){}
+function say(t){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/→/g,',').replace(/\//g,' or ').replace(/[🍕😊🎉🎤]/gu,''));VO=VO||pickV();if(VO)u.voice=VO;u.lang=VO?VO.lang:'en-GB';u.rate=.85;u.pitch=1.08;s.speak(u)}catch(e){}}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(el){if(RM||!el)return;const sr=st.getBoundingClientRect(),r=el.getBoundingClientRect(),k=sr.width/1280;const cx=(r.left+r.width/2-sr.left)/k,cy=(r.top+r.height/2-sr.top)/k;
+ for(let i=0;i<8;i++){const s=document.createElement('span');s.className='spk';s.textContent=['✨','💖','⭐','💗'][i%4];const a=i/8*6.283,d=50+Math.random()*34;
+  s.style.left=cx+'px';s.style.top=cy+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');st.appendChild(s);setTimeout(()=>s.remove(),850)}}
+function star(n){stars+=n||1;const e=$('#stars');e.textContent='⭐ '+stars;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;st.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function updHouse(){$$('[data-room]',st).forEach(r=>{const k=r.dataset.room,ok=done.has(k);r.classList.toggle('done',ok);$('.rk',r).textContent=ok?'✓ Done':'Play ▶'});
+ $$('.lvb',st).forEach(b=>b.classList.toggle('done',done.has(b.dataset.level)))}
+updHouse();
+/* level complete */
+function complete(k){done.add(k);updHouse();const r=ROOMS[k];$('#lvp').textContent='You decorated the '+r.name.toLowerCase()+'!';
+ const lr=$('#lvroom');lr.style.setProperty('--rc',r.c);lr.innerHTML=r.f.map(n=>IMG(n,70)).join('');
+ $('#lvnext').textContent=k==='L8'?'Part 2: Egypt ✈️':'Next level ▶';$('#lvpop').hidden=false;fanfare();star(3)}
+/* say it in the past deck */
+let dkLast=-1,dkScore=0,dkCur=null;
+function dkNew(){let k;do{k=Math.floor(Math.random()*DECK.length)}while(k===dkLast);dkLast=k;dkCur=DECK[k];const c=$('#dk');c.classList.remove('flip');$('#dkv').textContent=dkCur[0];setTimeout(()=>{$('#dkv2').textContent=dkCur[0]+' →';$('#dkp').textContent=dkCur[1]},300);const b=$('#dkb');b.classList.remove('run');void b.offsetWidth;b.classList.add('run');tone(520,.08);say(dkCur[0])}
+/* multiple choice */
+let score=0;
+function fillQ(q){const g=$('.gap',q);if(g)g.textContent=q.dataset.ans;q.classList.add('done');$$('.opt',q).forEach(o=>{if(o.dataset.ok==='1')o.classList.add('good')})}
+/* dress up */
+function dressOn(card,quiet){const l=card.dataset.l;card.classList.add('done');$('.gap',card).textContent=card.dataset.a;$$('.ab',card).forEach(b=>b.classList.toggle('good',b.dataset.v===card.dataset.a));
+ $$(`#dd [data-l="${l}"]`).forEach(g=>g.classList.add('on'));if(l==='unicorn')$('#unitip').hidden=false;
+ if(!quiet&&$$('.dc',card.parentElement.parentElement).every(c=>c.classList.contains('done'))){setTimeout(()=>{toast('Lulu is ready for the party! ✨');fanfare()},500)}}
+/* bedroom */
+function brCount(scene){const c={};Object.keys(BR_T).forEach(t=>c[t]=$$(`.it.show[data-t="${t}"]`,scene).length);return c}
+function brCheck(){const sc=$('#br'),c=brCount(sc);let all=true;$$('#brs > div').forEach(d=>{const t=d.dataset.t,ok=c[t]===BR_T[t];d.classList.toggle('ok',ok);d.classList.toggle('no',!ok);$('.mk',d).textContent=ok?'✓':'✗';if(!ok)all=false});
+ $('#brMsg').textContent=all?'Perfect! Lulu loves her room! 💖':'Look at the ✗ sentences and try again.';if(all){yay();burst($('#brCheck'));if(!sc.dataset.won){sc.dataset.won=1;star(3)}}else boo()}
+function brSet(state){const sc=$('#br');$$('.it',sc).forEach(i=>i.classList.remove('show'));if(state)Object.keys(BR).forEach(t=>{$$(`.it[data-t="${t}"]`,sc).slice(0,state[t]||0).forEach(i=>i.classList.add('show'))});
+ $$('#brs > div').forEach(d=>{d.classList.remove('ok','no');$('.mk',d).textContent=[...d.parentElement.children].indexOf(d)+1});$('#brMsg').textContent=''}
+/* word builder */
+function wbCheck(wb){const ans=$('.wbans',wb),words=$$('.tile',ans).map(t=>t.textContent).join(' ');
+ if($$('.tile',$('.wbt',wb)).length)return;if(words===wb.dataset.t){wb.classList.add('ok');$('.rev',wb).classList.add('shown');yay();burst(ans);star();say(words+'?')}
+ else{wb.classList.add('bad');boo();setTimeout(()=>{wb.classList.remove('bad');wbReset(wb)},700)}}
+function wbReset(wb){wb.classList.remove('ok','bad');const t=$('.wbt',wb);$$('.wbans .tile',wb).forEach(x=>t.appendChild(x))}
+function wbFill(wb){const t=$('.wbt',wb),a=$('.wbans',wb);wbReset(wb);const tiles=$$('.tile',t);wb.dataset.t.split(' ').forEach(w=>{const i=tiles.findIndex(x=>x.textContent===w&&x.parentElement===t);if(i>-1)a.appendChild(tiles[i])});wb.classList.add('ok');$('.rev',wb).classList.add('shown')}
+
+st.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#next'))return go(cur+1);if(t.closest('#prev'))return go(cur-1);
+ if(t.closest('#fs')){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}return}
+ if(t.closest('#ans'))return showAll();
+ if(t.closest('#home')){if(cur!==MAP){ret=cur;go(MAP)}return}
+ if(t.closest('#cont')){const r=ret;ret=null;return go(r)}
+ if(t.closest('#lvnext')){$('#lvpop').hidden=true;return go(cur+1)}
+ if(t.closest('#lvmap')){$('#lvpop').hidden=true;ret=cur+1;return go(MAP)}
+ const lvb=t.closest('.lvb');if(lvb)return complete(lvb.dataset.level);
+ const room=t.closest('[data-go]');if(room&&LSTART[room.dataset.go]!==undefined){ret=null;return go(LSTART[room.dataset.go])}
+ const tic=t.closest('[data-goto]');if(tic){ret=null;return go(tic.dataset.goto==='P2'?P2:TEST)}
+ const coin=t.closest('.coin');if(coin){coin.classList.toggle('on');if(coin.classList.contains('on')){tone(988,.12,'triangle');burst(coin)}return}
+ const sy=t.closest('.say');if(sy){say(sy.dataset.say);return}
+ /* dress up */
+ const ab=t.closest('.ab');if(ab){const card=ab.closest('.dc');if(card.classList.contains('done'))return;if(ab.dataset.v===card.dataset.a){yay();burst(card);star();say(card.dataset.w);dressOn(card)}else{boo();ab.classList.remove('bad');void ab.offsetWidth;ab.classList.add('bad')}return}
+ /* bedroom */
+ const pal=t.closest('.pal');if(pal){const ty=pal.dataset.add,free=$$(`#br .it[data-t="${ty}"]:not(.show)`)[0];if(free){free.classList.add('show');tone(700,.07)}else{pal.classList.remove('bad');void pal.offsetWidth;pal.classList.add('bad');boo()}return}
+ const it=t.closest('#br .it');if(it){it.classList.remove('show');tone(400,.07);return}
+ if(t.closest('#brCheck'))return brCheck();if(t.closest('#brClear'))return brSet(null);
+ /* word builder */
+ const tile=t.closest('.tile');if(tile){const wb=tile.closest('.wb');if(wb.classList.contains('ok'))return;const inAns=tile.parentElement.classList.contains('wbans');(inAns?$('.wbt',wb):$('.wbans',wb)).appendChild(tile);tone(inAns?420:620,.05);if(!inAns)wbCheck(wb);return}
+ const wbr=t.closest('.wbr');if(wbr){wbReset(wbr.closest('.wb'));$('.rev',wbr.closest('.wb')).classList.remove('shown');return}
+ /* possessive cards */
+ const pos=t.closest('.pos');if(pos){const r=$('.rev',pos);r.classList.toggle('shown');if(r.classList.contains('shown'))say(pos.dataset.say);return}
+ /* Egypt deck */
+ if(t.closest('#dkN'))return dkNew();
+ if(t.closest('#dkOk')){if(!dkCur)return;dkScore++;$('#dkS').textContent='⭐ '+dkScore;yay();return}
+ const dk=t.closest('#dk');if(dk){if(!dkCur)return dkNew();dk.classList.toggle('flip');if(dk.classList.contains('flip'))say(dkCur[0]+', '+dkCur[1]);return}
+ /* multiple choice */
+ const opt=t.closest('.opt');if(opt){const q=opt.closest('.q');if(q.classList.contains('done'))return;const test=q.closest('.test');const first=!q.dataset.tried;q.dataset.tried=1;
+  if(opt.dataset.ok==='1'){yay();burst(opt);fillQ(q);star();if(test&&first){score++;$('#score').textContent='Score: '+score+' / 10'}}
+  else{boo();opt.classList.remove('bad');void opt.offsetWidth;opt.classList.add('bad')}return}
+ const pb=t.closest('.ppb');if(pb){const c=pb.closest('.pp');const a=pb.classList.contains('pa')?'pa':'pr';if(a===c.dataset.a){c.classList.remove('ok-pa','ok-pr');c.classList.add('ok-'+a);yay()}else{pb.classList.remove('no');void pb.offsetWidth;pb.classList.add('no');boo();setTimeout(()=>pb.classList.remove('no'),450)}return}
+ const fc=t.closest('.fc');if(fc){fc.classList.toggle('flip');tone(640,.06);if(fc.classList.contains('flip')&&fc.classList.contains('vb'))say($('.u',fc).textContent.replace('→','')+', '+fc.dataset.w);return}
+ const tk=t.closest('.tk');if(tk){tk.classList.add('shown');say(tk.dataset.q);return}
+ const rd=t.closest('.rd');if(rd){rd.classList.toggle('shown');if(rd.classList.contains('shown')){yay();say(rd.dataset.w)}return}
+ const irr=t.closest('.irr');if(irr){irr.classList.toggle('shown');if(irr.classList.contains('shown'))say(irr.dataset.say);return}
+ const vp=t.closest('.vp');if(vp){const r=$('.rev',vp);r.classList.toggle('shown');if(r.classList.contains('shown'))say(vp.dataset.say);return}
+ const bg=t.closest('.bug');if(bg){bg.classList.toggle('shown');if(bg.classList.contains('shown'))yay();return}
+ const rv=t.closest('.rev');if(rv){rv.classList.toggle('shown');if(rv.classList.contains('shown'))tone(760,.07);return}
+});
+addEventListener('keydown',e=>{if(!$('#lvpop').hidden)return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
+function showAll(){const s=sl[cur];
+ $$('.rev',s).forEach(x=>x.classList.add('shown'));$$('.q:not(.done)',s).forEach(fillQ);
+ $$('.dc:not(.done)',s).forEach(c=>dressOn(c,true));
+ if($('#br',s))brSet(BR_T);
+ $$('.wb:not(.ok)',s).forEach(wbFill);
+ $$('.pp',s).forEach(c=>{c.classList.remove('ok-pa','ok-pr');c.classList.add('ok-'+c.dataset.a)});
+ $$('.fc:not(.big)',s).forEach(c=>c.classList.add('flip'));$$('.tk,.rd,.irr,.bug',s).forEach(x=>x.classList.add('shown'));
+ const dk=$('#dk',s);if(dk&&dkCur)dk.classList.add('flip')}
+let start=0;try{const m=location.hash.match(/^#s(\d+)$/);if(m)start=+m[1]-1}catch(e){}
+go(start);
+</script>
