@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lulu’s Dream House · Homework</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&family=Playfair+Display:wght@800&display=swap">
+<style>
+@page{size:A4;margin:10mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;font:800 14.5px/1.45 'Nunito',sans-serif;color:#34204E}
+.page{page-break-after:always;display:flex;flex-direction:column;gap:10px}
+.page:last-child{page-break-after:auto}
+.top{display:flex;align-items:center;justify-content:space-between;padding-bottom:7px;border-bottom:3px solid #FF8DBF}
+.logo{display:flex;align-items:center;gap:7px}.logo b{font:800 24px 'Playfair Display',serif;color:#152547;line-height:1}.logo small{display:block;font:800 7.5px 'Nunito';letter-spacing:.2em;color:#7B6994;text-transform:uppercase}
+.title{text-align:center}.title b{display:block;font:700 22px 'Fredoka',sans-serif;color:#E2408A;line-height:1.05}.title span{font:800 10px 'Nunito';letter-spacing:.14em;color:#8C5FD6;text-transform:uppercase}
+.name{font:800 12.5px 'Nunito';line-height:1.8}
+.ex{border:2.5px solid #F4C2DA;border-radius:16px;padding:8px 13px 10px;background:#fff;break-inside:avoid}
+.ex h3{margin:0 0 6px;font:700 16px 'Fredoka',sans-serif;display:flex;align-items:center;gap:8px;color:#34204E}
+.ex h3 i{flex:none;font:700 14px 'Fredoka';font-style:normal;background:#FF5C9E;color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.ex h3 em{font:700 12.5px 'Nunito';font-style:normal;color:#7B6994}
+.ex.l h3 i{background:#8C5FD6}.ex.l{border-color:#D9C8F5}
+.ex.e h3 i{background:#E0663A}.ex.e{border-color:#F3D29A}
+.grid{display:grid;gap:5px 18px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.it{display:flex;align-items:center;gap:6px;white-space:nowrap}
+img{display:block;object-fit:contain}
+.ln{display:inline-block;min-width:64px;border-bottom:2px solid #34204E;height:18px;vertical-align:bottom}
+.ln.s{min-width:44px}.ln.l{min-width:130px}.ln.xl{min-width:250px}.ln.full{display:block;width:100%;height:28px}
+.hint{font:700 11.5px 'Nunito';color:#9A86B5}
+.rem{background:#FFF1F8;border:2px dashed #F4A9CB;border-radius:12px;padding:6px 10px;font:800 12.5px/1.45 'Nunito'}
+.rem b{color:#E2408A}
+.row{display:flex;gap:12px;align-items:stretch}
+.room{position:relative;width:390px;height:214px;border-radius:14px;overflow:hidden;border:3px solid #F2B8D3;flex:none;
+  background:linear-gradient(180deg,transparent 0 148px,#E0A879 148px 153px,#EEC093 153px),repeating-linear-gradient(90deg,#FFE4F0 0 17px,#FFD6E8 17px 34px)}
+.room img{position:absolute}
+.room .str{position:absolute;width:2px;background:#B49AC9}
+.tbl{display:grid;gap:8px}
+.cell{border:2px solid #EEE2F7;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 4px 4px;position:relative;font:800 12px 'Nunito';text-align:center;line-height:1.15}
+.mk{position:absolute;top:3px;right:5px;width:21px;height:21px;border-radius:50%;color:#fff;font:900 13px/21px 'Nunito';text-align:center}
+.mk.y{background:#22A866}.mk.n{background:#EC4A67}
+.who{display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 14px 'Fredoka';gap:2px}
+.pics{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;text-align:center}
+.pics div{display:flex;flex-direction:column;align-items:center;gap:3px;font:800 12px 'Nunito'}
+.pics .n{width:20px;height:20px;border-radius:50%;background:#E0663A;color:#fff;font:900 11px/20px 'Nunito'}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.bank span{border:2px solid #F3D29A;border-radius:999px;padding:1px 10px;font:800 13px 'Nunito';background:#FFF8E8}
+.story{font:800 14.5px/2.05 'Nunito'}
+.story sup{font:900 10px 'Nunito';color:#E0663A}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font:800 11.5px 'Nunito';color:#9A86B5;padding-top:4px}
+.hearts{display:flex;gap:5px;align-items:center}
+.p1{gap:14px}.p1 .ex{padding:11px 14px 13px}.p1 .grid{row-gap:10px!important}
+.p2{gap:10px}.p2 .ex{padding:9px 14px 11px}.p2 .grid{row-gap:6px!important}
+.p3{gap:7px}.p3 .ex{padding:6px 13px 7px}.p3 .ex h3{margin-bottom:4px}.p3 .story{line-height:1.85}.p3 .ln.full{height:23px}.p3 .bank{margin-bottom:4px}
+.key{font:800 13px/1.5 'Nunito'}.key .ex{padding:6px 12px}.key h3{font-size:14.5px;margin-bottom:2px}
+</style></head><body>
+<script>
+const IMG='../../presentations/2026-12-03_katya-dream-house-review_A1/img/';
+const FLAG=`<svg width="30" height="30" viewBox="0 0 60 60"><clipPath id="c"><rect width="60" height="60" rx="9"/></clipPath><g clip-path="url(#c)"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="12"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="4.5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="18"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></g></svg>`;
+const I=(n,w=30,st='')=>`<img src="${IMG}${n}.webp" style="width:${w}px;height:${w}px;${st}" alt="">`;
+const L=c=>`<span class="ln ${c||''}"></span>`;
+const TOP=(t)=>`<div class="top"><div class="logo">${FLAG}<div><b>lingo</b><small>english school</small></div></div><div class="title"><b>Lulu’s Dream House</b><span>${t}</span></div><div class="name">Name: ${L('l')}<br>Date: ${L('l')}</div></div>`;
+const HEART=`<svg width="20" height="18" viewBox="0 0 24 22"><path d="M12 20.5C5 15.5 1.5 12 1.5 7.2 1.5 4 4 1.5 7.2 1.5c2 0 3.7 1 4.8 2.7C13.1 2.5 14.8 1.5 16.8 1.5c3.2 0 5.7 2.5 5.7 5.7 0 4.8-3.5 8.3-10.5 13.3Z" fill="none" stroke="#FF5C9E" stroke-width="2"/></svg>`;
+const FOOT=(n,p)=>`<div class="foot"><span class="hearts">Colour a heart for every task you finish: ${HEART.repeat(n)}</span><span>Lingo English School · page ${p}</span></div>`;
+const SV={
+pyr:(w)=>`<svg width="${w}" height="${w}" viewBox="0 -30 200 200"><path d="M0 132 H200" stroke="#E2B862" stroke-width="10" stroke-linecap="round"/><path d="M8 130 L78 30 L148 130Z" fill="#F4C66A" stroke="#9A6A2E" stroke-width="4" stroke-linejoin="round"/><path d="M78 30 L148 130 L104 130Z" fill="#D99D45"/><path d="M110 130 L156 66 L198 130Z" fill="#F4C66A" stroke="#9A6A2E" stroke-width="4" stroke-linejoin="round"/><path d="M156 66 L198 130 L170 130Z" fill="#D99D45"/><path d="M40 86 H112 M26 106 H128" stroke="#C88A3A" stroke-width="3" opacity=".5"/></svg>`,
+mummy:(w)=>`<svg width="${w}" height="${w}" viewBox="-18 0 156 156"><rect x="22" y="6" width="76" height="144" rx="38" fill="#F6EEDB" stroke="#8A6A45" stroke-width="4"/><path d="M26 32 L94 24 M24 74 L96 64 M24 96 L96 86 M26 118 L94 108 M32 138 L88 130" stroke="#D6C29C" stroke-width="6" stroke-linecap="round"/><rect x="32" y="34" width="56" height="26" rx="13" fill="#3A2A1A"/><circle cx="49" cy="47" r="8" fill="#fff"/><circle cx="71" cy="47" r="8" fill="#fff"/><circle cx="50" cy="48" r="4" fill="#3A2A1A"/><circle cx="72" cy="48" r="4" fill="#3A2A1A"/><path d="M48 70 Q60 80 72 70" stroke="#8A6A45" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+wig:(w)=>`<svg width="${w}" height="${w}" viewBox="0 0 140 140"><path d="M22 72 Q22 14 70 14 Q118 14 118 72 L122 122 L94 122 L94 74 Q70 62 46 74 L46 122 L18 122Z" fill="#1F1A33"/><path d="M26 92 H42 M26 106 H42 M98 92 H114 M98 106 H114" stroke="#2856B8" stroke-width="5"/><rect x="30" y="38" width="80" height="11" rx="5" fill="#F2B705"/><circle cx="70" cy="43" r="8" fill="#0E9AA7" stroke="#F2B705" stroke-width="3"/></svg>`};
+/* Lulu's living room (target): sofa 1, TV 1, plants 2, balloons 3, dog 1, picture 1; no cat, no chairs, no piano */
+const S=390/600;const P=(n,x,y,w)=>`<img src="${IMG}${n}.webp" style="left:${x*S}px;top:${y*S}px;width:${w*S}px;height:${w*S}px" alt="">`;
+const STR=(x,y,h)=>`<span class="str" style="left:${x*S}px;top:${y*S}px;height:${h*S}px"></span>`;
+const ROOM=`<div class="room">${P('window',36,30,112)}${P('picture',196,34,74)}${STR(464,94,70)}${STR(516,80,84)}${STR(560,104,60)}${P('balloon',430,26,70)}${P('balloon',482,12,70)}${P('balloon',526,36,70)}${P('tv',24,160,116)}${P('plant',150,186,86)}${P('couch',224,150,190)}${P('plant',506,186,92)}${P('dog',416,248,80)}</div>`;
+const MK=y=>`<span class="mk ${y?'y':'n'}">${y?'✓':'✗'}</span>`;
+const CELL=(im,t,y)=>`<div class="cell">${MK(y)}${I(im,40)}${t}</div>`;
+document.write(`
+<div class="page p1">${TOP('Homework · Part 1 · Round Up 1')}
+<div class="ex"><h3><i>1</i> a or an? <em>Write a or an.</em></h3><div class="grid c4">${[['teddy','teddy bear'],['owl','owl'],['hat','hat'],['icecream','ice cream'],['unicorn','unicorn'],['alarm','alarm clock'],['mirror','mirror'],['email','email']].map(([n,w])=>`<div class="it">${I(n)}${L('s')} ${w}</div>`).join('')}</div></div>
+<div class="ex"><h3><i>2</i> Personal pronouns <em>Write he, she, it, we or they.</em></h3><div class="grid c2">
+${['Lulu is nine. → ___ is nine.','Leo is ten. → ___ is ten.','The kitten is white. → ___ is white.','Bella and Rosie are twins. → ___ are twins.','Lulu and I are friends. → ___ are friends.','The pyramids are big. → ___ are big.'].map((s,k)=>`<div>${'abcdef'[k]}) ${s.replace('___',L('s'))}</div>`).join('')}</div></div>
+<div class="ex"><h3><i>3</i> my, your, his, her… <em>Circle the correct word.</em></h3><div class="grid c2">
+<div>a) Leo’s bike → It’s ( his / her ) bike.</div><div>b) Lulu’s dress → It’s ( his / her ) dress.</div>
+<div>c) the twins’ room → It’s ( there / their ) room.</div><div>d) the kitten’s bed → It’s ( its / it’s ) bed.</div>
+<div>e) Lulu and I: “It’s ( our / we ) dollhouse!”</div><div>f) I: “It’s ( me / my ) ring.”</div>
+<div>g) You: “Is it ( you / your ) bag?”</div><div>h) Dad: “It’s ( his / him ) car.”</div></div></div>
+<div class="ex"><h3><i>4</i> this · that · these · those <em>Look at the hint and write the word.</em></h3>
+<div class="rem" style="margin-bottom:7px"><b>this</b> — тут, одне · <b>that</b> — там, одне · <b>these</b> — тут, багато · <b>those</b> — там, багато</div>
+<div class="grid c2" style="gap:7px 18px">
+<div class="it">${I('teddy',34)}<span>a) ${L()} is my teddy bear. <span class="hint">(here · one)</span></span></div>
+<div class="it">${I('picture',34)}<span>b) ${L()} is a nice picture. <span class="hint">(there · one)</span></span></div>
+<div class="it">${I('cupcake',26)}${I('cupcake',26,'margin-left:-12px')}<span>c) ${L()} are my cupcakes. <span class="hint">(here · many)</span></span></div>
+<div class="it">${I('flower',26)}${I('flower',26,'margin-left:-12px')}<span>d) ${L()} are Lulu’s flowers. <span class="hint">(there · many)</span></span></div></div></div>
+<div class="ex"><h3><i>5</i> am · is · are <em>Complete. Use am, is, are, isn’t, aren’t.</em></h3><div class="grid c2" style="gap:7px 18px">
+<div>a) I ${L('s')} happy today.</div><div>b) Lulu ${L('s')} my best friend.</div>
+<div>c) Bella and Rosie ${L('s')} nine years old.</div><div>d) Leo ${L('s')} sad. He’s happy! <span class="hint">(−)</span></div>
+<div>e) We ${L('s')} at school. We’re at home. <span class="hint">(−)</span></div><div>f) ${L('s')} Lulu from Ukraine? — Yes, she ${L('s')} .</div>
+<div>g) ${L('s')} the twins hungry? — No, they ${L('s')} .</div><div>h) ${L('s')} you ready? — Yes, I ${L('s')} .</div></div></div>
+${FOOT(5,1)}</div>
+
+<div class="page p2">${TOP('Homework · Part 1 · Round Up 1')}
+<div class="ex"><h3><i>6</i> There is · There are <em>Look at Lulu’s living room.</em></h3>
+<div class="row">${ROOM}<div class="rem" style="flex:1;font-size:12.5px;line-height:1.55">+ There <b>is</b> a TV.<br>+ There <b>are</b> two plants.<br>− There <b>isn’t</b> a cat.<br>− There <b>aren’t any</b> chairs.<br>? <b>Is there</b> a dog? — Yes, there is.<br>? <b>Are there any</b> chairs? — No, there aren’t.<br>? <b>How many</b> balloons <b>are there</b>?</div></div>
+<div style="margin:8px 0 3px"><b>A.</b> Write <b>is, are, isn’t</b> or <b>aren’t</b>.</div>
+<div class="grid c3"><div>a) There ${L('s')} a sofa.</div><div>b) There ${L('s')} three balloons.</div><div>c) There ${L('s')} a cat.</div><div>d) There ${L('s')} two plants.</div><div>e) There ${L('s')} any chairs.</div><div>f) There ${L('s')} a dog.</div></div>
+<div style="margin:8px 0 3px"><b>B.</b> Answer the questions.</div>
+<div class="grid c2" style="gap:7px 18px"><div>a) Is there a TV? ${L('l')}</div><div>b) Are there any chairs? ${L('l')}</div><div>c) Is there a piano? ${L('l')}</div><div>d) How many balloons are there? ${L('l')}</div></div></div>
+<div class="ex l"><h3><i>7</i> can · can’t <em>Look at the table. What can Lulu do?</em></h3>
+<div class="row"><div class="tbl" style="grid-template-columns:repeat(4,84px)">${CELL('skate','skate',1)}${CELL('swim','swim',1)}${CELL('piano','play the piano',0)}${CELL('horse','ride a horse',0)}</div>
+<div class="grid" style="flex:1;gap:6px"><div>a) Lulu ${L('s')} skate.</div><div>b) Lulu ${L('s')} play the piano.</div><div>c) ${L('s')} Lulu swim? — Yes, she ${L('s')} .</div><div>d) Can Lulu ride a horse? — No, ${L('l')} .</div></div></div>
+<div style="margin-top:7px">e) And you? I can ${L('l')} . I can’t ${L('l')} .</div></div>
+<div class="ex l"><h3><i>8</i> have got · has got <em>Look at the table and complete.</em></h3>
+<div class="row"><div class="tbl" style="grid-template-columns:64px 84px 84px">
+<div class="who">${I('girl',40)}Lulu</div>${CELL('kitten','a kitten',1)}${CELL('bike','a bike',0)}
+<div class="who">${I('twins',40)}the twins</div>${CELL('puzzle','a puzzle',1)}${CELL('hamster','a hamster',0)}</div>
+<div class="grid" style="flex:1;gap:7px;align-content:center"><div>a) Lulu ${L('s')} got a kitten.</div><div>b) Lulu ${L('s')} got a bike.</div><div>c) The twins ${L('s')} got a puzzle.</div><div>d) The twins ${L('s')} got a hamster.</div>
+<div>e) ${L('s')} Lulu got a kitten? — Yes, she ${L('s')} .</div><div>f) ${L('s')} the twins got a hamster? — No, they ${L('s')} .</div></div></div></div>
+${FOOT(3,2)}</div>
+
+<div class="page p3">${TOP('Homework · Part 2 · Egypt')}
+<div class="ex e"><h3><i>9</i> Egypt words <em>Write the words under the pictures.</em></h3>
+<div class="bank">${['camel','desert','mosquito','mummy','prince','pyramid','ring','wig'].map(w=>`<span>${w}</span>`).join('')}</div>
+<div class="pics">${[I('ring',46),I('camel',46),SV.mummy(46),I('mosquito',46),SV.pyr(46),SV.wig(46),I('prince',46),I('desert',46)].map((p,k)=>`<div><span class="n">${k+1}</span>${p}${L('full')}</div>`).join('')}</div></div>
+<div class="ex e"><h3><i>10</i> Past Simple <em>Write the past form.</em></h3><div class="grid c4" style="gap:6px 14px">
+${['wake up','teach','draw','bite','speak','wear','buy','ride','dry','wrap','die','go'].map(v=>`<div class="it">${v} → ${L()}</div>`).join('')}</div></div>
+<div class="ex e"><h3><i>11</i> Lulu’s trip to Egypt <em>Put the verbs in the Past Simple.</em></h3>
+<div class="story">Last summer Lulu <sup>1</sup>${L()} (go) to Egypt with her family. It <sup>2</sup>${L()} (be) very hot and sunny there. They <sup>3</sup>${L()} (ride) camels in the desert, and Lulu <sup>4</sup>${L()} (take) a lot of photos. Then they <sup>5</sup>${L()} (see) the pyramids. They were very big! A mosquito <sup>6</sup>${L()} (bite) Lulu, but she <sup>7</sup>${L('l')} (not / cry). On Tuesday they <sup>8</sup>${L()} (visit) a museum. The mummies were scary, but they were interesting too! Lulu’s mum <sup>9</sup>${L()} (buy) her a gold ring.</div></div>
+<div class="ex e"><h3><i>12</i> Answer the questions about the story.</h3><div class="grid" style="gap:8px">
+<div>a) Where did Lulu go last summer? ${L('xl')}</div><div>b) Did they ride horses in the desert? ${L('xl')}</div><div>c) Did a snake bite Lulu? ${L('xl')}</div><div>d) What did Lulu’s mum buy for her? ${L('xl')}</div></div></div>
+<div class="ex e"><h3><i>13</i> and or but? <em>Write and or but.</em></h3><div class="grid c3"><div>a) The pyramids were big ${L('s')} beautiful.</div><div>b) The mummies were scary, ${L('s')} they were interesting.</div><div>c) I liked the camels, ${L('s')} I didn’t like the mosquitoes!</div></div></div>
+<div class="ex e"><h3><i>14</i> Your last weekend <em>Write 3–4 sentences. Use the Past Simple and <b>and / but</b>.</em></h3>
+<div class="hint" style="margin-bottom:2px">Example: On Saturday I went to the park and I played with my friends.</div>${L('full')}${L('full')}${L('full')}</div>
+${FOOT(6,3)}</div>
+
+<div class="page key">${TOP('Answer key · for the teacher')}
+<div class="ex"><h3>1 a / an</h3>a teddy bear · an owl · a hat · an ice cream · a unicorn ([ju:]) · an alarm clock · a mirror · an email</div>
+<div class="ex"><h3>2 Pronouns</h3>a) She · b) He · c) It · d) They · e) We · f) They</div>
+<div class="ex"><h3>3 Possessives</h3>a) his · b) her · c) their · d) its · e) our · f) my · g) your · h) his</div>
+<div class="ex"><h3>4 this / that / these / those</h3>a) This · b) That · c) These · d) Those</div>
+<div class="ex"><h3>5 am / is / are</h3>a) am · b) is · c) are · d) isn’t · e) aren’t · f) Is, is · g) Are, aren’t · h) Are, am</div>
+<div class="ex l"><h3>6 There is / There are</h3>A: a) is · b) are · c) isn’t · d) are · e) aren’t · f) is<br>B: a) Yes, there is. · b) No, there aren’t. · c) No, there isn’t. · d) There are three (balloons).</div>
+<div class="ex l"><h3>7 can</h3>a) can · b) can’t · c) Can, can · d) she can’t · e) own answers (I can + verb. I can’t + verb.)</div>
+<div class="ex l"><h3>8 have got</h3>a) has · b) hasn’t · c) have · d) haven’t · e) Has, has · f) Have, haven’t</div>
+<div class="ex e"><h3>9 Egypt words</h3>1 ring · 2 camel · 3 mummy · 4 mosquito · 5 pyramid · 6 wig · 7 prince · 8 desert</div>
+<div class="ex e"><h3>10 Past Simple</h3>woke up · taught · drew · bit · spoke · wore · bought · rode · dried · wrapped · died · went</div>
+<div class="ex e"><h3>11 Story</h3>1 went · 2 was · 3 rode · 4 took · 5 saw · 6 bit · 7 didn’t cry · 8 visited · 9 bought</div>
+<div class="ex e"><h3>12 Questions</h3>a) She went to Egypt. · b) No, they didn’t. They rode camels. · c) No, it didn’t. A mosquito bit her. · d) She bought her a gold ring. / A gold ring.</div>
+<div class="ex e"><h3>13 and / but</h3>a) and · b) but · c) but</div>
+<div class="ex e"><h3>14 Writing</h3>Own answers. Check: Past Simple (went, played, saw…), didn’t + verb, and = схожі думки, but = різні думки.</div>
+</div>`);
+</script>
+</body></html>

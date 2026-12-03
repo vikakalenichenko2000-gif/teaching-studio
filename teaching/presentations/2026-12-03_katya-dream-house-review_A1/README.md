@@ -53,6 +53,12 @@
 ## Princess test (слайд 34)
 1 an · 2 They · 3 his · 4 Those · 5 are · 6 Is · 7 can · 8 Has · 9 went · 10 did.
 
+## Домашнє завдання
+PDF A4, 3 сторінки завдань + сторінка ключів: `teaching/worksheets/2026-12-03_katya-dream-house-homework_A1/2026-12-03_katya-dream-house_homework_A1.pdf` (джерело — `homework.html` там же).
+- с. 1–2 · Round Up 1: 1 a/an · 2 особові займенники · 3 присвійні · 4 this/that/these/those · 5 am/is/are · 6 there is/are (вітальня Лулу) · 7 can · 8 have got
+- с. 3 · Egypt: 9 слова · 10 минулі форми · 11 історія «Lulu’s trip to Egypt» · 12 питання · 13 and/but · 14 твір «Your last weekend»
+- с. 4 · ключі для викладача
+
 ## Файли
 - `index.html`: презентація (джерело для публікації).
 - `img/`: 88 картинок .webp, на які посилається сторінка.
