@@ -11,6 +11,7 @@
 ## Полиця «Мої підручники» в Claude (головна)
 - **Справжня полиця (створена раніше в сесії «Пам'ять в Teaching Studio»):** https://claude.ai/artifact/LE8xMdWZ5Fj1C9awxJSp2j — закріплена в бічній панелі. Поділена за підручниками: Prepare 6, Round Up 1, Go Get 4, Gateway 3, Gateway 4, Beehive 3, Beehive Starter, Smart Junior 4, Anfisa (EN/UA), «Школа», «Розподілити».
 - Дані: колекція `books` (id підручника, клас, рівень, **rules** — правила стилю для кожного підручника, читати перед роботою!) і `items` (book, kind: interactive/slides/pdf/image/file/doc, title, desc, url, order, date). Нові матеріали — додавати в `items` з потрібним `book`; PDF — завантажити як asset (Artifact publish asset:true) і вказати `/_blob/<id>`.
+- Папки учнів (поле `group` у `books`): «Заняття з Анфісою» (Українська, Англійська) і «Заняття з Катею» (2026-12-03): Smart Junior 4 (`katya-smart-junior-4`) + Round Up 1 (`katya-round-up-1`). Це окремі полиці Каті, не групові Smart Junior 4 / Round Up 1; матеріали Каті додавати з `book` = id її полиці.
 - Prepare 6 = рівень A2 (6 клас, учениця 12 років, любить K-pop) — НЕ B2. Round Up 1 = 3 клас, стиль «Obby Quest» (Sam, Max, Mia, Anna, Tom, робопес Pixel).
 - ⚠️ 2026-12-01 я помилково створив другу полицю https://claude.ai/artifact/5YUH5K3aHQZpCunVqJBXFa (порожня, з посиланнями) — відкріплена; видалити лише з дозволу викладачки.
 - Джерело моєї (зайвої) сторінки: `tools/library/textbooks-shelf.html`.
