@@ -159,6 +159,15 @@ function say(t) { try { const s = speechSynthesis; s.cancel(); const u = new Spe
 function pos(el) { const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1280;
   return [(r.left + r.width / 2 - sr.left) / k, (r.top + r.height / 2 - sr.top) / k]; }
 function wc(t) { const n = (t.value.trim().match(/\S+/g) || []).length; const o = t.closest('.slide') && $('.wc', t.closest('.slide')); if (o) o.textContent = n + ' words'; }
+function fsOn() { return document.fullscreenElement || document.webkitFullscreenElement; }
+function fsToggle() {
+  const d = document, el = d.documentElement, msg = 'Повний екран тут заблоковано. Відкрийте посилання в браузері й натисніть F11.';
+  const fn = fsOn() ? (d.exitFullscreen || d.webkitExitFullscreen) : (el.requestFullscreen || el.webkitRequestFullscreen);
+  if (!fn || d.fullscreenEnabled === false) { toast(msg); return; }
+  try { const p = fn.call(fsOn() ? d : el); if (p && p.catch) p.catch(() => toast(msg)); } catch (e) { toast(msg); }
+}
+function fsLabel() { const b = $('#fs'); if (b) b.textContent = fsOn() ? '⛶ Exit full screen' : '⛶ Full screen'; setTimeout(fit, 50); }
+document.addEventListener('fullscreenchange', fsLabel); document.addEventListener('webkitfullscreenchange', fsLabel);
 let timer = null;
 stage.addEventListener('input', e => { if (e.target.matches('.draft')) { wc(e.target); try { localStorage.setItem(KEY + '-draft', e.target.value); } catch (er) {} } });
 stage.addEventListener('click', e => {
@@ -167,6 +176,7 @@ stage.addEventListener('click', e => {
   const mn = t.closest('.mini'); if (mn) { add(mn.dataset.t, +mn.dataset.p); return; }
   if (t.closest('#prev')) return go(st.i - 1);
   if (t.closest('#next')) return go(st.i + 1);
+  if (t.closest('#fs')) { fsToggle(); return; }
   if (t.closest('#tip')) { const n = $('.slide:not([hidden]) .note'); if (n) n.hidden = !n.hidden; return; }
   const g = t.closest('[data-go]'); if (g) return go(+g.dataset.go);
   if (t.closest('[data-reset]')) { st.a = 0; st.b = 0; st.act = 'a'; st.done = {}; paint(); toast('New game: 0 : 0'); return; }
@@ -212,7 +222,7 @@ stage.addEventListener('click', e => {
       if (left <= 0) { clearInterval(timer); timer = null; tr.textContent = 'Start timer'; toast('Time’s up!'); } }, 1000); return; }
 });
 document.addEventListener('keydown', e => { if (e.target.matches('textarea')) return;
-  if (['ArrowRight', 'PageDown'].includes(e.key)) go(st.i + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) go(st.i - 1); });
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(st.i + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) go(st.i - 1); if (e.key === 'f' || e.key === 'F') fsToggle(); });
 function fit() { const k = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
 addEventListener('resize', fit); fit();
 window.claude?.hot?.snapshot?.(() => st);
@@ -235,7 +245,7 @@ def page(title, deck_id, slides):
    <div class="team" id="tb" data-team="b" style="--c:var(--lil)"><span class="nm">TEAM B</span><span class="pt" id="pb">0</span><button class="mini" data-t="b" data-p="-10" aria-label="Team B minus 10">−</button><button class="mini" data-t="b" data-p="10" aria-label="Team B plus 10">+</button></div>
   </div></div>
  <div id="slides"></div>
- <div class="foot"><button class="nb" id="prev">‹ Back</button><button class="nb" id="tip">Підказка вчителю</button><div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt"></span><button class="nb go" id="next">Next ›</button></div>
+ <div class="foot"><button class="nb" id="prev">‹ Back</button><button class="nb" id="fs" title="Full screen (F)">⛶ Full screen</button><button class="nb" id="tip">Підказка вчителю</button><div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt"></span><button class="nb go" id="next">Next ›</button></div>
 </div></div>
 <script>window.DECK={data};</script>
 <script>{JS}</script>
