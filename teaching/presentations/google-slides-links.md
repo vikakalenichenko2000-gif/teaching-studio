@@ -18,3 +18,9 @@
 - Редагування: https://docs.google.com/presentation/d/1kI3-A-Wdgsg0Y-UhEBulxXgRfRSZ9NUWRaReImcrcyo/edit
 - Для учнів (показ): https://docs.google.com/presentation/d/1kI3-A-Wdgsg0Y-UhEBulxXgRfRSZ9NUWRaReImcrcyo/present — доступ «Усі, хто має посилання — Читач» викладачка вмикає сама.
 - Зміст: warm-up «Hands up if it’s true», пояснення в 3 кроки (коли / have-has + V3 / ever-never + been), V3 fast round, 6 раундів, Fix the mistakes, Find someone who…, Two truths and a lie, шпаргалка. Вправи підручника не використано.
+
+## Інтерактивні версії (відкриваються прямо в Claude, 2026-12-07)
+Ті самі два уроки Go Getter 4 як інтерактивні сторінки: команди A/B, бали нараховуються автоматично (+10 за правильну відповідь, хибна відповідь передає хід), «Підказка вчителю», стрілки ←/→, «Нова гра» обнуляє рахунок. Обидві додано на полицю «Мої підручники» → Go Getter 4.
+- 1.7 Writing · My best friend (15 слайдів): https://claude.ai/artifact/NX3pL6jvs6pCFTKPjRdX7h — файл `2026-12-07_gg4-1-7-writing-interactive/index.html`
+- 3.2 Present Perfect · Have you ever…? (17 слайдів): https://claude.ai/artifact/83fnXYh5LyDut7KM95DZJv — файл `2026-12-07_gg4-3-2-present-perfect-interactive/index.html`
+- Генератор обох сторінок: `source/2026-12-07_gg4_interactive_gen.py` (`python3 …`).

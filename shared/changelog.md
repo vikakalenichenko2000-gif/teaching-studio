@@ -45,3 +45,4 @@
 
 ## 2026-12-07 — Go Getter 4 · 3.2 Present Perfect (інша група)
 - Презентація-гейм-шоу для Google Slides — `teaching/presentations/2026-12-07_gg4-3-2-present-perfect-ever-never_A2.pptx`, генератор і спільна бібліотека стилю в `source/`, посилання в `google-slides-links.md`; картка на полиці (go-get-4).
+- 2026-12-07 — Go Getter 4: інтерактивні версії уроків 1.7 Writing і 3.2 Present Perfect опубліковано як сторінки Claude (NX3pL6jvs6pCFTKPjRdX7h, 83fnXYh5LyDut7KM95DZJv) і додано на полицю «Мої підручники» → go-get-4 (kind interactive, order 59–60). Генератор: teaching/presentations/source/2026-12-07_gg4_interactive_gen.py.
