@@ -39,3 +39,6 @@
 ## 2026-12-03 — Beehive Starter «I can dance!» для Google Slides
 - Створено `teaching/presentations/2026-12-03_beehive-starter-i-can-dance_Pre-A1/` (pptx + README + генератор) і Google Slides на Диску; картка на полиці (beehive-starter).
 - Факт про платформу (тест): ❌ аудіо й онлайн-відео з .pptx при конвертації в Google Slides стають картинками → звук і відео вставляються вручну в Google Slides.
+
+## 2026-12-07 — Go Getter 4 · 1.7 Writing «My best friend»
+- Презентація-гейм-шоу для Google Slides (темна тема, 2 команди, бали) — `teaching/presentations/2026-12-07_gg4-1-7-writing-my-best-friend_A2.pptx`, генератор у `source/`, посилання в `google-slides-links.md`; картка на полиці (go-get-4).

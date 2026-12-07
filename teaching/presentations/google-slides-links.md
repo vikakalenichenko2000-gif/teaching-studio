@@ -8,3 +8,8 @@
 ## This is · These are · There is · Their (2026-12-01, 5 слайдів, усі групи A1)
 - Редагування: https://docs.google.com/presentation/d/12Q9BFfgYImDP8dqzDpIOkzs_2Zv0Vd-oloDKHTPKcx4/edit
 - Для учнів (показ): https://docs.google.com/presentation/d/12Q9BFfgYImDP8dqzDpIOkzs_2Zv0Vd-oloDKHTPKcx4/present — доступ «Усі, хто має посилання — Читач» викладачка вмикає сама (Поділитися).
+
+## Go Getter 4 · 1.7 Writing — My best friend (2026-12-07, 19 слайдів + 12 слайдів-відповідей, ~15 хв)
+- Редагування: https://docs.google.com/presentation/d/1EQm1SZqNa18GKdbWLcoLQ0LM9AMrIklQIKxkhtQRYwA/edit
+- Для учнів (показ): https://docs.google.com/presentation/d/1EQm1SZqNa18GKdbWLcoLQ0LM9AMrIklQIKxkhtQRYwA/present — доступ «Усі, хто має посилання — Читач» викладачка вмикає сама.
+- Зміст: warm-up (характер), 12 неправильних дієслів + 3 раунди, порядок прикметників (size → age → colour → noun) + 3 раунди, власний текст «My best friend — by Mia», Text detective, Fix the mistakes, фрази, план і чекліст письма. Вправи підручника не використано.
