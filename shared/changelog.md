@@ -42,3 +42,6 @@
 
 ## 2026-12-07 — Go Getter 4 · 1.7 Writing «My best friend»
 - Презентація-гейм-шоу для Google Slides (темна тема, 2 команди, бали) — `teaching/presentations/2026-12-07_gg4-1-7-writing-my-best-friend_A2.pptx`, генератор у `source/`, посилання в `google-slides-links.md`; картка на полиці (go-get-4).
+
+## 2026-12-07 — Go Getter 4 · 3.2 Present Perfect (інша група)
+- Презентація-гейм-шоу для Google Slides — `teaching/presentations/2026-12-07_gg4-3-2-present-perfect-ever-never_A2.pptx`, генератор і спільна бібліотека стилю в `source/`, посилання в `google-slides-links.md`; картка на полиці (go-get-4).

@@ -13,3 +13,8 @@
 - Редагування: https://docs.google.com/presentation/d/1EQm1SZqNa18GKdbWLcoLQ0LM9AMrIklQIKxkhtQRYwA/edit
 - Для учнів (показ): https://docs.google.com/presentation/d/1EQm1SZqNa18GKdbWLcoLQ0LM9AMrIklQIKxkhtQRYwA/present — доступ «Усі, хто має посилання — Читач» викладачка вмикає сама.
 - Зміст: warm-up (характер), 12 неправильних дієслів + 3 раунди, порядок прикметників (size → age → colour → noun) + 3 раунди, власний текст «My best friend — by Mia», Text detective, Fix the mistakes, фрази, план і чекліст письма. Вправи підручника не використано.
+
+## Go Getter 4 · 3.2 Present Perfect — Have you ever…? (2026-12-07, 19 слайдів + 14 слайдів-відповідей, ~15 хв)
+- Редагування: https://docs.google.com/presentation/d/1kI3-A-Wdgsg0Y-UhEBulxXgRfRSZ9NUWRaReImcrcyo/edit
+- Для учнів (показ): https://docs.google.com/presentation/d/1kI3-A-Wdgsg0Y-UhEBulxXgRfRSZ9NUWRaReImcrcyo/present — доступ «Усі, хто має посилання — Читач» викладачка вмикає сама.
+- Зміст: warm-up «Hands up if it’s true», пояснення в 3 кроки (коли / have-has + V3 / ever-never + been), V3 fast round, 6 раундів, Fix the mistakes, Find someone who…, Two truths and a lie, шпаргалка. Вправи підручника не використано.
