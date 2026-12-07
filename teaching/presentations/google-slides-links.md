@@ -24,3 +24,8 @@
 - 1.7 Writing · My best friend (15 слайдів): https://claude.ai/artifact/NX3pL6jvs6pCFTKPjRdX7h — файл `2026-12-07_gg4-1-7-writing-interactive/index.html`
 - 3.2 Present Perfect · Have you ever…? (17 слайдів): https://claude.ai/artifact/83fnXYh5LyDut7KM95DZJv — файл `2026-12-07_gg4-3-2-present-perfect-interactive/index.html`
 - Генератор обох сторінок: `source/2026-12-07_gg4_interactive_gen.py` (`python3 …`).
+
+## Gateway B1+ (Gateway 4) · Unit 1 — Looks & Present Tenses (2026-12-07, інтерактивна, 33 слайди, ~60 хв)
+- Відкривається в Claude: https://claude.ai/artifact/2FwNUcxihdBi7uV6NrKN6s (полиця «Мої підручники» → Gateway 4)
+- Зміст: warming up на personality (ситуації, рулетка слів), Physical appearance + Synonyms (🔊, транскрипція, дефініція англійською, переклад, кнопка Hide UA), часткові синоніми, ігри (пари, дефініції, зайве слово), Present Simple / Continuous за Grammar reference (форми, вживання, частотність, state/action verbs), 11 раундів практики, власний текст з TRUE/FALSE і детективом, спікінг із таймером, міні-тест.
+- Файли: `2026-12-07_gateway4-u1-looks-present-tenses_B1plus/index.html`; генератор `source/2026-12-07_gateway4-u1_interactive_gen.py` + рушій `source/lingo_show.py`.
