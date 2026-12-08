@@ -1,3 +1,6 @@
 # Підручники — лише локально (великі файли, авторське право)
 textbooks/*
 !textbooks/README.md
+
+__pycache__/
+*.pyc
