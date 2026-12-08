@@ -1,6 +1,7 @@
 # Beehive Starter · Unit 5 · «I can dance!» — гра для Google Slides (1 клас, Pre-A1, ще не читають)
 
 - **Google Slides:** https://docs.google.com/presentation/d/1BIo2jW0AxHM6jIhg7TqUNbiaFNNnUPf1wUJErWjRpTo/edit (папка з матеріалами Let’s Play на Диску)
+- **Інтерактивна версія (відкривається в Claude, 2026-12-08):** https://claude.ai/artifact/P1p1uYJjxkrJ5nUGYz55mv — файли в `interactive/` (index.html + img/). Слова й репліки озвучуються самі (голос браузера, en-GB), мультик — кнопка ▶ / YOUTUBE відкриває YouTube у новій вкладці (вбудувати відео на сторінку не можна), лічильник Lingo Coins, нотатки вчителя, ⛶ повний екран (F). На полиці → Beehive Starter.
 - **Файл:** `2026-12-03_beehive-starter-i-can-dance_Pre-A1.pptx` (джерело; генератор — `build_deck.py`, картинки в scratchpad не зберігаються)
 - Стиль: піксельна гра (світи, рівні, XP-смужка, монетки), піксельне бузкове кошеня Lingo. Будиночок у кутку → карта світів.
 
