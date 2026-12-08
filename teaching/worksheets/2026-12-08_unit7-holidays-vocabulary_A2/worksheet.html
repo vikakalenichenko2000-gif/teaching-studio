@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Holidays! · Worksheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+@page{size:A4;margin:10mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;font:700 14.5px/1.45 'Nunito',sans-serif;color:#152547}
+.page{page-break-after:always;display:flex;flex-direction:column;gap:9px}
+.page:last-child{page-break-after:auto}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #152547;padding-bottom:6px}
+.logo b{font:800 26px 'Playfair Display',serif;line-height:1;display:block}.logo small{font:800 7.5px 'Nunito';letter-spacing:.2em;color:#55607E}
+.title{text-align:center}.title b{font:800 26px 'Playfair Display',serif;display:block;line-height:1.05}.title span{font:800 11px 'Nunito';letter-spacing:.12em;color:#7C5AA1}
+.name{font:800 13px/1.8 'Nunito'}
+.ex{border:2px solid #C9B6F0;border-radius:10px;padding:7px 12px 9px;background:#fff;break-inside:avoid}
+.ex h3{margin:0;font:800 16px 'Nunito';display:flex;align-items:center;gap:8px}
+.ex h3 i{font:800 13px 'Nunito';font-style:normal;background:#7C5AA1;color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ua{font:700 11px 'Nunito';color:#6B7390;margin:0 0 5px 32px}
+.grid{display:grid;gap:5px 18px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+.ln{display:inline-block;min-width:80px;border-bottom:1.8px solid #152547;height:17px;vertical-align:bottom}
+.ln.s{min-width:60px}.ln.l{min-width:140px}.ln.f{flex:1;min-width:40px}
+.sl{display:flex;align-items:flex-end;gap:6px}
+.bank{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 6px}
+.bank span{background:#EEF2D9;border:1.5px solid #9DAE5A;border-radius:6px;padding:0 9px;font:800 13.5px/1.6 'Nunito'}
+.tf{border:1.5px solid #152547;border-radius:5px;padding:0 6px;font:800 12.5px 'Nunito';white-space:nowrap}
+.mt{display:grid;grid-template-columns:1fr 1.7fr;gap:5px 18px}
+.mt .w{display:flex;gap:8px;align-items:center}.box{display:inline-block;width:24px;height:21px;border:1.8px solid #152547;border-radius:4px;flex:none}
+table{border-collapse:collapse;width:100%}
+td,th{border:1.8px solid #152547;padding:4px 8px;text-align:left;font:800 14px 'Nunito'}
+th{background:#F1EBFC}
+td{height:27px}
+.abc{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.abc div span{white-space:nowrap}
+.key{font:700 13px/1.5 'Nunito'}.key .ex{padding:5px 11px}.key h3{font-size:14.5px;margin-bottom:2px}
+.foot{display:flex;justify-content:space-between;font:700 11px 'Nunito';color:#6B7390;margin-top:auto}
+</style></head><body>
+<script>
+const L=c=>`<span class="ln ${c||''}"></span>`;
+const TOP=t=>`<div class="top"><div class="logo"><b>lingo</b><small>ENGLISH SCHOOL</small></div><div class="title"><b>Holidays!</b><span>${t}</span></div><div class="name">Name: ${L('l')}<br>Date: ${L('l')}</div></div>`;
+const H=(n,en,ua)=>`<h3><i>${n}</i>${en}</h3><div class="ua">${ua}</div>`;
+document.write(`
+<div class="page">${TOP('UNIT 7 · VOCABULARY · WORKSHEET')}
+<div class="ex">${H(1,'True or false? Circle T or F.','Правда чи ні? Обведи T або F.')}
+<div class="grid">
+${['You need a passport to travel to another country.','A ferry is a type of plane.','Tourists often buy presents for their family.','You can take photos with your phone.','A suitcase is a place where planes land.'].map((s,i)=>`<div class="sl">${i+1}. ${s} <span style="flex:1"></span><span class="tf">T</span> <span class="tf">F</span></div>`).join('')}
+</div></div>
+
+<div class="ex">${H(2,'Holiday activities. Complete with the verbs.','Встав дієслово з рамки. Кожне слово — один раз.')}
+<div class="bank"><span>do</span><span>lie</span><span>buy</span><span>take</span><span>stay</span><span>ride</span><span>go</span></div>
+<div class="grid c2">
+<div>1. I always ${L('s')} presents for my family.</div><div>2. Do you like to ${L('s')} water sports?</div>
+<div>3. Let’s ${L('s')} camping in the mountains!</div><div>4. I love to ${L('s')} on the beach and read.</div>
+<div>5. Can you ${L('s')} a bike?</div><div>6. We often ${L('s')} at a hotel near the sea.</div>
+<div>7. Don’t forget to ${L('s')} photos!</div>
+</div></div>
+
+<div class="ex">${H(3,'Match the words with the meanings. Write the letter.','З’єднай слово з поясненням: впиши букву.')}
+<div class="mt">
+${[['airport','a) a big bus for long trips'],['coach','b) a boat for people and cars'],['ferry','c) a big bag for your clothes'],['guidebook','d) planes take off and land here'],['passport','e) you need it to go to another country'],['station','f) a book with information for tourists'],['suitcase','g) trains stop here'],['tour guide','h) a person who shows tourists a city']].map(([w,d],i)=>`<div class="w"><span class="box"></span>${i+1}. ${w}</div><div>${d}</div>`).join('')}
+</div></div>
+
+<div class="ex">${H(4,'Sort the words.','Розподіли слова в таблицю.')}
+<div class="bank"><span>station</span><span>coach</span><span>tour guide</span><span>guidebook</span><span>airport</span><span>suitcase</span><span>map</span><span>ticket</span><span>passport</span><span>tourist</span><span>flight</span><span>ferry</span></div>
+<table><tr><th>Transport and places</th><th>Things to take</th><th>People</th></tr>
+${[1,2,3,4,5].map(()=>'<tr><td></td><td></td><td></td></tr>').join('')}</table>
+</div>
+</div>
+
+<div class="page">${TOP('UNIT 7 · VOCABULARY · WORKSHEET')}
+<div class="ex">${H(5,'Spelling check. Write the words in English.','Напиши слово англійською.')}
+<div class="grid c2" style="gap:7px 18px">
+${['квиток','валіза','паспорт','путівник','пором','турист'].map((u,i)=>`<div class="sl">${i+1}. ${u} — ${L('f')}</div>`).join('')}
+<div class="sl">7. оглядати визначні місця — go ${L('f')}</div><div class="sl">8. фотографувати — ${L('s')} photos</div>
+</div></div>
+
+<div class="ex">${H(6,'Choose the correct word: a, b or c.','Обведи правильну відповідь.')}
+<div class="grid" style="gap:7px">
+${[['Don’t forget your ____! You need it at the airport.','guidebook','passport','coach'],
+['We took a ____ to the island. It carries people and cars.','ferry','flight','station'],
+['The ____ showed us the old town.','tourist','tour guide','map'],
+['In Lviv we went ____ : we saw the Opera House.','camping','sightseeing','water sports'],
+['My ____ is very heavy — there are too many clothes in it!','ticket','suitcase','airport'],
+['We didn’t go by plane. We went by ____ .','coach','ferry','map']].map(([s,a,b,c],i)=>`<div style="display:grid;grid-template-columns:1.45fr 1fr;gap:10px"><div>${i+1}. ${s.replace('____',L('s'))}</div><div><span>a) ${a}</span> &nbsp; <span>b) ${b}</span> &nbsp; <span>c) ${c}</span></div></div>`).join('')}
+</div></div>
+
+<div class="ex">${H(7,'Complete the text with the words.','Доповни розповідь словами з рамки.')}
+<div class="bank"><span>tickets</span><span>flight</span><span>map</span><span>tourists</span><span>presents</span><span>suitcase</span></div>
+<div style="line-height:1.95">Last summer my family went to Italy. Before the trip, Dad bought the plane (1) ${L()} online. I put my clothes in my (2) ${L()} . The (3) ${L()} was two hours long. In Rome there were a lot of (4) ${L()} in the streets, so we used a (5) ${L()} to find our hotel. On the last day I bought (6) ${L()} for my grandma and my friends.</div>
+</div>
+
+<div class="ex">${H(8,'Your perfect holiday. Answer in full sentences.','Твої ідеальні канікули: дай відповіді повними реченнями.')}
+<div class="grid" style="gap:9px">
+<div>1. Do you prefer to go camping or stay at a hotel? Why?<br><span class="ln" style="width:100%"></span></div>
+<div>2. What do you put in your suitcase?<br><span class="ln" style="width:100%"></span></div>
+<div>3. Where did you go on your last holiday? What did you do there?<br><span class="ln" style="width:100%"></span><br><span class="ln" style="width:100%"></span></div>
+</div></div>
+<div class="foot"><span>Lingo English School</span><span>Unit 7 · Holidays!</span></div>
+</div>
+
+<div class="page key">${TOP('ANSWER KEY · FOR THE TEACHER')}
+<div class="ex"><h3>1 True or false</h3>1 T · 2 F (a ferry is a boat) · 3 T · 4 T · 5 F (a suitcase is a big bag)</div>
+<div class="ex"><h3>2 Verbs</h3>1 buy · 2 do · 3 go · 4 lie · 5 ride · 6 stay · 7 take</div>
+<div class="ex"><h3>3 Matching</h3>1 d (airport) · 2 a (coach) · 3 b (ferry) · 4 f (guidebook) · 5 e (passport) · 6 g (station) · 7 c (suitcase) · 8 h (tour guide)</div>
+<div class="ex"><h3>4 Sort the words</h3>Transport and places: station, coach, airport, flight, ferry · Things to take: guidebook, suitcase, map, ticket, passport · People: tour guide, tourist<br><i>flight — переліт, не місце: якщо учень поставив його в іншу колонку й пояснив, можна зарахувати.</i></div>
+<div class="ex"><h3>5 Spelling</h3>1 ticket · 2 suitcase · 3 passport · 4 guidebook · 5 ferry · 6 tourist · 7 (go) sightseeing · 8 take (photos)</div>
+<div class="ex"><h3>6 a / b / c</h3>1 b passport · 2 a ferry · 3 b tour guide · 4 b sightseeing · 5 b suitcase · 6 a coach</div>
+<div class="ex"><h3>7 Text</h3>1 tickets · 2 suitcase · 3 flight · 4 tourists · 5 map · 6 presents</div>
+<div class="ex"><h3>8 Your perfect holiday</h3>Own answers. Check: full sentences, new words (go camping, stay at a hotel, suitcase, coach, ferry…), Past Simple in question 3 (I went…, We stayed…, I took photos…).</div>
+</div>`);
+</script>
+</body></html>
