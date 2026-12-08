@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pixel Quest · Bonus Level</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&family=Playfair+Display:wght@800&display=swap">
+<style>
+@page{size:A4;margin:10mm 12mm}
+*{box-sizing:border-box}
+body{margin:0;font:800 14.5px/1.45 'Nunito',sans-serif;color:#1E2340}
+.page{page-break-after:always;display:flex;flex-direction:column;gap:8px}
+.page:last-child{page-break-after:auto}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #1E2340;padding-bottom:6px}
+.logo{display:flex;align-items:center;gap:7px}.logo b{font:800 24px 'Playfair Display',serif;color:#152547;line-height:1}.logo small{display:block;font:800 7.5px 'Nunito';letter-spacing:.2em;color:#55607E}
+.title{font:13px 'Press Start 2P',monospace;text-align:center;line-height:1.5}.title span{color:#7B4DFF}
+.name{font:800 13px 'Nunito'}
+.ex{border:2.5px solid #1E2340;border-radius:5px;padding:7px 11px 9px;box-shadow:3px 3px 0 #1E2340;break-inside:avoid}
+.ex h3{margin:0;font:700 16px 'Fredoka',sans-serif;display:flex;align-items:center;gap:8px}
+.ex h3 i{font:9px 'Press Start 2P';font-style:normal;background:#7B4DFF;color:#fff;padding:5px 6px}
+.ex h3 .xp{margin-left:auto;font:8px 'Press Start 2P';color:#1E2340;border:2px solid #1E2340;padding:4px 6px;background:#EEF5D6;white-space:nowrap}
+.ua{font:700 11px 'Nunito';color:#6B7390;margin:0 0 4px 38px}
+.grid{display:grid;gap:5px 16px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+.ln{display:inline-block;min-width:70px;border-bottom:2px solid #1E2340;height:18px;vertical-align:bottom}
+.ln.s{min-width:46px}.ln.l{min-width:150px}.ln.xl{min-width:250px}.ln.f{flex:1}
+.row{display:flex;gap:12px;align-items:stretch}
+.small{font:700 12px 'Nunito';color:#55607E}
+.grey{color:#8A90A8}
+/* cheat codes */
+.cheat{display:grid;grid-template-columns:1fr 1.05fr 1fr 1.55fr;gap:7px}
+.cc{border:2.5px solid #1E2340;padding:4px 8px;font:800 12.5px/1.4 'Nunito';background:#F4F0FF}
+.cc b.k{display:inline-block;font:8px 'Press Start 2P';background:#1E2340;color:#fff;padding:3px 5px;margin-bottom:3px}
+.cc.g{background:#EEF5D6}
+/* count & write */
+.cw{display:flex;align-items:center;gap:8px;min-height:40px}
+.eg{display:flex;align-items:center;gap:8px;color:#8A90A8;margin-bottom:4px}.eg img{width:26px;height:26px}
+.pics{width:148px;flex:none;display:flex;flex-wrap:wrap;gap:2px;align-items:center;border:2px dashed #B9BEDA;border-radius:4px;padding:3px;min-height:38px}
+.pics img{width:24px;height:24px}
+/* circle */
+.opt{white-space:nowrap}
+/* level scene */
+.scene{position:relative;width:360px;height:188px;border:3px solid #1E2340;overflow:hidden;flex:none;
+ background:linear-gradient(180deg,#9FD3FF 0,#D6EEFF 150px),#D6EEFF}
+.scene .gr{position:absolute;left:0;right:0;bottom:0;height:30px;background:repeating-linear-gradient(90deg,#8B5A33 0 24px,#7A4E2C 24px 48px)}
+.scene .gr:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#5DBB46 0 24px,#4CA63A 24px 48px)}
+.scene img{position:absolute}
+.scene .tag{position:absolute;left:6px;top:6px;font:8px 'Press Start 2P';background:#1E2340;color:#fff;padding:4px 6px}
+.tf{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:4px}
+.tf div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1.5px dotted #B9BEDA;padding-bottom:3px}
+.fixl{display:grid;grid-template-columns:auto 1fr 1fr;gap:14px 14px;align-items:end;margin-top:6px}
+.yn{font:800 13px 'Nunito';border:2px solid #1E2340;border-radius:4px;padding:0 5px;white-space:nowrap}
+/* table */
+table{border-collapse:collapse;font:800 14px 'Nunito'}
+td,th{border:2px solid #1E2340;padding:3px 7px;text-align:center}
+th img{width:30px;height:30px;display:block;margin:0 auto}
+th small{display:block;font:700 10.5px 'Nunito';color:#55607E}
+td.nm{font:700 14px 'Fredoka';text-align:left;background:#F4F0FF}
+.no{color:#D64545;font-size:17px}
+/* word order */
+.wo{display:flex;flex-direction:column;gap:4px}
+.sl{display:flex;align-items:flex-end;gap:6px}
+.tiles{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tiles span{border:2px solid #1E2340;background:#EEF5D6;padding:0 6px;font:800 13px/1.35 'Nunito';box-shadow:2px 2px 0 #1E2340}
+.tiles span.p{background:#fff}
+/* dialogue */
+.bank{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.bank span{border:2px solid #1E2340;padding:1px 9px;font:800 13px 'Nunito';background:#F4F0FF}
+.dl{display:grid;grid-template-columns:54px 1fr;gap:4px 6px}
+.dl b{font:700 14px 'Fredoka'}
+.score{display:flex;align-items:center;gap:10px;border:3px solid #1E2340;padding:6px 10px;background:#1E2340;color:#fff;margin-top:8px}
+.score .big{font:9px/1.5 'Press Start 2P'}
+.score .st{font:700 11px 'Nunito';line-height:1.35;margin-top:3px}
+.key{font:800 13px/1.5 'Nunito'}.key .ex{padding:5px 10px}.key h3{font-size:14.5px;margin-bottom:2px}
+</style></head><body>
+<script>
+const FLAG=`<svg width="30" height="30" viewBox="0 0 60 60"><clipPath id="c"><rect width="60" height="60" rx="9"/></clipPath><g clip-path="url(#c)"><rect width="60" height="60" fill="#012169"/><path d="M0 0L60 60M60 0L0 60" stroke="#fff" stroke-width="12"/><path d="M0 0L60 60M60 0L0 60" stroke="#C8102E" stroke-width="4.5"/><path d="M30 0V60M0 30H60" stroke="#fff" stroke-width="18"/><path d="M30 0V60M0 30H60" stroke="#C8102E" stroke-width="10"/></g></svg>`;
+const SRC=n=>`../../presentations/2026-12-03_pixel-quest-there-is-are_A1/img/${n}.webp`;
+const I=(n,w=28)=>`<img src="${SRC(n)}" style="width:${w}px;height:${w}px" alt="">`;
+const TOP=(t)=>`<div class="top"><div class="logo">${FLAG}<div><b>lingo</b><small>ENGLISH SCHOOL</small></div></div><div class="title">PIXEL <span>QUEST</span> · BONUS LEVEL<br><span style="font-size:8px;color:#55607E">${t}</span></div><div class="name">Name: <span class="ln l"></span><br>Date: <span class="ln l"></span></div></div>`;
+const L=c=>`<span class="ln ${c||''}"></span>`;
+const H=(n,en,ua,xp)=>`<h3><i>${n}</i> ${en}${xp?`<span class="xp">XP ___ / ${xp}</span>`:''}</h3><div class="ua">${ua}</div>`;
+const C=(a,b)=>`<span class="opt">( ${a} / ${b} )</span>`;
+/* Level 7 scene: castle 1, dragon 1, keys 3, owls 2, coins 4, chest 1, robots 2. No zombies, no eggs, no pizza. */
+const P=(n,x,y,w)=>`<img src="${SRC(n)}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px" alt="">`;
+const SCENE=`<div class="scene"><div class="gr"></div><div class="tag">LEVEL 7</div>
+${P('owl',14,28,36)}${P('owl',56,28,36)}
+${P('dragon',258,8,84)}
+${P('key',122,20,30)}${P('key',156,20,30)}${P('key',190,20,30)}
+${P('coin',120,64,26)}${P('coin',150,64,26)}${P('coin',180,64,26)}${P('coin',210,64,26)}
+${P('castle',4,58,102)}
+${P('robot',150,98,60)}${P('robot',206,98,60)}
+${P('chest',282,102,56)}
+</div>`;
+const CNT=(n,k)=>`<div class="pics">${Array.from({length:k},()=>I(n,24)).join('')}</div>`;
+
+document.write(`
+<div class="page">${TOP('THERE IS · THERE ARE · + − ? SHORT ANSWERS')}
+<div class="cheat">
+<div class="cc"><b class="k">+</b><br>There <b>is</b> a key.<br>There <b>are</b> two keys.</div>
+<div class="cc"><b class="k">−</b><br>There <b>isn’t</b> a key.<br>There <b>aren’t any</b> keys.</div>
+<div class="cc"><b class="k">?</b><br><b>Is there</b> a key?<br><b>Are there any</b> keys?</div>
+<div class="cc g"><b class="k">SHORT ANSWERS</b><br>Yes, there is. / No, there isn’t.<br>Yes, there are. / No, there aren’t.</div>
+</div>
+
+<div class="ex">${H(1,'Count and write.','Порахуй і напиши речення: There is… / There are…',6)}
+<div class="eg"><i>Example:</i> ${I('dragon',26)} → There is a dragon.</div>
+<div class="grid c2">
+<div class="cw">${CNT('key',3)}There ${L('f')}</div>
+<div class="cw">${CNT('owl',1)}There ${L('f')}</div>
+<div class="cw">${CNT('coin',5)}There ${L('f')}</div>
+<div class="cw">${CNT('mouse',2)}There ${L('f')}</div>
+<div class="cw">${CNT('sheep',4)}There ${L('f')}</div>
+<div class="cw">${CNT('egg',1)}There ${L('f')}</div>
+</div></div>
+
+<div class="ex">${H(2,'Circle the correct word.','Обведи правильне слово.',8)}
+<div class="grid c2" style="gap:6px 16px">
+<div>a) There ${C('is','are')} a unicorn.</div><div>b) There ${C('is','are')} two mice.</div>
+<div>c) There ${C('is','are')} an alien.</div><div>d) There ${C('is','are')} three children.</div>
+<div>e) ${C('Is','Are')} there a castle?</div><div>f) ${C('Is','Are')} there any zombies?</div>
+<div>g) There ${C('isn’t','aren’t')} a sword.</div><div>h) There ${C('isn’t','aren’t')} any eggs.</div>
+</div></div>
+
+<div class="ex">${H(3,'Look at Level 7. True or false? Correct the false sentences.','Подивись на рівень 7. Правда (T) чи ні (F)? Неправильні речення виправ.',6)}
+<div class="row">${SCENE}<div class="tf">
+${['a) There is a castle.','b) There are two dragons.','c) There are three keys.','d) There is a pizza.','e) There are two owls.','f) There are five coins.'].map(t=>`<div><span>${t}</span><span class="yn">T / F</span></div>`).join('')}
+</div></div>
+<div class="fixl"><b>Correct the false ones:</b>${L('f')}${L('f')}<span></span>${L('f')}<span></span></div></div>
+
+<div class="ex">${H(4,'Look at Level 7 again and answer.','Ще раз подивись на рівень 7 і дай коротку відповідь.',5)}
+<div class="grid c2" style="gap:12px 16px;margin-top:4px">
+<div class="sl">a) Is there a chest? ${L('f')}</div><div class="sl">b) Are there any zombies? ${L('f')}</div>
+<div class="sl">c) Is there an egg? ${L('f')}</div><div class="sl">d) Are there any owls? ${L('f')}</div>
+<div class="sl">e) How many robots are there? ${L('f')}</div>
+</div></div>
+</div>
+
+<div class="page">${TOP('THERE IS · THERE ARE · + − ? SHORT ANSWERS')}
+<div class="ex">${H(5,'Sam’s room and Anna’s room. Look at the table.','Подивись на таблицю: скільки речей у кімнаті Сема та Анни (✗ = немає).',9)}
+<div class="row" style="align-items:flex-start">
+<table><tr><th></th>${[['bed','bed'],['tv','TV'],['computer','computer'],['book','books'],['cat','cat'],['plant','plants']].map(([n,w])=>`<th>${I(n,30)}<small>${w}</small></th>`).join('')}</tr>
+<tr><td class="nm">Sam</td><td>1</td><td class="no">✗</td><td>1</td><td>4</td><td class="no">✗</td><td class="no">✗</td></tr>
+<tr><td class="nm">Anna</td><td>1</td><td>1</td><td class="no">✗</td><td class="no">✗</td><td>1</td><td>2</td></tr></table>
+<div style="flex:1;display:flex;flex-direction:column;gap:5px"><div><b>A</b> Write about Sam’s room (+ or −). <span class="small">Напиши про кімнату Сема.</span></div>
+<div class="sl">1) ( computer ) There ${L('f')}</div><div class="sl">2) ( TV ) There ${L('f')}</div><div class="sl">3) ( books ) There ${L('f')}</div><div class="sl">4) ( plants ) There ${L('f')}</div></div>
+</div>
+<div style="margin-top:7px"><b>B</b> Answer about Anna’s room. <span class="small">Дай коротку відповідь про кімнату Анни.</span></div>
+<div class="grid c2" style="margin-top:3px">
+<div class="sl">a) Is there a computer? ${L('f')}</div><div class="sl">b) Is there a cat? ${L('f')}</div>
+<div class="sl">c) Are there any plants? ${L('f')}</div><div class="sl">d) Are there any books? ${L('f')}</div>
+<div class="sl">e) How many plants are there? ${L('f')}</div>
+</div></div>
+
+<div class="ex">${H(6,'Put the words in order.','Склади речення зі слів. Подивись на знак у кінці: . або ?',5)}
+<div class="wo">${[
+['a','a|there|big|is|castle','.'],['b','any|aren’t|there|zombies','.'],['c','there|a|is|dragon','?'],['d','there|any|are|robots','?'],['e','many|how|are|keys|there','?']
+].map(([l,w,p])=>`<div class="row" style="align-items:flex-end;gap:10px"><div class="tiles" style="width:290px;flex:none">${l})&nbsp;${w.split('|').map(x=>`<span>${x}</span>`).join('')}<span class="p">${p}</span></div>${L('f')}</div>`).join('')}</div></div>
+
+<div class="ex">${H(7,'Find and fix the mistake.','Знайди й виправ помилку. У кожному реченні — одна помилка.',5)}
+<div class="grid">
+<div class="row" style="align-items:flex-end;gap:10px"><span style="width:290px;flex:none">a) There are a robot.</span>${L('f')}</div>
+<div class="row" style="align-items:flex-end;gap:10px"><span style="width:290px;flex:none">b) There is three cats.</span>${L('f')}</div>
+<div class="row" style="align-items:flex-end;gap:10px"><span style="width:290px;flex:none">c) There isn’t any books.</span>${L('f')}</div>
+<div class="row" style="align-items:flex-end;gap:10px"><span style="width:290px;flex:none">d) Are there a castle?</span>${L('f')}</div>
+<div class="row" style="align-items:flex-end;gap:10px"><span style="width:290px;flex:none">e) Are there any keys? — No, there isn’t.</span>${L('f')}</div>
+</div></div>
+
+<div class="row">
+<div class="ex" style="flex:1.15">${H(8,'Complete the dialogue.','Доповни діалог словами з рамки.',6)}
+<div class="bank"><span>is</span><span>Is</span><span>any</span><span>aren’t</span><span>are</span><span>How many</span></div>
+<div class="dl">
+<b>Max:</b><div>${L('s')} there a dragon in this level?</div>
+<b>Mia:</b><div>Yes, there ${L('s')}. It’s big and green!</div>
+<b>Max:</b><div>Are there ${L('s')} zombies?</div>
+<b>Mia:</b><div>No, there ${L('s')}.</div>
+<b>Max:</b><div>${L()} keys are there?</div>
+<b>Mia:</b><div>There ${L('s')} three keys. Let’s go!</div>
+</div></div>
+<div style="flex:1;display:flex;flex-direction:column"><div class="ex" style="flex:1">${H(9,'About you','Про тебе: дай відповіді про свою кімнату.')}
+<div style="display:flex;flex-direction:column;gap:5px">
+<div>a) Is there a TV in your room?<br>${L('xl')}</div>
+<div>b) Are there any toys in your room?<br>${L('xl')}</div>
+<div>c) How many windows are there?<br>${L('xl')}</div>
+</div></div>
+<div class="score">${I('trophy',34)}<div><div class="big">TOTAL XP: ___ / 50</div><div class="st">45–50 ★★★ LEVEL COMPLETE!<br>35–44 ★★ Great! · 0–34 ★ Play again!</div></div></div></div>
+</div>
+</div>
+
+<div class="page key">${TOP('ANSWER KEY · FOR THE TEACHER')}
+<div class="ex"><h3>1 Count and write</h3>There are three keys. · There is an owl. · There are five coins. · There are two mice. · There are four sheep. · There is an egg.</div>
+<div class="ex"><h3>2 Circle</h3>a) is · b) are · c) is · d) are · e) Is · f) Are · g) isn’t · h) aren’t</div>
+<div class="ex"><h3>3 Level 7 — true or false</h3>a) T · b) F — There is one dragon. (приймаємо й There aren’t two dragons.) · c) T · d) F — There isn’t a pizza. · e) T · f) F — There are four coins.</div>
+<div class="ex"><h3>4 Level 7 — short answers</h3>a) Yes, there is. · b) No, there aren’t. · c) No, there isn’t. · d) Yes, there are. · e) There are two (robots).</div>
+<div class="ex"><h3>5 Sam’s room · Anna’s room</h3><b>A:</b> 1) There is a computer. · 2) There isn’t a TV. · 3) There are four books. · 4) There aren’t any plants.<br><b>B:</b> a) No, there isn’t. · b) Yes, there is. · c) Yes, there are. · d) No, there aren’t. · e) There are two (plants).</div>
+<div class="ex"><h3>6 Word order</h3>a) There is a big castle. · b) There aren’t any zombies. · c) Is there a dragon? · d) Are there any robots? · e) How many keys are there?</div>
+<div class="ex"><h3>7 Fix the mistake</h3>a) There <b>is</b> a robot. · b) There <b>are</b> three cats. · c) There <b>aren’t</b> any books. · d) <b>Is</b> there a castle? · e) No, there <b>aren’t</b>.</div>
+<div class="ex"><h3>8 Dialogue</h3>Is · is · any · aren’t · How many · are</div>
+<div class="ex"><h3>9 About you</h3>Own answers. Check: Yes, there is. / No, there isn’t. · Yes, there are. / No, there aren’t. · c) There is one window. / There are two windows.</div>
+<div class="ex"><h3>XP</h3>1 вправа = стільки XP, скільки пунктів (у вправі 3 — 1 XP за правильне T/F разом із виправленням). Вправа 9 — бонус без балів. Разом 50 XP.</div>
+</div>`);
+</script>
+</body></html>

@@ -3,6 +3,7 @@
 - **Посилання:** https://claude.ai/artifact/5knwvwGnVDbpCDqtpyzKzD (приватне; на полиці → Round Up 1)
 - **Стиль:** піксельний «ігровий» світ (блоки, рівні, BOSS, XP) — без назв і персонажів реальних ігор; персонажі групи Max, Mia, Sam, Tom, Anna, робопес Pixel.
 - **Роздруківка:** `teaching/worksheets/2026-12-03_pixel-quest-there-is-are_A1/…_worksheet.pdf` (с. 1 повторення, с. 2 there is/are, с. 3 ключі).
+- **Bonus Level (додатковий PDF, 2026-12-08):** `teaching/worksheets/2026-12-08_pixel-quest-there-is-are-bonus_A1/…_worksheet.pdf` — 9 нових завдань на there is/are (+, −, ?, короткі відповіді, How many) + ключі.
 
 ## План
 | Слайди | Етап | Хв |
