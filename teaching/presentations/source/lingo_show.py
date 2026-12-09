@@ -238,11 +238,12 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 """
 
 
-def page(title, deck_id, slides, extra_css='', solo=False, quiet=False, tips=True):
+def page(title, deck_id, slides, extra_css='', solo=False, quiet=False, tips=True, extra_js=''):
     """solo: one student with a star counter instead of two teams; quiet: no speech at all; tips: teacher-notes button."""
     data = json.dumps({'id': deck_id, 'slides': slides, 'solo': solo, 'quiet': quiet}, ensure_ascii=False)
     score = SOLO_HUD if solo else TEAM_HUD
     tip = '<button class="nb" id="tip">Підказка вчителю</button>' if tips else ''
+    xjs = f'\n<script>{extra_js}</script>' if extra_js else ''
     return f"""<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,7 +256,7 @@ def page(title, deck_id, slides, extra_css='', solo=False, quiet=False, tips=Tru
  <div class="foot"><button class="nb" id="prev">‹ Back</button><button class="nb" id="fs" title="Full screen (F)">⛶ Full screen</button>{tip}<div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt"></span><button class="nb go" id="next">Next ›</button></div>
 </div></div>
 <script>window.DECK={data};</script>
-<script>{JS}</script>
+<script>{JS}</script>{xjs}
 """
 
 

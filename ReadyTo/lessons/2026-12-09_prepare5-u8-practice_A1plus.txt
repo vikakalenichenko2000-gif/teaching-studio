@@ -1,0 +1,87 @@
+#Matching: 1. What do you do in these lessons? Match.
+maths — You add, take away and divide numbers.
+history — You learn about the Romans and the Vikings.
+geography — You draw a map of Europe.
+science — You learn about magnets and electricity.
+IT — You make a website on a computer.
+music — You learn to play the recorder.
+PE — You do gymnastics and play volleyball.
+French — You count: un, deux, trois…
+English — You read stories by writers from Britain and the USA.
+art — You draw and paint pictures.
+
+#GapFill: 2. Words with two meanings
++Use: catch, come, get, meet, see, think. Change the form if necessary.
+My best friend [comes] from Poland.
+What time do you [get] home after school?
+We always [catch] the 8:15 train.
+I [think] science is the most interesting subject.
+Nice to [meet] you! I'm Ella.
+My grandparents live far away, so we only [see] them in summer.
+Our dog always [catches] the ball in its mouth.
+She [gets] a lot of presents on her birthday.
+
+#MultipleChoice: 3. What does the verb mean here?
+I get to school by bike.
+*добиратися
+отримувати
+ставати
+
+Where do you come from?
+*бути родом
+приходити
+повертатися
+
+We meet at the bus stop every morning.
+*зустрічатися
+знайомитися
+чекати
+
+I think English is easy.
+*вважати
+пам'ятати
+знати
+
+#DropDown: 4. Do or Does? Choose the correct answer.
+[Does/Do/Is] your brother play the guitar?
+[Do/Does/Are] your parents work at weekends?
+Does Anna speak French? No, she [doesn't/don't/isn't].
+Do you and Max sit together? Yes, we [do/does/are].
+[Does/Do/Has] your school have a swimming pool?
+Do your friends like PE? Yes, they [do/does/like].
+Does Mr Green teach history? Yes, he [does/do/teaches].
+What time [does/do/is] your first lesson start?
+
+#Unscramble: 5. Put the words in order to make questions.
+Do you have maths every day?
+Does your teacher give you homework?
+What time does your school open?
+Where do your cousins come from?
+How often do you play computer games?
+Why do you like science?
+
+#DragWords: 6. Complete the questions with the question words.
+~How, Which
+[Who] is your favourite teacher? → Mrs Taylor.
+[Where] does she come from? → From Scotland.
+[What] does she teach? → Science.
+[When] do you have science? → On Mondays and Wednesdays.
+[Why] do you like her lessons? → Because we do fun experiments.
+
+#Text: 7. Leo's school week
+Leo is eleven and he comes from Canada. He goes to an international school in Warsaw. He doesn't catch the bus – his mum drives him to school. His favourite subject is science because he loves experiments, but he thinks history is boring. Leo has PE twice a week and he plays basketball for the school team. On Fridays he meets his friends at the skate park. He doesn't have French at school, but he has Polish lessons, and he thinks they're difficult!
+
+#TrueFalse: Read about Leo. True or false?
+Leo comes from Poland. | False
+Leo's mum takes him to school by car. | True
+Leo thinks history is interesting. | False
+He has PE two times a week. | True
+Leo learns French at school. | False
+He sees his friends at the skate park on Fridays. | True
+
+#Writing: 8. Your school week
++Write 5–6 sentences. Answer the questions.
+?What is your favourite subject? Why?
+?How often do you have English?
+?How do you get to school?
+?What do you usually do after school?

@@ -1,0 +1,364 @@
+<title>Zoe’s Style Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a teen TV quiz show run by the teacher
+   IDEA a studio game show: dark set, two team podiums, answer buttons that light up
+   PICTURE each slide's game board (cards, answer buttons, text) drawn large on a 1280x720 stage
+   COLOUR night navy ground, lilac and gold team lights, olive third accent, green/red feedback
+   TYPE Playfair Display (Lingo brand) + Nunito
+   LAYOUT fixed 16:9 stage scaled to the window: HUD top, board middle, controls bottom */
+:root{color-scheme:dark;--bg:#0b1226;--set:#0F1830;--pan:#1A2747;--pan2:#24345C;--line:#3A4B78;--ink:#F4F1FA;--mut:#B7BCD6;--lil:#C9B6F0;--gold:#EDC35F;--oli:#C4CBA7;--grn:#8BD17C;--red:#FF7A7A;--navy:#152547}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden}
+body{font:18px/1.35 'Nunito',system-ui,sans-serif;color:var(--ink)}
+#app{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:var(--set);background-image:linear-gradient(#14203D 1px,transparent 1px),linear-gradient(90deg,#14203D 1px,transparent 1px);background-size:40px 40px;border-bottom:8px solid var(--lil);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.hud{position:absolute;top:16px;left:40px;right:40px;height:52px;display:flex;align-items:center;gap:14px;z-index:4}
+.logo{line-height:1}.logo b{display:block;font:800 30px 'Playfair Display',Georgia,serif}.logo small{font-size:10px;letter-spacing:.14em;color:var(--lil)}
+.score{margin-left:auto;display:flex;gap:10px;align-items:center}
+.team{display:flex;align-items:center;gap:10px;background:var(--pan);border:2px solid var(--line);border-radius:14px;padding:6px 8px 6px 14px;font-weight:800}
+.team.act{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent)}
+.team .nm{color:var(--c);font-size:15px}.team .pt{font-size:24px;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.team .mini{border:0;background:var(--pan2);border-radius:8px;width:30px;height:30px;font-weight:800}
+.turn{font-size:13px;color:var(--mut);margin-right:4px}
+.slide{position:absolute;top:82px;left:40px;right:40px;bottom:78px;display:flex;flex-direction:column}
+.tag{align-self:flex-start;background:var(--lil);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:4px 14px}
+.slide h2{font:700 42px/1.05 'Playfair Display',Georgia,serif;margin:10px 0 0;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:19px;margin-top:6px}
+.body{flex:1;margin-top:18px;min-height:0;position:relative}
+.foot{position:absolute;left:40px;right:40px;bottom:16px;height:46px;display:flex;align-items:center;gap:12px;z-index:4}
+.nb{background:var(--pan);border:2px solid var(--line);border-radius:12px;height:44px;padding:0 18px;font-weight:800}
+.nb.go{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.bar{flex:1;height:8px;background:var(--pan);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--lil);width:0;transition:width .3s}
+.cnt{color:var(--mut);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.note{position:absolute;left:0;right:0;bottom:0;background:#24345Cf2;border:2px solid var(--lil);border-radius:16px;padding:14px 20px;font-size:17px;line-height:1.45;z-index:6;white-space:pre-line}
+.toast{position:absolute;left:50%;top:76px;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-weight:800;border-radius:12px;padding:8px 18px;z-index:9;font-size:18px}
+.g{display:grid;gap:16px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.hi{background:var(--pan2);border:2px solid var(--lil)}
+.ic{width:64px;height:64px;object-fit:contain;flex:none}
+.row{display:flex;align-items:center;gap:14px}
+.pick{cursor:pointer;transition:transform .15s}.pick.on{border-color:var(--gold);background:#2b3a62;transform:translateY(-3px)}
+.pick b{font-size:24px}
+.flip{cursor:pointer;text-align:center;padding:12px}.flip .v{font-size:24px;font-weight:800}.flip .a{display:none;color:var(--gold);font-size:24px;font-weight:800}.flip .q{color:var(--mut);font-size:24px}
+.flip.open .a{display:block}.flip.open .q{display:none}.flip.open{border-color:var(--gold)}
+.sent{font-size:34px;font-weight:800;text-align:center;padding:30px 24px;border-radius:18px}
+.blank{display:inline-block;min-width:150px;border-bottom:4px dashed var(--gold);color:var(--gold)}
+.opts{margin-top:22px}
+.opt{background:var(--pan);border:2px solid var(--gold);border-radius:16px;padding:22px 14px;font-weight:800;font-size:25px}
+.opt:hover{background:#22325a}
+.opt.ok{background:var(--grn);border-color:var(--grn);color:var(--navy)}
+.opt.bad{border-color:var(--red);color:var(--red);animation:shake .35s}
+.fb{margin-top:20px;font-size:23px;font-weight:700;text-align:center}.fb.y{color:var(--grn)}.fb.n{color:var(--red)}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pill{display:inline-block;border-radius:10px;padding:6px 12px;font-weight:800;color:var(--navy)}
+.gold{background:var(--gold)}.lil{background:var(--lil)}.oli{background:var(--oli)}.wht{background:#fff}.grn{background:var(--grn)}.redb{background:var(--red)}
+.k{color:var(--gold)}.m{color:var(--mut)}.l{color:var(--lil)}.r{color:var(--red)}.gr{color:var(--grn)}
+.fix{cursor:pointer;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fix .bad{border:2px solid var(--red)}.fix .good{border:2px dashed var(--line);color:var(--mut);text-align:center}
+.fix.open .good{border:2px solid var(--grn);color:var(--grn);text-align:left}
+.fix .good span{display:none}.fix.open .good span{display:inline}.fix.open .good em{display:none}
+.ptext p{margin:0 0 12px;font-size:19px;line-height:1.5}
+.ptext .ph{display:inline-block;font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;color:var(--navy);margin-right:8px;vertical-align:2px}
+.hv .h-v{background:#EDC35F55;box-shadow:0 0 0 2px #EDC35F55;border-radius:4px}
+.ha .h-a{background:#C9B6F066;border-radius:4px}
+.hp .h-p{background:#8BD17C44;border-radius:4px}
+.ho .h-o{background:#FF7A7A40;border-radius:4px}
+.task{display:flex;gap:10px;align-items:center;cursor:pointer;width:100%;text-align:left}
+.task .n{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:var(--navy);flex:none}
+.task.on{border-color:var(--gold)}
+.chk{cursor:pointer;display:flex;gap:10px;align-items:center;font-size:18px;padding:6px 0}
+.chk i{width:24px;height:24px;border:2px solid var(--lil);border-radius:6px;flex:none;display:grid;place-items:center;font-style:normal}
+.chk.on i{background:var(--grn);border-color:var(--grn)}.chk.on i::after{content:'✓';color:var(--navy);font-weight:900}
+textarea{width:100%;height:100%;resize:none;background:#0f1830;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px;font:18px/1.5 'Nunito',sans-serif}
+.stamp{cursor:pointer;position:relative}.stamp.on{border-color:var(--grn);background:#1f3a35}
+.stamp.on::after{content:'YES';position:absolute;right:10px;top:8px;background:var(--grn);color:var(--navy);font-weight:900;font-size:12px;border-radius:6px;padding:2px 6px}
+.cat{position:absolute;object-fit:contain}
+.tl{position:relative;height:150px}
+.tl .ln{position:absolute;left:20px;right:60px;top:84px;height:6px;background:var(--mut);border-radius:3px}
+.tl .ar{position:absolute;right:40px;top:74px;border-left:26px solid var(--mut);border-top:13px solid transparent;border-bottom:13px solid transparent}
+.tl .dot{position:absolute;top:73px;width:28px;height:28px;border-radius:50%;background:var(--gold);cursor:pointer}
+.tl .dot span{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--gold);font-weight:800;font-size:18px}
+.tl .now{position:absolute;right:40px;top:16px}
+.conf{position:absolute;width:12px;height:12px;border-radius:2px;z-index:8;pointer-events:none;animation:fall 1.1s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.ua{color:var(--lil);font-size:15px;font-style:italic;line-height:1.3}
+.noua .ua{visibility:hidden}
+.uab{position:absolute;right:0;top:0;height:36px;font-size:15px;padding:0 14px}
+.vc{padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.vc .w{font-size:24px;font-weight:900;line-height:1.1}
+.spk{border:0;background:var(--pan2);border-radius:8px;width:34px;height:30px;font-size:15px;flex:none}
+.spk:hover{background:var(--line)}
+.ipa{color:var(--mut);font-size:15px;white-space:nowrap}
+.syn{margin-left:auto;background:var(--oli);color:var(--navy);border-radius:8px;padding:2px 8px;font-weight:800;font-size:14px;white-space:nowrap}
+.df{font-size:16px;line-height:1.3}
+.match{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mt{background:var(--pan);border:2px solid var(--line);border-radius:14px;font-weight:800;font-size:24px;height:88px}
+.mt:hover{background:#22325a}
+.mt.sel{border-color:var(--gold);background:#2b3a62}
+.mt.ok{background:var(--grn);border-color:var(--grn);color:var(--navy);cursor:default}
+.mt.bad{border-color:var(--red);animation:shake .35s}
+.spinout{font:800 64px/1.1 'Playfair Display',Georgia,serif;color:var(--gold);min-height:72px}
+.fix .qq{border:1px solid var(--line)}
+.flip.sm .v{font-size:18px;font-weight:700;line-height:1.3}
+.flip.sm{min-height:118px;display:flex;flex-direction:column;justify-content:center}
+.ex{cursor:pointer;border-radius:6px}.ex:hover{background:#2b3a62}
+.tx p{font-size:17px;line-height:1.42;margin:0 0 8px}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.conf{display:none}.opt.bad,.mt.bad{animation:none}}
+
+:root{color-scheme:light;--bg:#3A1F45;--set:#FFF8FB;--pan:#FFFFFF;--pan2:#FCEFF6;--line:#F0D9E6;--ink:#2A1B3D;--mut:#6F6283;--lil:#9B6BD6;--gold:#FFB703;--oli:#B9CB6E;--grn:#22B07D;--red:#E5484D;--navy:#1E1530;--acc:#FF5C93}
+#stage{background-color:#FFF8FB;background-image:linear-gradient(90deg,#FF5C93 0 25%,#9B6BD6 25% 50%,#18B29A 50% 75%,#FFB703 75%),radial-gradient(#F6DCEA 1.6px,transparent 1.8px);background-size:100% 8px,26px 26px;background-repeat:no-repeat,repeat;border-bottom:8px solid var(--acc)}
+.sec-warm{--acc:#FF5C93}.sec-voc{--acc:#18B29A}.sec-gram{--acc:#8E5CF7}.sec-wh{--acc:#F28C28}.sec-read{--acc:#2F80ED}.sec-ward{--acc:#E0457B}
+.tag{background:var(--acc);color:#fff}
+.slide h2{color:var(--ink)}
+.card{box-shadow:0 3px 0 #F3E1EC}
+.hi{background:#fff;border:2px solid var(--acc)}
+.team{background:#fff}.team .mini{background:#FCEFF6}
+.nb{background:#fff;color:var(--ink)}
+.bar{background:#F6E6EF}.bar i{background:linear-gradient(90deg,#FF5C93,#9B6BD6,#18B29A,#FFB703)}
+.k{color:#D9366F}.gr{color:#15803D}.r{color:#DC2626}.l{color:var(--lil)}
+.blank{border-bottom-color:var(--acc);color:var(--acc)}
+.flip .a{color:var(--acc)}.flip.open{border-color:var(--acc);background:#fff}
+.opt{background:#fff;border-color:var(--acc)}.opt:hover{background:#FFF1F7}
+.opt.ok,.opt.ok:hover{background:var(--grn);border-color:var(--grn);color:#fff}.fb.y{color:#15803D}.fb.n{color:#DC2626}
+.fix .good{color:var(--mut)}.fix.open .good{color:#15803D;border-color:var(--grn);background:#F0FBF4}
+.ua{color:#9B6BD6}
+.box{border-radius:16px;padding:14px 18px;color:var(--navy)}
+.box h4{margin:0 0 6px;font-size:15px;letter-spacing:.06em}
+.c1{background:#FFE1EC}.c2b{background:#FFEBC9}.c3b{background:#D5F5EC}.c4b{background:#DFEBFF}.c5{background:#EEE3FF}
+.avslot svg{height:100%;width:auto;display:block;margin:0 auto;overflow:visible}
+.wgrid{display:grid;grid-template-columns:250px repeat(3,minmax(0,1fr));gap:16px;height:420px}
+.wbig{height:420px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#fff 0 55%,#FCE3EF);border:2px solid #F6D3E3;padding:8px}
+.wcard{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 8px;height:420px;cursor:pointer;transition:transform .15s}
+.wcard:hover{transform:translateY(-3px);border-color:var(--acc)}
+.wcard.on{border-color:var(--acc);box-shadow:0 0 0 4px #FF5C9333;background:#FFF5FA}
+.wcard .avslot{height:350px;width:100%}
+.wcard b{font-size:21px;color:var(--ink)}
+.wcard.on b::after{content:' ✓';color:var(--acc)}
+.sw{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.sw.on{box-shadow:0 0 0 4px var(--acc)}
+.pop{animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{0%{transform:scale(.92)}100%{transform:scale(1)}}
+.tt{border-collapse:separate;border-spacing:6px;width:100%}
+.tt th{font-size:18px;color:var(--mut);font-weight:800;text-align:center}
+.tt td{border-radius:10px;text-align:center;font-weight:800;font-size:21px;padding:14px 4px;color:var(--navy)}
+.s-maths{background:#FFE1EC}.s-english{background:#DFEBFF}.s-pe{background:#D5F5EC}.s-history{background:#FFEBC9}.s-french{background:#EEE3FF}
+.s-science{background:#E3F6D2}.s-art{background:#FFE0D2}.s-geo{background:#D7F0FA}.s-it{background:#E6E6F2}.s-music{background:#FBE3FF}
+.blog{background:#fff;border:2px solid #DCE8FB;border-radius:18px;padding:16px 20px;font-size:19px;line-height:1.55}
+.blog h3{margin:0 0 6px;font:800 22px 'Playfair Display',Georgia,serif;color:#2F80ED}
+.tf{cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 14px;font-size:19px;font-weight:700}
+.tf .a{display:none;color:#15803D;font-weight:800}.tf.open{border-color:var(--acc)}.tf.open .a{display:block}
+</style>
+<div id="app"><div id="stage">
+ <div class="hud"><div class="logo"><b>lingo</b><small>ENGLISH SCHOOL</small></div>
+  <div class="score"><div class="team act" id="ta" style="--c:var(--gold)"><span class="nm">MY STARS ★</span><span class="pt" id="pa">0</span><button class="mini" data-t="a" data-p="-1" aria-label="Minus 1 star">−</button><button class="mini" data-t="a" data-p="1" aria-label="Plus 1 star">+</button></div></div></div>
+ <div id="slides"></div>
+ <div class="foot"><button class="nb" id="prev">‹ Back</button><button class="nb" id="fs" title="Full screen (F)">⛶ Full screen</button><div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt"></span><button class="nb go" id="next">Next ›</button></div>
+</div></div>
+<script>window.DECK={"id": "p5-u8-style", "slides": [{"cls": "sec-ward", "html": "<div style=\"position:absolute;inset:0\">\n <div class=\"tag\" style=\"display:inline-block\">PREPARE 5 · UNIT 8 · SCHOOL LIFE</div>\n <div style=\"font:800 80px/1.02 'Playfair Display',Georgia,serif;margin-top:18px;letter-spacing:-.02em\">Zoe’s<br>Style Studio</div>\n <div class=\"m\" style=\"font-size:21px;margin-top:12px;max-width:640px\">School subjects · Words with two meanings · Present Simple questions · Wh- questions</div>\n <div style=\"font-size:20px;margin-top:18px;max-width:620px\">Zoe starts at a new school on Monday. Help her get ready: answer, win stars ★ and choose her clothes after each part!</div>\n <div class=\"row\" style=\"margin-top:18px;gap:12px\"><b style=\"font-size:18px\">Choose Zoe’s hair:</b><button class=\"sw\" data-wear=\"hair:brown\" style=\"background:#6B3E26\" aria-label=\"brown hair\"></button><button class=\"sw\" data-wear=\"hair:blonde\" style=\"background:#D9A94E\" aria-label=\"blonde hair\"></button><button class=\"sw\" data-wear=\"hair:black\" style=\"background:#2B2233\" aria-label=\"black hair\"></button><button class=\"sw\" data-wear=\"hair:ginger\" style=\"background:#B8562A\" aria-label=\"ginger hair\"></button></div>\n <div class=\"row\" style=\"margin-top:24px;gap:16px\"><button class=\"nb go\" data-go=\"1\" style=\"height:58px;font-size:22px;padding:0 30px\">Start ›</button><button class=\"nb\" data-reset>Start again: 0 ★</button></div>\n <div class=\"avslot cbig\" style=\"position:absolute;right:40px;top:-14px;height:560px;width:300px\"></div>\n</div>"}, {"cls": "sec-warm", "tag": "WARM-UP · 3 MIN", "title": "Let’s talk about school", "sub": "Open a card and answer in full sentences. Then ask your teacher the same question!", "html": "<div class=\"g\" style=\"grid-template-columns:repeat(3,minmax(0,1fr))\"><div class=\"card flip \"><div class=\"v\">Question 1</div><div class=\"q\">?</div><div class=\"a\">What’s your favourite subject? Why?</div></div><div class=\"card flip \"><div class=\"v\">Question 2</div><div class=\"q\">?</div><div class=\"a\">Which subject is the most useful, in your opinion?</div></div><div class=\"card flip \"><div class=\"v\">Question 3</div><div class=\"q\">?</div><div class=\"a\">How often do you have PE?</div></div><div class=\"card flip \"><div class=\"v\">Question 4</div><div class=\"q\">?</div><div class=\"a\">What do you usually do after school?</div></div><div class=\"card flip \"><div class=\"v\">Question 5</div><div class=\"q\">?</div><div class=\"a\">Who do you sit next to in class?</div></div><div class=\"card flip \"><div class=\"v\">Question 6</div><div class=\"q\">?</div><div class=\"a\">Imagine a new subject for your timetable. What is it?</div></div></div><div class=\"row\" style=\"margin-top:14px;justify-content:flex-end\"><button class=\"nb go\" data-all>Show all</button></div>"}, {"cls": "sec-voc", "tag": "VOCABULARY · SCHOOL SUBJECTS", "title": "Which subject is it?", "sub": "Read the clue and say the subject. Then click to check.", "html": "<div class=\"g\" style=\"grid-template-columns:repeat(5,minmax(0,1fr))\"><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You find countries, rivers and mountains on maps.</div><div class=\"q\">?</div><div class=\"a\">geography</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You learn about kings, queens and life 500 years ago.</div><div class=\"q\">?</div><div class=\"a\">history</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You write code and make presentations on a computer.</div><div class=\"q\">?</div><div class=\"a\">IT</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You do experiments and learn how plants grow.</div><div class=\"q\">?</div><div class=\"a\">science</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You paint, draw and make collages.</div><div class=\"q\">?</div><div class=\"a\">art</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You say “Bonjour!” and “Merci!”.</div><div class=\"q\">?</div><div class=\"a\">French</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You run, jump and play basketball in the gym.</div><div class=\"q\">?</div><div class=\"a\">PE</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You sing songs and play instruments.</div><div class=\"q\">?</div><div class=\"a\">music</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You learn about fractions and solve problems.</div><div class=\"q\">?</div><div class=\"a\">maths</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\">You learn the language of the UK, the USA and Australia.</div><div class=\"q\">?</div><div class=\"a\">English</div></div></div><div class=\"row\" style=\"margin-top:14px;justify-content:flex-end\"><button class=\"nb go\" data-all>Show all</button></div>"}, {"cls": "sec-voc", "tag": "VOCABULARY · SPELLING", "title": "Spelling check", "sub": "Zoe’s little brother wrote her timetable. Spell each word correctly, then click. Correct = +1 ★ (the + button).", "html": "<div class=\"g c2\" style=\"gap:12px 18px\"><div class=\"fix\"><div class=\"card bad\" style=\"font-size:21px;padding:12px 16px\">Monday: <b>geografy</b></div><div class=\"card good\" style=\"font-size:21px;padding:12px 16px\"><em>click to check</em><span>geogra<b>ph</b>y</span></div></div><div class=\"fix\"><div class=\"card bad\" style=\"font-size:21px;padding:12px 16px\">Tuesday: <b>sience</b></div><div class=\"card good\" style=\"font-size:21px;padding:12px 16px\"><em>click to check</em><span>s<b>c</b>ience</span></div></div><div class=\"fix\"><div class=\"card bad\" style=\"font-size:21px;padding:12px 16px\">Wednesday: <b>histery</b></div><div class=\"card good\" style=\"font-size:21px;padding:12px 16px\"><em>click to check</em><span>hist<b>o</b>ry</span></div></div><div class=\"fix\"><div class=\"card bad\" style=\"font-size:21px;padding:12px 16px\">Thursday: <b>Frensh</b></div><div class=\"card good\" style=\"font-size:21px;padding:12px 16px\"><em>click to check</em><span>Fren<b>ch</b></span></div></div><div class=\"fix\"><div class=\"card bad\" style=\"font-size:21px;padding:12px 16px\">Friday: <b>musik</b></div><div class=\"card good\" style=\"font-size:21px;padding:12px 16px\"><em>click to check</em><span>musi<b>c</b></span></div></div><div class=\"fix\"><div class=\"card bad\" style=\"font-size:21px;padding:12px 16px\">Every day: <b>Inglish</b></div><div class=\"card good\" style=\"font-size:21px;padding:12px 16px\"><em>click to check</em><span><b>E</b>nglish</span></div></div></div><div class=\"row\" style=\"margin-top:14px;justify-content:flex-end\"><button class=\"nb go\" data-all>Show all</button></div>"}, {"cls": "sec-ward", "tag": "STYLE BREAK 1/5", "title": "Choose a top", "sub": "Warm-up and subjects done! Click to dress Zoe.", "html": "<div class=\"wgrid\"><div class=\"wbig avslot\"></div><button class=\"wcard\" data-wear=\"top:hoodie\"><div class=\"avslot\" data-over=\"top:hoodie\"></div><b>a lilac hoodie</b></button><button class=\"wcard\" data-wear=\"top:denim\"><div class=\"avslot\" data-over=\"top:denim\"></div><b>a denim jacket</b></button><button class=\"wcard\" data-wear=\"top:cardigan\"><div class=\"avslot\" data-over=\"top:cardigan\"></div><b>a pink cardigan</b></button></div>"}, {"cls": "sec-voc", "tag": "VOCABULARY · WORDS WITH TWO MEANINGS", "title": "One word — two sentences", "sub": "Which verb goes in both gaps? catch · come · get · meet · see · think", "html": "<div class=\"g\" style=\"grid-template-columns:repeat(3,minmax(0,1fr))\"><div class=\"card flip sm\" style=\"min-height:165px\"><div class=\"v\" style=\"font-size:21px\">Can you ___ the ball?<br>We ___ the bus at 7:45.</div><div class=\"q\">?</div><div class=\"a\">catch</div></div><div class=\"card flip sm\" style=\"min-height:165px\"><div class=\"v\" style=\"font-size:21px\">Where does Marco ___ from?<br>Can you ___ to my party?</div><div class=\"q\">?</div><div class=\"a\">come</div></div><div class=\"card flip sm\" style=\"min-height:165px\"><div class=\"v\" style=\"font-size:21px\">What time do you ___ to school?<br>I ___ a lot of messages.</div><div class=\"q\">?</div><div class=\"a\">get</div></div><div class=\"card flip sm\" style=\"min-height:165px\"><div class=\"v\" style=\"font-size:21px\">Nice to ___ you!<br>Let’s ___ in the park after school.</div><div class=\"q\">?</div><div class=\"a\">meet</div></div><div class=\"card flip sm\" style=\"min-height:165px\"><div class=\"v\" style=\"font-size:21px\">I can’t ___ the board.<br>___ you tomorrow!</div><div class=\"q\">?</div><div class=\"a\">see</div></div><div class=\"card flip sm\" style=\"min-height:165px\"><div class=\"v\" style=\"font-size:21px\">I ___ maths is easy.<br>Close your eyes and ___ of a number.</div><div class=\"q\">?</div><div class=\"a\">think</div></div></div><div class=\"row\" style=\"margin-top:14px;justify-content:flex-end\"><button class=\"nb go\" data-all>Show all</button></div>"}, {"cls": "sec-voc", "tag": "VOCABULARY · WORDS WITH TWO MEANINGS", "title": "What does it mean here?", "sub": "Say the meaning in Ukrainian, then click to check.", "html": "<div class=\"g\" style=\"grid-template-columns:repeat(4,minmax(0,1fr))\"><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:21px\">Marco <b>comes</b> from Italy.</div><div class=\"q\">?</div><div class=\"a\">бути родом</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:21px\">Please <b>come</b> to my house at five.</div><div class=\"q\">?</div><div class=\"a\">приходити</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:21px\">I <b>get</b> a lot of emails.</div><div class=\"q\">?</div><div class=\"a\">отримувати</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:21px\">How do you <b>get</b> to school?</div><div class=\"q\">?</div><div class=\"a\">добиратися</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:21px\">Nice to <b>meet</b> you!</div><div class=\"q\">?</div><div class=\"a\">знайомитися</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:21px\">We <b>see</b> our grandma every Sunday.</div><div class=\"q\">?</div><div class=\"a\">бачитися</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:21px\">I <b>think</b> history is boring.</div><div class=\"q\">?</div><div class=\"a\">вважати</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:21px\">The goalkeeper <b>catches</b> the ball.</div><div class=\"q\">?</div><div class=\"a\">ловити</div></div></div><div class=\"row\" style=\"margin-top:14px;justify-content:flex-end\"><button class=\"nb go\" data-all>Show all</button></div>"}, {"cls": "sec-ward", "tag": "STYLE BREAK 2/5", "title": "Choose trousers or a skirt", "sub": "Vocabulary done! Click to dress Zoe.", "html": "<div class=\"wgrid\"><div class=\"wbig avslot\"></div><button class=\"wcard\" data-wear=\"bottom:jeans\"><div class=\"avslot\" data-over=\"bottom:jeans\"></div><b>blue jeans</b></button><button class=\"wcard\" data-wear=\"bottom:skirt\"><div class=\"avslot\" data-over=\"bottom:skirt\"></div><b>a tartan skirt</b></button><button class=\"wcard\" data-wear=\"bottom:cargo\"><div class=\"avslot\" data-over=\"bottom:cargo\"></div><b>cargo trousers</b></button></div>"}, {"cls": "sec-gram", "tag": "GRAMMAR · PRESENT SIMPLE QUESTIONS", "title": "Do or Does?", "sub": "Questions and short answers in Present Simple.", "html": "<div class=\"g c2\" style=\"gap:14px\"><div class=\"box c4b\" style=\"font-size:21px;line-height:1.7\"><h4>I · YOU · WE · THEY</h4><b class=\"k\">Do</b> you <b>walk</b> to school?<br>Yes, I <b class=\"k\">do</b>. / No, I <b class=\"k\">don’t</b>.<br><b class=\"k\">Do</b> your friends <b>like</b> PE?<br>Yes, they <b class=\"k\">do</b>. / No, they <b class=\"k\">don’t</b>.</div><div class=\"box c1\" style=\"font-size:21px;line-height:1.7\"><h4>HE · SHE · IT</h4><b class=\"k\">Does</b> Zoe <b>like</b> maths? <span class=\"m\">(no -s!)</span><br>Yes, she <b class=\"k\">does</b>. / No, she <b class=\"k\">doesn’t</b>.<br><b class=\"k\">Does</b> the school <b>have</b> a pool?<br>Yes, it <b class=\"k\">does</b>. / No, it <b class=\"k\">doesn’t</b>.</div></div><div class=\"box c5\" style=\"margin-top:14px;font-size:20px;line-height:1.6\"><h4>WATCH OUT!</h4><span class=\"r\">✗</span> Does she lik<b>es</b> art? → <span class=\"gr\">✓</span> Does she <b>like</b> art? &nbsp;·&nbsp; <span class=\"r\">✗</span> Yes, I like. → <span class=\"gr\">✓</span> Yes, I <b>do</b>. &nbsp;·&nbsp; <span class=\"r\">✗</span> <b>Do</b> he play…? → <span class=\"gr\">✓</span> <b>Does</b> he play…?</div>"}, {"cls": "sec-gram", "tag": "GRAMMAR · ROUND 1/4", "title": "Choose the correct answer", "sub": "Right the first time = +1 ★", "html": "<div class=\"quiz\" id=\"g1\" data-fill=\"Does\" data-why=\"your best friend = he / she → Does.\" data-hint=\"Is “your best friend” one person?\"><div class=\"sent hi\"><span class=\"blank\">____</span> your best friend like science?</div><div class=\"g c3 opts\"><button class=\"opt\">Do</button><button class=\"opt\" data-ok=1>Does</button><button class=\"opt\">Is</button></div><div class=\"fb\">&nbsp;</div></div>"}, {"cls": "sec-gram", "tag": "GRAMMAR · ROUND 2/4", "title": "Choose the correct answer", "sub": "Right the first time = +1 ★", "html": "<div class=\"quiz\" id=\"g2\" data-fill=\"we do\" data-why=\"you and your sister → we → Yes, we do.\" data-hint=\"Answer for you AND your sister.\"><div class=\"sent hi\">Do you and your sister go to the same school? — Yes, <span class=\"blank\">____</span>.</div><div class=\"g c3 opts\"><button class=\"opt\" data-ok=1>we do</button><button class=\"opt\">they do</button><button class=\"opt\">we are</button></div><div class=\"fb\">&nbsp;</div></div>"}, {"cls": "sec-gram", "tag": "GRAMMAR · ROUND 3/4", "title": "Choose the correct answer", "sub": "Right the first time = +1 ★", "html": "<div class=\"quiz\" id=\"g3\" data-fill=\"he doesn’t\" data-why=\"Does … ? → No, he doesn’t.\" data-hint=\"Look at the first word of the question.\"><div class=\"sent hi\">Does Mr Brown teach IT? — No, <span class=\"blank\">____</span>.</div><div class=\"g c3 opts\"><button class=\"opt\">he don’t</button><button class=\"opt\" data-ok=1>he doesn’t</button><button class=\"opt\">he isn’t</button></div><div class=\"fb\">&nbsp;</div></div>"}, {"cls": "sec-gram", "tag": "GRAMMAR · ROUND 4/4", "title": "Choose the correct answer", "sub": "Right the first time = +1 ★", "html": "<div class=\"quiz\" id=\"g4\" data-fill=\"do\" data-why=\"your lessons = they → do.\" data-hint=\"Lessons — one or many?\"><div class=\"sent hi\">What time <span class=\"blank\">____</span> your lessons start?</div><div class=\"g c3 opts\"><button class=\"opt\" data-ok=1>do</button><button class=\"opt\">does</button><button class=\"opt\">are</button></div><div class=\"fb\">&nbsp;</div></div>"}, {"cls": "sec-gram", "tag": "GRAMMAR · FIX IT", "title": "Find and fix the mistake", "sub": "Say the correct sentence, then click to check. Correct = +1 ★ (the + button).", "html": "<div class=\"g\" style=\"gap:10px\"><div class=\"fix\"><div class=\"card bad\" style=\"font-size:20px;padding:10px 16px\">Does your sister likes music?</div><div class=\"card good\" style=\"font-size:20px;padding:10px 16px\"><em>click to check</em><span>Does your sister <b>like</b> music?</span></div></div><div class=\"fix\"><div class=\"card bad\" style=\"font-size:20px;padding:10px 16px\">Do Tom play football after school?</div><div class=\"card good\" style=\"font-size:20px;padding:10px 16px\"><em>click to check</em><span><b>Does</b> Tom play football after school?</span></div></div><div class=\"fix\"><div class=\"card bad\" style=\"font-size:20px;padding:10px 16px\">Do you have art today? — Yes, I have.</div><div class=\"card good\" style=\"font-size:20px;padding:10px 16px\"><em>click to check</em><span>Yes, I <b>do</b>.</span></div></div><div class=\"fix\"><div class=\"card bad\" style=\"font-size:20px;padding:10px 16px\">Does they walk to school?</div><div class=\"card good\" style=\"font-size:20px;padding:10px 16px\"><em>click to check</em><span><b>Do</b> they walk to school?</span></div></div><div class=\"fix\"><div class=\"card bad\" style=\"font-size:20px;padding:10px 16px\">What time does the lesson starts?</div><div class=\"card good\" style=\"font-size:20px;padding:10px 16px\"><em>click to check</em><span>What time does the lesson <b>start</b>?</span></div></div></div><div class=\"row\" style=\"margin-top:12px;justify-content:flex-end\"><button class=\"nb go\" data-all>Show all</button></div>"}, {"cls": "sec-gram", "tag": "GRAMMAR · WORD ORDER", "title": "Make the question — then answer it!", "sub": "Say the question, click to check, then give a short answer about you or your family.", "html": "<div class=\"g\" style=\"grid-template-columns:repeat(2,minmax(0,1fr))\"><div class=\"card flip sm\" style=\"min-height:140px\"><div class=\"v\" style=\"font-size:22px\">your teacher / give / a lot of homework / does</div><div class=\"q\">?</div><div class=\"a\">Does your teacher give a lot of homework?</div></div><div class=\"card flip sm\" style=\"min-height:140px\"><div class=\"v\" style=\"font-size:22px\">at weekends / you / your friends / meet / do</div><div class=\"q\">?</div><div class=\"a\">Do you meet your friends at weekends?</div></div><div class=\"card flip sm\" style=\"min-height:140px\"><div class=\"v\" style=\"font-size:22px\">the bus / your brother / catch / does / at 8:00</div><div class=\"q\">?</div><div class=\"a\">Does your brother catch the bus at 8:00?</div></div><div class=\"card flip sm\" style=\"min-height:140px\"><div class=\"v\" style=\"font-size:22px\">Spain / come / do / from / they</div><div class=\"q\">?</div><div class=\"a\">Do they come from Spain?</div></div></div><div class=\"row\" style=\"margin-top:14px;justify-content:flex-end\"><button class=\"nb go\" data-all>Show all</button></div>"}, {"cls": "sec-ward", "tag": "STYLE BREAK 3/5", "title": "Choose shoes", "sub": "Grammar done! Click to dress Zoe.", "html": "<div class=\"wgrid\"><div class=\"wbig avslot\"></div><button class=\"wcard\" data-wear=\"shoes:sneakers\"><div class=\"avslot\" data-over=\"shoes:sneakers\"></div><b>white sneakers</b></button><button class=\"wcard\" data-wear=\"shoes:boots\"><div class=\"avslot\" data-over=\"shoes:boots\"></div><b>black boots</b></button><button class=\"wcard\" data-wear=\"shoes:trainers\"><div class=\"avslot\" data-over=\"shoes:trainers\"></div><b>mint trainers</b></button></div>"}, {"cls": "sec-wh", "tag": "WH- QUESTIONS", "title": "Question words", "sub": "Question word + do / does + person + verb?", "html": "<div class=\"g c3\" style=\"gap:12px\"><div class=\"box c2b\" style=\"font-size:19px\"><b class=\"k\" style=\"font-size:26px\">Who?</b> <span class=\"m\">a person</span><br>Ruby, my sister</div><div class=\"box c2b\" style=\"font-size:19px\"><b class=\"k\" style=\"font-size:26px\">What?</b> <span class=\"m\">a thing</span><br>a computer, lessons</div><div class=\"box c2b\" style=\"font-size:19px\"><b class=\"k\" style=\"font-size:26px\">Where?</b> <span class=\"m\">a place</span><br>London, the park, school</div><div class=\"box c2b\" style=\"font-size:19px\"><b class=\"k\" style=\"font-size:26px\">When?</b> <span class=\"m\">a time / day</span><br>on Sunday, at 5 o’clock</div><div class=\"box c2b\" style=\"font-size:19px\"><b class=\"k\" style=\"font-size:26px\">How often?</b> <span class=\"m\">every day / week</span><br>every Tuesday, sometimes</div><div class=\"box c2b\" style=\"font-size:19px\"><b class=\"k\" style=\"font-size:26px\">Why?</b> <span class=\"m\">a reason</span><br>because it’s fun</div></div><div class=\"box c5\" style=\"margin-top:14px;font-size:22px;line-height:1.6\"><b class=\"k\">Where</b> <b>does</b> Zoe <b>live</b>? — In Lisbon. &nbsp;·&nbsp; <b class=\"k\">How often</b> <b>do</b> you <b>have</b> art? — Twice a week.</div>"}, {"cls": "sec-wh", "tag": "WH- QUESTIONS", "title": "Which question word?", "sub": "Read the answer and say the question word. Then click.", "html": "<div class=\"g\" style=\"grid-template-columns:repeat(3,minmax(0,1fr))\"><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">A: ___ do you have lunch?<br>B: At 12:30.</div><div class=\"q\">?</div><div class=\"a\">When</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">A: ___ do you go swimming?<br>B: Twice a week.</div><div class=\"q\">?</div><div class=\"a\">How often</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">A: ___ does your dad work?<br>B: In a bank.</div><div class=\"q\">?</div><div class=\"a\">Where</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">A: ___ do you like art?<br>B: Because I love drawing.</div><div class=\"q\">?</div><div class=\"a\">Why</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">A: ___ is your best friend?<br>B: Sofia.</div><div class=\"q\">?</div><div class=\"a\">Who</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">A: ___ do you do after school?<br>B: I play tennis.</div><div class=\"q\">?</div><div class=\"a\">What</div></div></div><div class=\"row\" style=\"margin-top:14px;justify-content:flex-end\"><button class=\"nb go\" data-all>Show all</button></div>"}, {"cls": "sec-wh", "tag": "SPEAKING · ZOE’S TIMETABLE", "title": "Ask and answer", "sub": "Answer the questions. Then ask your teacher 3 questions about Zoe’s week!", "html": "<div class=\"g\" style=\"grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px\"><div class=\"card\"><table class=\"tt\"><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr><tr><td class=\"s-maths\">maths</td><td class=\"s-french\">French</td><td class=\"s-english\">English</td><td class=\"s-maths\">maths</td><td class=\"s-history\">history</td></tr><tr><td class=\"s-english\">English</td><td class=\"s-science\">science</td><td class=\"s-geo\">geography</td><td class=\"s-pe\">PE</td><td class=\"s-english\">English</td></tr><tr><td class=\"s-pe\">PE</td><td class=\"s-maths\">maths</td><td class=\"s-it\">IT</td><td class=\"s-french\">French</td><td class=\"s-art\">art</td></tr><tr><td class=\"s-history\">history</td><td class=\"s-art\">art</td><td class=\"s-music\">music</td><td class=\"s-science\">science</td><td class=\"s-maths\">maths</td></tr></table></div><div class=\"g\" style=\"gap:10px;align-content:start\"><div class=\"card flip sm\" style=\"min-height:0;padding:10px\"><div class=\"v\">When does Zoe have PE?</div><div class=\"q\">?</div><div class=\"a\" style=\"font-size:19px\">On Monday and Thursday.</div></div><div class=\"card flip sm\" style=\"min-height:0;padding:10px\"><div class=\"v\">How often does she have maths?</div><div class=\"q\">?</div><div class=\"a\" style=\"font-size:19px\">Four times a week.</div></div><div class=\"card flip sm\" style=\"min-height:0;padding:10px\"><div class=\"v\">Does she have IT on Tuesday?</div><div class=\"q\">?</div><div class=\"a\" style=\"font-size:19px\">No, she doesn’t. She has IT on Wednesday.</div></div><div class=\"card flip sm\" style=\"min-height:0;padding:10px\"><div class=\"v\">What does she have after science on Tuesday?</div><div class=\"q\">?</div><div class=\"a\" style=\"font-size:19px\">Maths.</div></div></div></div>"}, {"cls": "sec-ward", "tag": "STYLE BREAK 4/5", "title": "Choose a bag", "sub": "Question words done! Click to dress Zoe.", "html": "<div class=\"wgrid\"><div class=\"wbig avslot\"></div><button class=\"wcard\" data-wear=\"bag:backpack\"><div class=\"avslot\" data-over=\"bag:backpack\"></div><b>a pink backpack</b></button><button class=\"wcard\" data-wear=\"bag:tote\"><div class=\"avslot\" data-over=\"bag:tote\"></div><b>an orange bag</b></button><button class=\"wcard\" data-wear=\"bag:handbag\"><div class=\"avslot\" data-over=\"bag:handbag\"></div><b>a cute handbag</b></button></div>"}, {"cls": "sec-read", "tag": "READING", "title": "Zoe’s blog: my new school", "sub": "Read the blog. True or false? Correct the false sentences.", "html": "<div class=\"g\" style=\"grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px\"><div class=\"blog\"><h3>My first week ✏️</h3>Hi! I’m Zoe and I’m twelve. I come from Manchester, but this year my family lives in Lisbon, so I’ve got a new school! I catch the bus at 7:50 and I get to school at 8:20. My favourite day is Wednesday because we have IT and music. I think maths is difficult – and we have it four times a week! But our maths teacher, Mr Costa, is really funny. After school I usually meet my new friend Inês, and we sometimes see a film on Fridays. Do I miss my old school? Yes, I do – but I get messages from my old friends every day!</div><div class=\"g\" style=\"gap:7px;align-content:start\"><div class=\"tf\"><div>1. Zoe comes from Lisbon.</div><div class=\"a\">False — she comes from Manchester.</div></div><div class=\"tf\"><div>2. She gets to school at 7:50.</div><div class=\"a\">False — she catches the bus at 7:50.</div></div><div class=\"tf\"><div>3. She has music on Wednesday.</div><div class=\"a\">True</div></div><div class=\"tf\"><div>4. Zoe thinks maths is easy.</div><div class=\"a\">False — she thinks it’s difficult.</div></div><div class=\"tf\"><div>5. Mr Costa teaches maths.</div><div class=\"a\">True</div></div><div class=\"tf\"><div>6. Zoe never sees her new friend after school.</div><div class=\"a\">False — she usually meets Inês.</div></div></div></div>"}, {"cls": "sec-read", "tag": "READING · QUESTIONS", "title": "Answer about Zoe", "sub": "Use short answers: Yes, she does. / No, she doesn’t.", "html": "<div class=\"g\" style=\"grid-template-columns:repeat(3,minmax(0,1fr))\"><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">Does Zoe live in Manchester now?</div><div class=\"q\">?</div><div class=\"a\">No, she doesn’t. She lives in Lisbon.</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">Does she catch the bus to school?</div><div class=\"q\">?</div><div class=\"a\">Yes, she does.</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">Why does she like Wednesday?</div><div class=\"q\">?</div><div class=\"a\">Because she has IT and music.</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">Who is Mr Costa?</div><div class=\"q\">?</div><div class=\"a\">Her maths teacher.</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">How often does she see a film with Inês?</div><div class=\"q\">?</div><div class=\"a\">Sometimes — on Fridays.</div></div><div class=\"card flip sm\" style=\"min-height:160px\"><div class=\"v\" style=\"font-size:22px\">Does Zoe miss her old school?</div><div class=\"q\">?</div><div class=\"a\">Yes, she does.</div></div></div><div class=\"row\" style=\"margin-top:14px;justify-content:flex-end\"><button class=\"nb go\" data-all>Show all</button></div>"}, {"cls": "sec-ward", "tag": "STYLE BREAK 5/5", "title": "Choose an accessory", "sub": "Reading done — last one! Click to dress Zoe.", "html": "<div class=\"wgrid\"><div class=\"wbig avslot\"></div><button class=\"wcard\" data-wear=\"acc:headphones\"><div class=\"avslot\" data-over=\"acc:headphones\"></div><b>headphones</b></button><button class=\"wcard\" data-wear=\"acc:glasses\"><div class=\"avslot\" data-over=\"acc:glasses\"></div><b>glasses</b></button><button class=\"wcard\" data-wear=\"acc:cap\"><div class=\"avslot\" data-over=\"acc:cap\"></div><b>a cap</b></button></div>"}, {"end": 1, "html": "<div style=\"position:absolute;inset:0\">\n <div class=\"tag\" style=\"display:inline-block;background:#E0457B\">READY FOR SCHOOL!</div>\n <div style=\"font:800 64px/1.05 'Playfair Display',Georgia,serif;margin-top:16px\">Zoe’s new look<br>is ready!</div>\n <div class=\"row\" style=\"gap:16px;margin-top:24px\"><div class=\"card\" style=\"border:2px solid var(--gold);font-size:30px;font-weight:800;padding:14px 26px\">My stars: <span class=\"k\">★ <span class=\"fa\"></span></span></div></div>\n <div style=\"font-size:22px;margin-top:24px;max-width:600px\">Great job! Describe Zoe’s outfit: <i>“She’s wearing … and …”</i><br>Now let’s practise on <b>ReadyTo</b>.</div>\n <div class=\"row\" style=\"gap:14px;margin-top:26px\"><button class=\"nb\" data-go=\"0\">‹ Back to start</button></div>\n <div class=\"avslot cbig\" style=\"position:absolute;right:60px;top:-14px;height:560px;width:300px\"></div>\n</div>"}], "solo": true, "quiet": true};</script>
+<script>
+{
+const D = window.DECK, KEY = 'lingo-deck-' + D.id;
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+let st = { a: 0, b: 0, act: 'a', i: 0, done: {} };
+const SOLO = !!D.solo;
+const stage = $('#stage');
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function boot(saved) {
+  try { const s = saved && saved.i != null ? saved : JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = Object.assign(st, s); } catch (e) {}
+  $('#slides').innerHTML = D.slides.map((s, i) =>
+    `<section class="slide ${s.cls || ''}" data-i="${i}" hidden>${s.tag ? `<div class="tag">${s.tag}</div>` : ''}${s.title ? `<h2>${s.title}</h2>` : ''}${s.sub ? `<div class="sub">${s.sub}</div>` : ''}${s.ua ? '<button class="nb uab" data-ua>Hide UA</button>' : ''}<div class="body">${s.html}</div>${s.notes ? `<div class="note" hidden>${s.notes}</div>` : ''}</section>`).join('');
+  $$('.draft').forEach(t => { try { t.value = localStorage.getItem(KEY + '-draft') || ''; } catch (e) {} wc(t); });
+  paint(); go(Math.min(st.i || 0, D.slides.length - 1));
+}
+function paint() {
+  $('#pa').textContent = st.a;
+  if (SOLO) { $$('.fa').forEach(w => w.textContent = st.a); save(); return; }
+  $('#pb').textContent = st.b;
+  $('#ta').classList.toggle('act', st.act === 'a'); $('#tb').classList.toggle('act', st.act === 'b');
+  $('#turn').textContent = 'Turn: Team ' + st.act.toUpperCase();
+  $$('.winner').forEach(w => w.textContent = st.a === st.b ? 'It’s a draw!' : (st.a > st.b ? 'Team A wins!' : 'Team B wins!'));
+  $$('.fa').forEach(w => w.textContent = st.a); $$('.fb2').forEach(w => w.textContent = st.b);
+  save();
+}
+function go(n) {
+  n = Math.max(0, Math.min(D.slides.length - 1, n)); st.i = n;
+  $$('.slide').forEach(s => s.hidden = +s.dataset.i !== n);
+  $('#cnt').textContent = (n + 1) + ' / ' + D.slides.length;
+  $('#bar').style.width = (100 * (n + 1) / D.slides.length) + '%';
+  $('#prev').disabled = n === 0; $('#next').disabled = n === D.slides.length - 1;
+  if (D.slides[n].end) setTimeout(() => burst(640, 300, 40), 200);
+  save();
+}
+function toast(t) { $$('.toast').forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; stage.appendChild(el); setTimeout(() => el.remove(), 1600); }
+function add(team, p) { st[team] = Math.max(0, st[team] + p); paint(); }
+function burst(x, y, n = 26) {
+  const cols = ['#EDC35F', '#C9B6F0', '#8BD17C', '#FF7A7A', '#7FB6FF'];
+  for (let k = 0; k < n; k++) { const c = document.createElement('i'); c.className = 'conf';
+    c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.background = cols[k % 5];
+    c.style.setProperty('--dx', (Math.random() * 560 - 280) + 'px'); c.style.setProperty('--dy', (Math.random() * 380 - 120) + 'px');
+    stage.appendChild(c); setTimeout(() => c.remove(), 1200); }
+}
+function say(t) { if (D.quiet) return; try { const s = speechSynthesis; s.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .95;
+  const vs = s.getVoices().filter(v => /^en/i.test(v.lang)); const pref = ['Sonia', 'Libby', 'Google UK English Female', 'Serena', 'Samantha', 'Karen'];
+  u.voice = pref.map(p => vs.find(v => v.name.includes(p))).find(Boolean) || vs[0] || null; s.speak(u); } catch (e) {} }
+function pos(el) { const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1280;
+  return [(r.left + r.width / 2 - sr.left) / k, (r.top + r.height / 2 - sr.top) / k]; }
+function wc(t) { const n = (t.value.trim().match(/\S+/g) || []).length; const o = t.closest('.slide') && $('.wc', t.closest('.slide')); if (o) o.textContent = n + ' words'; }
+function fsOn() { return document.fullscreenElement || document.webkitFullscreenElement; }
+function fsToggle() {
+  const d = document, el = d.documentElement, msg = 'Повний екран тут заблоковано. Відкрийте посилання в браузері й натисніть F11.';
+  const fn = fsOn() ? (d.exitFullscreen || d.webkitExitFullscreen) : (el.requestFullscreen || el.webkitRequestFullscreen);
+  if (!fn || d.fullscreenEnabled === false) { toast(msg); return; }
+  try { const p = fn.call(fsOn() ? d : el); if (p && p.catch) p.catch(() => toast(msg)); } catch (e) { toast(msg); }
+}
+function fsLabel() { const b = $('#fs'); if (b) b.textContent = fsOn() ? '⛶ Exit full screen' : '⛶ Full screen'; setTimeout(fit, 50); }
+document.addEventListener('fullscreenchange', fsLabel); document.addEventListener('webkitfullscreenchange', fsLabel);
+let timer = null;
+stage.addEventListener('input', e => { if (e.target.matches('.draft')) { wc(e.target); try { localStorage.setItem(KEY + '-draft', e.target.value); } catch (er) {} } });
+stage.addEventListener('click', e => {
+  const t = e.target;
+  const tm = t.closest('[data-team]'); if (tm && !t.closest('.mini')) { st.act = tm.dataset.team; paint(); return; }
+  const mn = t.closest('.mini'); if (mn) { add(mn.dataset.t, +mn.dataset.p); return; }
+  if (t.closest('#prev')) return go(st.i - 1);
+  if (t.closest('#next')) return go(st.i + 1);
+  if (t.closest('#fs')) { fsToggle(); return; }
+  if (t.closest('#tip')) { const n = $('.slide:not([hidden]) .note'); if (n) n.hidden = !n.hidden; return; }
+  const g = t.closest('[data-go]'); if (g) return go(+g.dataset.go);
+  if (t.closest('[data-reset]')) { st.a = 0; st.b = 0; st.act = 'a'; st.done = {}; paint(); toast(SOLO ? 'Start again: 0 ★' : 'New game: 0 : 0'); return; }
+  const op = t.closest('.opt');
+  if (op) { const q = op.closest('.quiz'); if (q.dataset.solved) return;
+    const fb = $('.fb', q);
+    if (op.dataset.ok) { q.dataset.solved = 1; op.classList.add('ok'); const b = $('.blank', q); if (b && q.dataset.fill) b.textContent = q.dataset.fill;
+      fb.className = 'fb y'; fb.innerHTML = q.dataset.why; const [x, y] = pos(op); burst(x, y);
+      if (!st.done[q.id]) { st.done[q.id] = 1;
+        if (!SOLO) { add(st.act, 10); toast('+10 Team ' + st.act.toUpperCase() + '!'); }
+        else if (!q.dataset.miss) { add('a', 1); toast('+1 ★  Great!'); } else toast('Correct!'); }
+      if (q.dataset.say) say(q.dataset.say);
+    } else { op.classList.remove('bad'); void op.offsetWidth; op.classList.add('bad');
+      fb.className = 'fb n'; fb.innerHTML = 'Not quite. ' + q.dataset.hint;
+      if (SOLO) { q.dataset.miss = 1; return; }
+      st.act = st.act === 'a' ? 'b' : 'a'; paint(); toast('Team ' + st.act.toUpperCase() + ' — your turn!'); }
+    return; }
+  const mt = t.closest('.mt');
+  if (mt) { const box = mt.closest('.match'); if (mt.classList.contains('ok')) return;
+    const sel = $('.mt.sel', box);
+    if (!sel) { mt.classList.add('sel'); return; }
+    if (sel === mt) { mt.classList.remove('sel'); return; }
+    if (sel.dataset.m === mt.dataset.m) { sel.classList.remove('sel'); sel.classList.add('ok'); mt.classList.add('ok');
+      const [x, y] = pos(mt); burst(x, y, 14); const id = box.id + ':' + mt.dataset.m;
+      if (!st.done[id]) { st.done[id] = 1; if (SOLO) { add('a', 1); toast('+1 ★'); } else { add(st.act, 10); toast('+10 Team ' + st.act.toUpperCase() + '!'); } }
+      if (!$('.mt:not(.ok)', box)) setTimeout(() => { burst(640, 300, 40); toast('All pairs found!'); }, 500);
+    } else { sel.classList.remove('sel'); mt.classList.remove('bad'); void mt.offsetWidth; mt.classList.add('bad');
+      if (SOLO) { toast('Not a pair. Try again!'); return; }
+      st.act = st.act === 'a' ? 'b' : 'a'; paint(); toast('Not a pair. Team ' + st.act.toUpperCase() + ' — your turn!'); }
+    return; }
+  const sp = t.closest('[data-spin]');
+  if (sp) { const ws = sp.dataset.spin.split('|'), out = $('.spinout', sp.closest('.slide')); let k = 0;
+    const iv = setInterval(() => { out.textContent = ws[Math.floor(Math.random() * ws.length)]; if (++k > 14) { clearInterval(iv); say(out.textContent); } }, 70); return; }
+  const ua = t.closest('[data-ua]');
+  if (ua) { const s = ua.closest('.slide'); s.classList.toggle('noua'); ua.textContent = s.classList.contains('noua') ? 'Show UA' : 'Hide UA'; return; }
+  const fl = t.closest('.flip, .fix'); if (fl) { fl.classList.toggle('open'); return; }
+  const all = t.closest('[data-all]'); if (all) { $$('.flip, .fix', all.closest('.slide')).forEach(f => f.classList.add('open')); return; }
+  const pk = t.closest('.pick, .stamp'); if (pk) { pk.classList.toggle('on'); return; }
+  const ck = t.closest('.chk'); if (ck) { ck.classList.toggle('on'); return; }
+  const hl = t.closest('[data-hl]'); if (hl) { const box = $('.ptext', hl.closest('.slide')); const on = !hl.classList.contains('on');
+    $$('[data-hl]', hl.closest('.slide')).forEach(x => x.classList.remove('on')); box.className = 'ptext'; if (on) { hl.classList.add('on'); box.classList.add(hl.dataset.hl); } return; }
+  const sy = t.closest('[data-say]'); if (sy && !sy.classList.contains('quiz')) { say(sy.dataset.say); return; }
+  const tr = t.closest('[data-timer]'); if (tr) { const out = $('.clock', tr.closest('.slide'));
+    if (timer) { clearInterval(timer); timer = null; tr.textContent = 'Start timer'; return; }
+    let left = +tr.dataset.timer; tr.textContent = 'Pause';
+    timer = setInterval(() => { left--; out.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+      if (left <= 0) { clearInterval(timer); timer = null; tr.textContent = 'Start timer'; toast('Time’s up!'); } }, 1000); return; }
+});
+document.addEventListener('keydown', e => { if (e.target.matches('textarea')) return;
+  if (['ArrowRight', 'PageDown'].includes(e.key)) go(st.i + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) go(st.i - 1); if (e.key === 'f' || e.key === 'F') fsToggle(); });
+function fit() { const k = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
+addEventListener('resize', fit); fit();
+window.claude?.hot?.snapshot?.(() => st);
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
+}
+</script>
+<script>
+{
+const AVK = 'zoe-outfit-v1';
+let OF = {};
+try { OF = JSON.parse(localStorage.getItem(AVK) || '{}') || {}; } catch (e) {}
+const HAIR = { brown: '#6B3E26', blonde: '#D9A94E', black: '#2B2233', ginger: '#B8562A' };
+const SK = '#F6CFB5', SK2 = '#E9B597';
+function AV(o) {
+  o = Object.assign({}, OF, o || {});
+  const h = HAIR[o.hair || 'brown'];
+  const P = [];
+  P.push('<ellipse cx="150" cy="582" rx="86" ry="11" fill="#E9B8D0" opacity=".45"/>');
+  P.push(`<path d="M86,118 C66,200 70,300 92,342 Q150,360 208,342 C230,300 234,200 214,118 Z" fill="${h}"/>`);
+  if (o.bag === 'backpack') P.push('<image href="img/backpack.webp" x="150" y="196" width="128" height="128"/>');
+  P.push(`<rect x="125" y="320" width="22" height="240" rx="11" fill="${SK}"/><rect x="153" y="320" width="22" height="240" rx="11" fill="${SK}"/>`);
+  // bottoms
+  if (o.bottom === 'jeans') P.push('<path d="M110,318 H190 L194,550 H157 L151,380 H149 L143,550 H106 Z" fill="#4A78C2"/><path d="M110,330 H190" stroke="#3A62A6" stroke-width="5"/><path d="M128,333 Q123,350 112,353 M172,333 Q177,350 188,353" stroke="#8DB0E6" stroke-width="2.5" fill="none"/><path d="M150,333 V378 M125,390 L123,540 M175,390 L177,540" stroke="#3A62A6" stroke-width="2" fill="none"/>');
+  else if (o.bottom === 'skirt') P.push('<rect x="125" y="470" width="22" height="86" rx="9" fill="#fff"/><rect x="153" y="470" width="22" height="86" rx="9" fill="#fff"/><path d="M112,316 H188 L212,410 H88 Z" fill="#33407A"/><path d="M100,358 H200 M95,386 H205" stroke="#C2455B" stroke-width="4"/><path d="M98,372 H202" stroke="#F2C14E" stroke-width="2"/><path d="M126,318 L112,410 M138,318 L132,410 M150,318 V410 M162,318 L168,410 M174,318 L188,410" stroke="#202A5A" stroke-width="2.5"/><rect x="112" y="314" width="76" height="11" rx="4" fill="#202A5A"/>');
+  else if (o.bottom === 'cargo') P.push('<path d="M108,316 H192 L203,552 H156 L151,384 H149 L144,552 H97 Z" fill="#B9A97B"/><rect x="108" y="314" width="84" height="12" rx="4" fill="#A3925F"/><rect x="99" y="420" width="24" height="34" rx="5" fill="#A3925F"/><rect x="177" y="420" width="24" height="34" rx="5" fill="#A3925F"/><path d="M99,428 H123 M177,428 H201" stroke="#8C7C4E" stroke-width="2"/>');
+  else P.push('<path d="M110,318 H190 L193,546 H157 L151,384 H149 L143,546 H107 Z" fill="#B3B8C6"/><path d="M107,534 H143 V548 H107Z M157,534 H193 V548 H157Z" fill="#979EAE"/>');
+  // shoes
+  const foot = (fill, sole, extra) => `<path d="M120,548 H146 Q150,548 150,556 V566 H106 Q106,551 120,548 Z" fill="${fill}"/><path d="M180,548 H154 Q150,548 150,556 V566 H194 Q194,551 180,548 Z" fill="${fill}"/><rect x="106" y="561" width="44" height="6" rx="3" fill="${sole}"/><rect x="150" y="561" width="44" height="6" rx="3" fill="${sole}"/>${extra || ''}`;
+  if (o.shoes === 'sneakers') P.push(foot('#FFFFFF', '#FF7EB0', '<path d="M126,552 l6,5 M134,551 l6,5 M174,552 l-6,5 M166,551 l-6,5" stroke="#FF7EB0" stroke-width="2.4" stroke-linecap="round"/><path d="M106,566 H150 M150,566 H194" stroke="#EAD7E2" stroke-width="1.5"/>'));
+  else if (o.shoes === 'boots') P.push('<path d="M124,498 H148 V556 Q148,566 140,566 H104 Q104,550 124,548 Z" fill="#2B2533"/><path d="M176,498 H152 V556 Q152,566 160,566 H196 Q196,550 176,548 Z" fill="#2B2533"/><path d="M130,506 Q137,522 144,506 M170,506 Q163,522 156,506" fill="#4B4458"/><rect x="104" y="562" width="44" height="5" rx="2.5" fill="#15121B"/><rect x="152" y="562" width="44" height="5" rx="2.5" fill="#15121B"/>');
+  else if (o.shoes === 'trainers') P.push(foot('#7ED9C3', '#FFFFFF', '<path d="M118,556 Q130,551 146,556 M182,556 Q170,551 154,556" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'));
+  else P.push('<ellipse cx="134" cy="559" rx="18" ry="8" fill="#fff" stroke="#E6DCEA" stroke-width="2"/><ellipse cx="166" cy="559" rx="18" ry="8" fill="#fff" stroke="#E6DCEA" stroke-width="2"/>');
+  // neck + tee
+  P.push(`<rect x="139" y="166" width="22" height="48" rx="10" fill="${SK2}"/>`);
+  P.push('<path d="M106,204 Q150,224 194,204 L198,334 H102 Z" fill="#fff" stroke="#EADCE6" stroke-width="2"/><path d="M150,258 l6,12 13,2 -9,9 2,13 -12,-6 -12,6 2,-13 -9,-9 13,-2Z" fill="#FFB703"/>');
+  // arms
+  P.push(`<path d="M114,214 C104,270 98,320 96,384" stroke="${SK}" stroke-width="18" stroke-linecap="round" fill="none"/><path d="M186,214 C196,270 202,320 204,384" stroke="${SK}" stroke-width="18" stroke-linecap="round" fill="none"/>`);
+  const sleeves = (c, cuff) => `<path d="M114,214 C104,270 98,320 96,370" stroke="${c}" stroke-width="27" stroke-linecap="round" fill="none"/><path d="M186,214 C196,270 202,320 204,370" stroke="${c}" stroke-width="27" stroke-linecap="round" fill="none"/><path d="M96.5,362 L96,376 M203.5,362 L204,376" stroke="${cuff}" stroke-width="27" fill="none"/>`;
+  if (o.top === 'hoodie') P.push('<path d="M100,204 Q150,230 200,204 L205,338 Q150,350 95,338 Z" fill="#B49BEF"/>' + sleeves('#B49BEF', '#9C80E0') + '<path d="M120,198 Q150,236 180,198 Q174,186 150,188 Q126,186 120,198Z" fill="#9C80E0"/><path d="M118,292 H182 L190,326 H110 Z" fill="#A68BEA"/><path d="M143,218 V254 M157,218 V254" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M95,330 Q150,344 205,330 L205,340 Q150,352 95,340Z" fill="#9C80E0"/><path d="M150,272 c-6,-8 -17,-2 -11,7 l11,10 11,-10 c6,-9 -5,-15 -11,-7Z" fill="#fff" opacity=".9"/>');
+  else if (o.top === 'denim') P.push('<path d="M100,204 Q120,214 138,216 L140,338 H96 Z" fill="#5C8FD8"/><path d="M200,204 Q180,214 162,216 L160,338 H204 Z" fill="#5C8FD8"/>' + sleeves('#5C8FD8', '#4677C2') + '<path d="M120,198 L141,244 L134,208Z M180,198 L159,244 L166,208Z" fill="#4677C2"/><rect x="108" y="248" width="24" height="18" rx="3" fill="#4677C2"/><rect x="168" y="248" width="24" height="18" rx="3" fill="#4677C2"/><circle cx="136" cy="280" r="3" fill="#D9B44A"/><circle cx="136" cy="306" r="3" fill="#D9B44A"/><path d="M96,326 H140 M160,326 H204" stroke="#4677C2" stroke-width="6"/><path d="M104,236 L106,320 M196,236 L194,320" stroke="#86ADE6" stroke-width="2" stroke-dasharray="5 4"/>');
+  else if (o.top === 'cardigan') P.push('<path d="M100,204 Q116,212 130,216 L146,300 L146,338 H96 Z" fill="#FF9CC4"/><path d="M200,204 Q184,212 170,216 L154,300 L154,338 H204 Z" fill="#FF9CC4"/>' + sleeves('#FF9CC4', '#F07FAE') + '<circle cx="140" cy="292" r="3.5" fill="#fff"/><circle cx="142" cy="312" r="3.5" fill="#fff"/><path d="M96,328 H146 M154,328 H204" stroke="#F07FAE" stroke-width="8"/><path d="M110,236 V320 M122,240 V320 M178,240 V320 M190,236 V320" stroke="#FFB6D3" stroke-width="2"/>');
+  else P.push('<ellipse cx="113" cy="224" rx="17" ry="21" fill="#fff" stroke="#EADCE6" stroke-width="2"/><ellipse cx="187" cy="224" rx="17" ry="21" fill="#fff" stroke="#EADCE6" stroke-width="2"/>');
+  if (o.bag === 'backpack') P.push('<path d="M120,206 C116,240 116,280 122,312 M180,206 C184,240 184,280 178,312" stroke="#E8336E" stroke-width="9" stroke-linecap="round" fill="none"/>');
+  if (o.bag === 'tote') P.push('<path d="M118,206 C150,250 176,300 196,350" stroke="#B5651D" stroke-width="7" stroke-linecap="round" fill="none"/><image href="img/bag.webp" x="168" y="326" width="90" height="90"/>');
+  P.push(`<circle cx="96" cy="388" r="11" fill="${SK}"/><circle cx="204" cy="388" r="11" fill="${SK}"/>`);
+  if (o.bag === 'handbag') P.push('<image href="img/handbag.webp" x="164" y="372" width="80" height="80"/>');
+  // head
+  P.push(`<ellipse cx="90" cy="130" rx="9" ry="13" fill="${SK2}"/><ellipse cx="210" cy="130" rx="9" ry="13" fill="${SK2}"/><ellipse cx="150" cy="118" rx="60" ry="66" fill="${SK}"/>`);
+  P.push('<ellipse cx="111" cy="152" rx="11" ry="7" fill="#FF9FB0" opacity=".45"/><ellipse cx="189" cy="152" rx="11" ry="7" fill="#FF9FB0" opacity=".45"/>');
+  P.push('<ellipse cx="127" cy="132" rx="9" ry="11" fill="#3A2418"/><ellipse cx="173" cy="132" rx="9" ry="11" fill="#3A2418"/><circle cx="130" cy="127" r="3.2" fill="#fff"/><circle cx="176" cy="127" r="3.2" fill="#fff"/><circle cx="124" cy="137" r="1.6" fill="#fff" opacity=".8"/><circle cx="170" cy="137" r="1.6" fill="#fff" opacity=".8"/>');
+  P.push('<path d="M114,126 Q127,114 140,123 M160,123 Q173,114 186,126" stroke="#2A1A12" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M115,124 L110,120 M185,124 L190,120" stroke="#2A1A12" stroke-width="2.2" stroke-linecap="round"/>');
+  P.push(`<path d="M112,110 Q126,102 140,107 M160,107 Q174,102 188,110" stroke="${h}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>`);
+  P.push('<path d="M147,147 Q150,151 153,147" stroke="#D99B7E" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M136,160 Q150,174 164,160 Q150,166 136,160 Z" fill="#D9536F"/>');
+  // front hair
+  P.push(`<path d="M88,126 C80,64 118,44 152,44 C192,44 222,70 212,128 C204,106 192,94 178,88 C160,102 128,110 104,106 C96,112 90,118 88,126 Z" fill="${h}"/><path d="M90,112 C78,172 84,232 100,266 C104,236 102,192 104,142 Z M210,112 C222,172 216,232 200,266 C196,236 198,192 196,142 Z" fill="${h}"/><path d="M118,62 Q150,50 184,60" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".22"/>`);
+  // accessories
+  if (o.acc === 'headphones') P.push('<path d="M86,116 C84,36 216,36 214,116" stroke="#2B2533" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="74" y="102" width="24" height="40" rx="11" fill="#FF7EB0"/><rect x="202" y="102" width="24" height="40" rx="11" fill="#FF7EB0"/><rect x="80" y="110" width="12" height="24" rx="6" fill="#FFC2DA"/><rect x="208" y="110" width="12" height="24" rx="6" fill="#FFC2DA"/>');
+  if (o.acc === 'glasses') P.push('<g stroke="#3A2A4A" stroke-width="3.5" fill="#ffffff30"><rect x="108" y="116" width="38" height="30" rx="13"/><rect x="154" y="116" width="38" height="30" rx="13"/><path d="M146,128 Q150,124 154,128" fill="none"/></g>');
+  if (o.acc === 'cap') P.push('<path d="M88,98 C88,40 212,40 212,98 Q150,86 88,98 Z" fill="#3FC1A0"/><path d="M196,94 Q244,90 256,106 Q222,112 188,102 Z" fill="#2E9F83"/><circle cx="150" cy="44" r="5" fill="#2E9F83"/><path d="M150,46 V92 M118,54 Q112,76 112,96 M182,54 Q188,76 188,96" stroke="#2E9F83" stroke-width="2.5" fill="none"/>');
+  return `<svg viewBox="0 0 300 600" role="img" aria-label="Zoe">${P.join('')}</svg>`;
+}
+function fill(root) {
+  (root || document).querySelectorAll('.avslot').forEach(el => {
+    const over = {}; (el.dataset.over || '').split(',').filter(Boolean).forEach(kv => { const [k, v] = kv.split(':'); over[k] = v; });
+    el.innerHTML = AV(over);
+  });
+  document.querySelectorAll('[data-wear]').forEach(b => { const [k, v] = b.dataset.wear.split(':'); b.classList.toggle('on', OF[k] === v); });
+  document.querySelectorAll('.ostars').forEach(e => { const p = document.getElementById('pa'); e.textContent = p ? p.textContent : ''; });
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest('[data-wear]');
+  if (w) { const [k, v] = w.dataset.wear.split(':'); OF[k] = v; try { localStorage.setItem(AVK, JSON.stringify(OF)); } catch (er) {}
+    fill(); const big = w.closest('.slide') && w.closest('.slide').querySelector('.wbig, .cbig'); if (big) { big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop'); } return; }
+  const tf = e.target.closest('.tf'); if (tf) { tf.classList.toggle('open'); return; }
+  const al = e.target.closest('[data-all]'); if (al) { const sl = al.closest('.slide'); if (sl) sl.querySelectorAll('.tf').forEach(x => x.classList.add('open')); }
+  if (e.target.closest('[data-reset]')) { OF = {}; try { localStorage.removeItem(AVK); } catch (er) {} setTimeout(fill, 0); }
+  if (e.target.closest('#prev, #next, [data-go]')) setTimeout(fill, 0);
+}, true);
+document.addEventListener('keydown', () => setTimeout(fill, 0));
+const mo = new MutationObserver(() => { if (document.querySelector('.avslot:empty')) fill(); });
+const sl = document.getElementById('slides'); if (sl) mo.observe(sl, { childList: true });
+fill();
+}
+</script>

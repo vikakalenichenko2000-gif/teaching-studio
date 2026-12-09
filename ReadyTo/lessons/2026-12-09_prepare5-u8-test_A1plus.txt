@@ -1,0 +1,66 @@
+#Matching: 1. Match the sentences and the school subjects.
+'What is 45 divided by 9?' — maths
+'Where is the river Nile?' — geography
+'Can you play the guitar?' — music
+'What do plants need to grow?' — science
+'Turn on your laptops, please.' — IT
+'Run to the end of the gym!' — PE
+'What is the past form of “go”?' — English
+'Can you paint a sunset?' — art
+
+#DragWords: 2. Complete the pairs of sentences with the verbs: catch, come, get, meet, see, think.
+1 A: Do you want to [come] to the cinema with us?
+B: My new neighbours [come] from Italy.
+2 A: I [see] my cousins every summer.
+B: Can you [see] the bus stop from your window?
+3 A: Hurry up! We need to [catch] the 8:10 train.
+B: Can your dog [catch] a frisbee?
+4 A: Do you [think] English is difficult?
+B: Wait a minute, I need to [think].
+5 A: How do you [get] to school?
+B: Do you [get] pocket money from your parents?
+6 A: Let's [meet] at the library at four.
+B: I'd like you to [meet] my best friend, Ola.
+
+#Unscramble: 3a. Put the words in the right order to make questions.
+Does your brother like history?
+Do your friends play chess?
+Does Emma walk to school?
+Do you have IT on Fridays?
+Does your cat sleep on your bed?
+Do your parents speak English?
+Does Mr Lee teach music?
+Do you and your sister share a room?
+
+#GapFill: 3b. Complete the short answers.
+Does your brother like history? Yes, [he does].
+Do your friends play chess? No, [they don't/they do not].
+Does Emma walk to school? No, [she doesn't/she does not].
+Do you have IT on Fridays? Yes, [I do].
+Does your cat sleep on your bed? Yes, [it does].
+Do your parents speak English? No, [they don't/they do not].
+Does Mr Lee teach music? Yes, [he does].
+Do you and your sister share a room? No, [we don't/we do not].
+
+#DropDown: 4. Complete the questions with the question words.
+A: [How often/When/Where/Who] do you visit your grandparents? B: Every month.
+A: [Who/What/When/Where] is your English teacher? B: Mrs Green.
+A: [When/How often/Who/What] does the concert start? B: At seven o'clock.
+A: [Where/When/Who/How often] do your cousins live? B: In Kyiv.
+A: [What/Who/Where/When] does your mum do? B: She's a doctor.
+A: [How often/Where/What/Who] do you go to the dentist? B: Twice a year.
+A: [Who/What/Where/When] do you walk to school with? B: My brother.
+A: [When/Where/Who/How often] is your birthday? B: In May.
+
+#ColumnSort: 5. Pronunciation: does the voice go down or up at the end?
+Voice goes down ↘
+Where do your cousins live?
+What does your mum do?
+How often do you visit your grandparents?
+When does the concert start?
+
+Voice goes up ↗
+Do you have IT on Fridays?
+Does Emma walk to school?
+Do your friends play chess?
+Does Mr Lee teach music?
