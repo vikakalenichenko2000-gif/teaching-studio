@@ -1,7 +1,7 @@
 # Урок 1 · My English Comeback · A2 → A2+ · 60 хв
 
 **Учениця:** 26 років, колись знала англійську, забула; тест показав A2. Мета: підняти рівень. Формат: індивідуально.
-**Презентація:** https://claude.ai/artifact/46nb2QdeMNn2e958HBaSsh (25 слайдів, без логотипу, ніжні кольори, без озвучки, лічильник зірок для однієї учениці).
+**Презентація:** https://claude.ai/artifact/46nb2QdeMNn2e958HBaSsh (36 слайдів, без логотипу, ніжні кольори, без озвучки, лічильник зірок для однієї учениці; меню з 12 розмовних ігор без граматики).
 **Файли:** `teaching/presentations/2026-12-09_first-lesson-comeback_A2plus/` · генератор `teaching/presentations/source/2026-12-09_first-lesson-comeback_gen.py`.
 
 ## Мета (can-do)
@@ -13,37 +13,44 @@
 Вчитель після уроку знає: реальний рівень у говорінні, сильні сторони, 3 пріоритети на наступні уроки.
 
 ## Хід уроку
+Матеріалу більше, ніж на 60 хв (так і задумано): спікінг-ігор вистачить і на наступні уроки.
+
 | # | Слайди | Етап | Час | Що робимо |
 |---|---|---|---|---|
-| 1 | 1–3 | Warming up | 5 хв | Настрій-мем («I’m this one because…»), Two truths and a lie: дитинство, I’ve never…, going to |
-| 2 | 4–5 | Цілі й самооцінка | 5 хв | Навіщо англійська, що найважче; «Your English map»: галочки A2 / A2+ / B1 |
-| 3 | 6–8 | Діагностика говоріння | 11 хв | Драбина: Step 1 (A2) → Step 2 (A2+, минуле й досвід) → Step 3 (B1: плани, if, думка) |
-| 4 | 9–15 | Граматика | 13 хв | Карта часів (флип-картки), 5 раундів квізу по 2 питання, «Fix the mistake» (8 типових помилок) |
-| 5 | 16–18 | Говоріння + лексика | 12 хв | Have you ever…? (спінер), Describe the meme, Say it like a native (меми з українськими підписами → природна англійська) |
-| 6 | 19–20 | Текст | 6 хв | Історія Олі «I forgot my English… or did I?»: пошук часів (підсвітка), True/False, «твоя історія» |
-| — | 21 | Бонус | 0–4 хв | Would you rather…? — якщо лишився час (або розминка на урок 2) |
-| 7 | 22–23 | Міні-тест | 5 хв | 8 питань без підказок, зірки рахуються автоматично |
-| 8 | 24–25 | Підсумок | 3 хв | 2–3 фокуси курсу, домашнє, фінальний слайд із зірками |
+| 1 | 1–4 | Warming up | 8–10 хв | Настрій-мем · This or that (швидкий вибір) · Two truths and a lie за темами (їжа, подорожі, страх, талант…) |
+| 2 | 5–6 | Цілі й самооцінка | 5 хв | Навіщо англійська, що найважче · «Your English map» |
+| 3 | 7–9 | Розмова (діагностика) | 11 хв | Your life → Your stories → Big questions; на кожній картці додаткове питання по кліку |
+| 4 | 10–23 | **Розмовні ігри без граматики** | 15–20 хв (2–4 гри) | Меню (сл. 10) → гра → «☰ Games» назад у меню |
+| 5 | 24–30 | Граматика | 10–13 хв | Карта часів, 5 раундів квізу, «Fix the mistake» |
+| 6 | 31–32 | Текст | 6 хв | Історія Олі: пошук часів, True/False, «твоя історія» |
+| 7 | 33–34 | Міні-тест | 5 хв | 8 питань без підказок |
+| 8 | 35–36 | Підсумок | 3 хв | Фокуси курсу, домашнє, фінальні зірки |
 
-Пріоритет — діагностика говоріння (слайди 6–8, 16, 20). Якщо часу мало, скоротіть квізи (слайди 10–14) до 3 раундів і пропустіть бонус.
+**Ігри в меню (сл. 10):** Truth or lie? (дивні факти, 2 слайди) · Fake or real? (історії: правда чи вигадка) · Just a minute (тема + таймер 1 хв) · Rate it 1–10 · Hot takes (agree / disagree) · Desert island · Meme reactions · Ask me anything (учениця бере інтерв’ю у вас) · Would you rather…? · Have you ever…? · Describe the meme · Say it like a native.
+
+**Варіант на 60 хв:** 1–9 (можна скоротити розминку до 2 слайдів) → 2–3 гри з меню (для знайомства найкраще Fake or real?, Just a minute, Meme reactions) → граматика: карта часів + 2–3 раунди квізу + Fix the mistake → міні-тест → домашнє. Текст і решту ігор — на урок 2.
+
+Пріоритет — говоріння. Під час ігор не виправляйте помилки, лише тихо записуйте в лист діагностики.
 
 ## Ключі
-**Карта часів (сл. 9):** work — Present Simple; ’m reading — Present Continuous; went — Past Simple; ’ve never tried — Present Perfect; ’m going to start — be going to; ’ll close — will.
+**Карта часів (сл. 24):** work — Present Simple; ’m reading — Present Continuous; went — Past Simple; ’ve never tried — Present Perfect; ’m going to start — be going to; ’ll close — will.
 
-**Граматичні раунди (сл. 10–14):**
+**Граматичні раунди (сл. 25–29):**
 1. goes · ’m having
 2. went · Did
 3. ’ve never eaten · met
 4. am going to · ’ll
 5. the best · should
 
-**Fix the mistake (сл. 15):** doesn’t like · I agree · saw him yesterday · I’ve lived here since 2020 · told me · really like · people are · explain the rule to me.
+**Fix the mistake (сл. 30):** doesn’t like · I agree · saw him yesterday · I’ve lived here since 2020 · told me · really like · people are · explain the rule to me.
 
-**Say it like a native (сл. 18):** I’m hanging in there · It was hard, so I gave up · You only live once! · OK, the fun’s over. Let’s get serious · I can’t unsee this! · Noted! Let me write that down. (Приймайте будь-який природний варіант.)
+**Truth or lie? (сл. 11–12):** 1 truth (у восьминога три серця) · 2 lie (золота рибка пам’ятає місяцями) · 3 truth (акули старші за дерева) · 4 lie (Велику китайську стіну не видно з Місяця) · 5 truth (єдиноріг — національна тварина Шотландії) · 6 lie (міф про 10% мозку) · 7 truth (Ейфелева вежа влітку вища до ~15 см) · 8 lie (блискавка б’є в ті самі високі будівлі багато разів).
 
-**True / False (сл. 20):** 1 F · 2 T · 3 F · 4 T.
+**Say it like a native (сл. 23):** I’m hanging in there · It was hard, so I gave up · You only live once! · OK, the fun’s over. Let’s get serious · I can’t unsee this! · Noted! Let me write that down. (Приймайте будь-який природний варіант.)
 
-**Міні-тест (сл. 22–23):** 1 Have · 2 lost · 3 many · 4 taller · 5 is sleeping · 6 on · 7 ’m going to · 8 mustn’t.
+**True / False (сл. 32):** 1 F · 2 T · 3 F · 4 T.
+
+**Міні-тест (сл. 33–34):** 1 Have · 2 lost · 3 many · 4 taller · 5 is sleeping · 6 on · 7 ’m going to · 8 mustn’t.
 Орієнтир: 7–8 — впевнений A2+; 5–6 — A2, базу треба підтягнути; менше 5 — починаємо з A2.
 
 ## Лист діагностики (заповнити під час / після уроку)
@@ -63,11 +70,12 @@
 | Розуміння на слух (чи перепитує) |  |  |
 | Швидкість / паузи, сміливість говорити |  |  |
 
-**Самооцінка (сл. 5) vs що почули:** …
-**Цілі учениці (сл. 4, 24):** …
+**Самооцінка (сл. 6) vs що почули:** …
+**Цілі учениці (сл. 5, 35):** …
 **Міні-тест:** … / 8
 **Висновок про рівень:** A2 / A2+ / B1-
 **3 пріоритети на наступні 4 уроки:** 1) … 2) … 3) …
+**Які ігри їй найбільше сподобалися:** …
 
 ## Домашнє завдання
 1. Голосове повідомлення 1–2 хв: «My English story» — коли почала вчити, що сталося, що збирається робити тепер.

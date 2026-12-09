@@ -91,9 +91,28 @@ textarea{background:#fff;color:#2E2433;border-color:#EAD8D1}
 .spinout{font-size:46px;color:#A84A63;min-height:58px;text-align:center}
 .ptext p{font-size:19.5px;line-height:1.55;margin:0 0 11px}
 .wyr{font-size:21px;font-weight:700;padding:13px 18px}.wyr span{color:#A84A63}
+/* games */
+.mb{position:absolute;right:0;top:0;height:38px;padding:0 16px;font:800 15px 'Nunito',sans-serif;letter-spacing:0;z-index:3}
+.hubc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:13px 16px;border:2px solid #EAD8D1;transition:transform .15s}
+.hubc:hover{border-color:#F2B48C;transform:translateY(-2px)}
+.hubc .e{font-size:30px;line-height:1}.hubc b{font-size:20px;line-height:1.2}.hubc small{font-size:14px;color:var(--mut);font-weight:700}
+.tot{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center}
+.tot .card{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;padding:10px 14px}
+.tot .card .e{font-size:24px;line-height:1}
+.tot i{text-align:center;font-style:italic;color:#A84A63;font-weight:800;font-size:15px}
+.clock{font:900 92px/1 'Nunito',sans-serif;color:#2E2433;font-variant-numeric:tabular-nums}
+.opn{font-size:20px;font-weight:700;padding:14px 18px;line-height:1.3}
+.legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.legend span{background:#fff;border:1px solid #EAD8D1;border-radius:999px;padding:7px 16px;font-weight:800;font-size:17px}
+.item{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;padding:12px 14px;line-height:1.2}.item .e{font-size:28px;line-height:1}
+.sx .spinout{font-size:38px;line-height:1.15;min-height:96px;display:grid;place-items:center}
+.sx2 .spinout{font-size:27px;line-height:1.25;min-height:140px}
+.rx .pol .cap{font-size:24px;padding:3px 2px 5px}
+.wyr.pick.on{background:#FFF1E8}
 .endbig{font:800 66px/1.02 'Playfair Display',Georgia,serif;letter-spacing:-.02em}
 """
 
+MB = '<button class="nb mb" data-go="{HUB}">☰ Games</button>'
 HUD = '<div class="lsn"><b>My English <i>Comeback</i></b><small>LESSON 1 · A2+</small></div>'
 HEAD = '\n<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">'
 
@@ -117,32 +136,43 @@ S.append({'html': f'''<div class="hero" style="position:absolute;inset:0">
  <div class="lead">You didn’t forget English. It’s just in airplane mode. ✈️<br>Today we switch it back on.</div>
  <div class="row" style="margin-top:38px;gap:14px"><button class="nb go" data-go="1" style="height:56px;font-size:21px;padding:0 28px">Let’s start ›</button><button class="nb" data-reset>Reset stars</button></div>
  <div class="m" style="margin-top:20px;font-size:16px;max-width:560px">Every correct first answer = +1 ★. Let’s see how many stars you collect today.</div>
- <div style="position:absolute;right:292px;top:14px;width:290px">{pol('doll-shock', 'me seeing the Present Perfect again', -6)}</div>
+ <div style="position:absolute;right:326px;top:14px;width:262px">{pol('doll-shock', 'me hearing English after 8 years', -6)}</div>
  <div style="position:absolute;right:8px;top:150px;width:310px">{pol('barbie-flex', 'me after this course', 5)}</div>
 </div>''',
-          'notes': 'Перше заняття, 60 хв. Мета: (1) познайомитися і зрозуміти цілі; (2) почути реальний рівень у мовленні (драбина A2 → A2+ → B1); (3) повторити ключову граматику; (4) дати план і домашнє.\nЗірки: правильна відповідь з першої спроби = +1 ★ (кнопки − / + вгорі — вручну). «Підказка вчителю» — ці нотатки, учениця їх не бачить, поки ви не натиснете.\nПід час розмови не виправляйте кожну помилку — записуйте їх собі (лист діагностики в плані уроку).'})
+          'notes': 'Перше заняття. Матеріалу більше, ніж на 60 хв: обов’язково — знайомство, розмова (3 слайди), 2–4 гри з меню розмовних ігор, граматика, міні-тест, план. Решту ігор — на наступні уроки.\nМета: (1) познайомитися і зрозуміти цілі; (2) почути реальний рівень у мовленні (драбина A2 → A2+ → B1); (3) повторити ключову граматику; (4) дати план і домашнє.\nЗірки: правильна відповідь з першої спроби = +1 ★ (кнопки − / + вгорі — вручну). «Підказка вчителю» — ці нотатки, учениця їх не бачить, поки ви не натиснете.\nПід час розмови не виправляйте кожну помилку — записуйте їх собі (лист діагностики в плані уроку).'})
 
-# 2 ---------- WARM-UP · MOOD
+# ---------- WARM-UP · MOOD
 MOOD = [('rdj-relief', 'Finally… relief!', -3), ('harold', 'Smiling, but tired', 2), ('curtain-cat', 'Just hanging in there', -2),
         ('dog-glasses', 'Cool and focused', 3), ('anger', 'Don’t talk to me', -3), ('jim-thumbs', 'Everything’s great!', 2)]
 S.append({'tag': 'WARM-UP · 2 MIN', 'title': 'How are you <em>really</em> today?', 'sub': 'Pick the meme that is you today — and tell me why.',
           'html': '<div class="g" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;padding:6px 4px 0">'
                   + ''.join(pol(i, c, r, pick=True) for i, c, r in MOOD) + '</div>'
-                  + '<div class="box phr" style="margin-top:22px">Honestly, I’m <b>this one</b> because… · I feel a bit <b>tired / excited / stressed</b>… · '
-                    '<b>It’s been</b> a long / busy / good week. · <b>I’ve just</b> finished work, so…</div>',
-          'notes': '⏱ 2 хв. Почніть самі як модель: «Honestly, I’m Harold today: I’m smiling, but I’m a bit tired because I’ve had five lessons».\nСлухайте: чи будує речення з because, чи пробує It’s been… / I’ve just… (Present Perfect). Нічого не виправляйте — тільки записуйте.'})
+                  + '<div class="box phr" style="margin-top:22px">Honestly, I’m <b>this one</b> because… · Today I feel <b>tired / happy / stressed / relaxed</b>… · '
+                    'Right now I need <b>coffee / sleep / a holiday</b>!</div>',
+          'notes': '⏱ 2 хв. Почніть самі: «Honestly, I’m Harold today: I’m smiling, but I’m a bit tired». Потім вона. Просто розмова, без виправлень.\nДодаткові питання: What made you feel like this? What will make your day better?'})
 
-# 3 ---------- WARM-UP · TWO TRUTHS AND A LIE
-S.append({'tag': 'WARM-UP · 3 MIN', 'title': 'Two truths and a <em>lie</em>', 'sub': 'Tell me 3 facts about you: 2 are true, 1 is false. I guess the lie — then you guess mine!',
-          'html': '<div class="row" style="align-items:flex-start;gap:26px"><div class="g" style="flex:1;gap:14px">'
-                  + ''.join(f'<div class="card row" style="gap:16px;padding:16px 20px"><span class="pill" style="background:{bg};font-size:22px;min-width:44px;text-align:center">{n}</span>'
-                            f'<div><div style="font-size:23px;font-weight:800">{t}</div><div class="m" style="font-size:17px;margin-top:2px">{e}</div></div></div>'
-                            for n, bg, t, e in [(1, '#F9D8C3', 'Something you did as a child', 'When I was 7, I…'),
-                                                (2, '#F3D3DB', 'Something you have never done', 'I’ve never…'),
-                                                (3, '#D7E6D2', 'Something you’re going to do this year', 'This year I’m going to…')])
-                  + '<div class="box phr">Follow-up: <b>Really? When was that?</b> · <b>Why?</b> · <b>How did you feel?</b></div></div>'
-                  + f'<div style="width:300px;flex:none;padding-top:6px">{pol("dog-side-eye", "me trying to spot the lie", 3)}</div></div>',
-          'notes': '⏱ 3 хв. Спершу ви: три факти, учениця вгадує неправду й ставить запитання. Потім вона.\nЦі три підказки «витягують» три часи: Past Simple (did / went / was), Present Perfect (I’ve never…), be going to. Позначте в листі діагностики, що з цього звучить природно.'})
+# ---------- WARM-UP · THIS OR THAT
+TOT = [('☕', 'Coffee', '🍵', 'Tea'), ('🏔️', 'Mountains', '🏖️', 'Sea'), ('🐱', 'Cats', '🐶', 'Dogs'), ('🌅', 'Early bird', '🌙', 'Night owl'),
+       ('📚', 'Books', '🎬', 'Films'), ('🏙️', 'City', '🌳', 'Countryside'), ('☀️', 'Summer', '❄️', 'Winter'), ('📞', 'Call', '💬', 'Text'),
+       ('🍳', 'Cook at home', '🛵', 'Order food'), ('🗺️', 'Plan everything', '🎲', 'Go with the flow')]
+S.append({'tag': 'WARM-UP · 3 MIN', 'title': 'This or <em>that</em>?', 'sub': 'Choose fast — don’t think! Then explain one or two of your choices.',
+          'html': '<div class="g c2" style="gap:12px 34px">'
+                  + ''.join(f'<div class="tot"><div class="card pick"><span class="e">{e1}</span>{a}</div><i>or</i><div class="card pick"><span class="e">{e2}</span>{b}</div></div>'
+                            for e1, a, e2, b in TOT) + '</div>'
+                  + '<div class="box phr" style="margin-top:18px">Which choice is the most “you”? · Which one was difficult? · Now ask me — and guess <b>my</b> answer first!</div>',
+          'notes': '⏱ 3 хв. Учениця швидко клікає свій вибір у кожній парі, без пауз. Потім 2–3 пояснення: «Why the sea?»\nПоміняйтеся: вона питає вас «Coffee or tea?» і спершу вгадує вашу відповідь.'})
+
+# ---------- WARM-UP · TWO TRUTHS AND A LIE
+TOPICS = [('🍕', 'Food'), ('✈️', 'Travel'), ('👶', 'Childhood'), ('🎤', 'A hidden talent'), ('😱', 'A fear'), ('⭐', 'A famous person'),
+          ('🐾', 'Animals'), ('🤪', 'Something crazy I did')]
+S.append({'tag': 'GAME · 5 MIN', 'title': 'Two truths and a <em>lie</em>', 'sub': 'Say 3 facts about you: 2 true, 1 lie. I ask questions and guess the lie — then we swap!',
+          'html': '<div class="row" style="align-items:flex-start;gap:26px"><div style="flex:1;display:flex;flex-direction:column;gap:14px">'
+                  '<div class="lbl">CHOOSE 1–3 TOPICS</div><div class="g c4" style="gap:12px">'
+                  + ''.join(f'<div class="card pick item"><span class="e">{e}</span>{t}</div>' for e, t in TOPICS) + '</div>'
+                  '<div class="box phr">1. Say <b>3 facts</b> about you. 2. I ask <b>3 questions</b>: Really? When? Who with? 3. I guess the lie. Guess right = <b>+1 ★</b></div>'
+                  '<div class="box phr m" style="font-size:18px">Example: “I can sing opera.” · “My cat is called Pizza.” · “I was on TV when I was ten.”</div></div>'
+                  + f'<div style="width:290px;flex:none;padding-top:6px">{pol("dog-side-eye", "me trying to spot the lie", 3)}</div></div>',
+          'notes': '⏱ 5 хв, 2–4 раунди. Перший раунд — ваш (модель): три факти про себе, учениця ставить питання й вгадує неправду. Потім вона.\nГоловне — питання після фактів: «Really? When? Where? Who with?» Чим більше питань, тим більше говоріння. Вгадала → +1 ★ кнопкою + угорі.'})
 
 # 4 ---------- GOALS
 GOALS = [('💼', 'Work & career'), ('✈️', 'Travel'), ('🎬', 'Series without subtitles'), ('🌍', 'Moving abroad'),
@@ -168,38 +198,193 @@ S.append({'tag': 'SELF-CHECK · 2 MIN', 'title': 'Your English <em>map</em>', 's
                   + f'<div style="width:230px;flex:none;padding-top:8px">{pol("math-lady", "me reading this list", 3, ar="1.1")}</div></div>',
           'notes': '⏱ 2 хв. Учениця сама клікає галочки. Не коментуйте — просто запам’ятайте (або сфотографуйте екран).\nПорівняйте з тим, що почуєте далі: часто люди, які «забули» мову, недооцінюють себе в розумінні й переоцінюють у граматиці.'})
 
-# 6-8 ---------- SPEAKING LADDER
+# ---------- SPEAKING LADDER
 LADDER = [
-    ('SPEAKING · STEP 1 · A2', 'Speaking ladder: <em>Step 1</em>', 'Answer in 2–3 sentences. Click a card for a follow-up question.', [
+    ('SPEAKING · YOUR LIFE', 'Let’s talk: <em>your life</em>', 'Answer in 2–3 sentences. Click a card for a follow-up question.', [
         ('Tell me about your job or studies.', 'What do you like most about it? What’s annoying?'),
         ('What does a typical weekday look like for you?', 'What time do you usually get up? What’s the best part of your day?'),
         ('What do you usually do at the weekend?', 'Who do you usually spend it with?'),
         ('Where do you live? Describe your home or area.', 'What is there near your home? Is it quiet or noisy?'),
         ('What are you watching or reading at the moment?', 'Why do you like it? Would you recommend it?'),
         ('What kind of food do you like? Can you cook?', 'What’s the best thing you can cook?')],
-     '⏱ 4 хв. Рівень A2: Present Simple, Present Continuous, there is / are, can.\nСлухайте: -s у 3-й особі (she works), питання з do / does, I’m watching… для «зараз». Якщо відповідає легко й розгорнуто — не затримуйтеся, переходьте до Step 2.'),
-    ('SPEAKING · STEP 2 · A2+', 'Speaking ladder: <em>Step 2</em>', 'The past and your experiences. Click a card for a follow-up question.', [
+     '⏱ 4 хв. Звичайна розмова про її життя — без граматичних завдань. Візьміть 3–4 картки, які цікаві саме їй.\nДля вас (діагностика, рівень A2): чи відповідає розгорнуто, чи вистачає слів, наскільки впевнено говорить. Помилки — тихо в лист діагностики, не перебивайте.'),
+    ('SPEAKING · YOUR STORIES', 'Let’s talk: <em>your stories</em>', 'Trips, memories, school — tell me a story! Click a card for a follow-up.', [
         ('What did you do last weekend?', 'What was the best moment?'),
         ('Tell me about your best trip.', 'Where did you go? Who with? What did you do there?'),
         ('How did you learn English at school?', 'What did you like or hate about it?'),
         ('Have you ever been abroad?', 'Where? When did you go? Did you speak English there?'),
         ('What were you like as a child?', 'What did you want to be when you grew up?'),
         ('What’s something new you have tried recently?', 'Did you like it? Would you do it again?')],
-     '⏱ 4 хв. Рівень A2+: Past Simple (неправильні дієслова: went, saw, had, was / were), Present Perfect для досвіду + Past Simple для деталей.\nТипова помилка тих, хто повертається: «I have been there last year» → I went there last year. Записуйте, не перебивайте.'),
-    ('SPEAKING · STEP 3 · B1 CHECK', 'Speaking ladder: <em>Step 3</em>', 'Opinions, plans and “what if”. It’s OK if this is hard — it’s our target!', [
-        ('What are your plans for next year?', 'What are you going to do differently?'),
+     '⏱ 4 хв. Історії з життя. Реагуйте як у живій розмові: «No way! And then?» — так вона говоритиме довше.\nДля діагностики (A2+): чи може розповісти історію з початком і кінцем.'),
+    ('SPEAKING · BIG QUESTIONS', 'Let’s talk: <em>big questions</em>', 'Dreams, opinions, “what if”. It’s OK if this is harder!', [
+        ('What are your plans for next year?', 'What would you like to do differently?'),
         ('If you could live in any country, where would you live?', 'Why? What would you miss about home?'),
         ('What’s the best decision you have ever made?', 'How did it change your life?'),
         ('Is social media good or bad for us?', 'How much time do you spend on your phone a day?'),
         ('What advice would you give to someone who wants to learn English?', 'What should they do every day?'),
         ('Describe a person who inspires you.', 'Why do they inspire you?')],
-     '⏱ 3 хв. Перевірка B1: плани, умовні речення (If I could…, I would…), думка з аргументом, порада (should).\nЯкщо відповідає короткими фразами — це нормально для A2+, не тисніть. Візьміть 3–4 картки. Позначте, що вже «B1-ready».')]
+     '⏱ 3 хв. Думки й мрії. Якщо відповідає короткими фразами — це нормально, не тисніть. Візьміть 2–3 картки.\nДля діагностики (B1): чи може пояснити свою думку (I think…, because…).')]
 for tag, title, sub, qs, notes in LADDER:
     S.append({'tag': tag, 'title': title, 'sub': sub,
               'html': '<div class="g c3" style="grid-template-rows:repeat(2,minmax(0,1fr));height:100%;gap:16px">'
                       + ''.join(f'<div class="card flip ask"><div class="no">QUESTION {i + 1}</div><div class="v">{q}</div><div class="q">click for a follow-up</div><div class="a">{a}</div></div>'
                                 for i, (q, a) in enumerate(qs)) + '</div>',
               'notes': notes})
+
+# ---------- GAMES · HUB
+GAMES = [('facts', '🤯', 'Truth or lie?', 'crazy facts · 5 min'), ('fake', '🕵️', 'Fake or real?', 'your stories · 5 min'),
+         ('minute', '⏱️', 'Just a minute', '1-minute talks · 5 min'), ('rate', '🔟', 'Rate it 1–10', 'quick opinions · 3 min'),
+         ('agree', '🔥', 'Hot takes', 'agree or disagree · 5 min'), ('island', '🏝️', 'Desert island', 'choose & explain · 5 min'),
+         ('react', '😹', 'Meme reactions', 'funny situations · 4 min'), ('ama', '🎤', 'Ask me anything', 'interview me · 5 min'),
+         ('wyr', '🤔', 'Would you rather…?', 'dilemmas · 4 min'), ('ever', '✨', 'Have you ever…?', 'spin & tell · 5 min'),
+         ('desc', '🖼️', 'Describe the meme', 'invent a story · 3 min'), ('native', '💬', 'Say it like a native', 'memes UA → EN · 4 min')]
+S.append({'k': 'hub', 'tag': 'SPEAKING GAMES · NO GRAMMAR', 'title': 'Speaking games: <em>pick one!</em>', 'sub': 'Just talking — no grammar here. ☰ Games on every game brings you back to this menu.',
+          'html': '<div class="g c4" style="gap:14px">'
+                  + ''.join(f'<button class="card hubc" data-go="{{GO:{k}}}"><span class="e">{e}</span><b>{t}</b><small>{d}</small></button>' for k, e, t, d in GAMES) + '</div>'
+                  + '<div class="row" style="margin-top:18px;justify-content:flex-end;gap:12px"><span class="m" style="font-size:16px">Finished playing?</span>'
+                    '<button class="nb go" data-go="{GO:grammar}">Grammar check-up ›</button></div>',
+          'notes': 'Меню розмовних ігор без граматики. На першому уроці оберіть 2–4 гри за настроєм учениці (≈ 15–20 хв), решту — на наступні уроки або як розминки.\nДля знайомства найкраще: Fake or real?, Just a minute, Meme reactions, Ask me anything. Кнопка «☰ Games» на кожній грі повертає сюди; «Grammar check-up ›» — далі за планом уроку.'})
+
+# ---------- GAME · TRUTH OR LIE
+FACTS = [('cf1', 'Octopuses have three hearts.', 0, 'Truth! Two hearts pump blood to the gills, one to the body. 🐙', 'Think again — it’s a very strange animal!'),
+         ('cf2', 'Goldfish can only remember things for 3 seconds.', 1, 'Lie! Goldfish can remember things for months.', 'Think again — it’s a popular myth…'),
+         ('cf3', 'Sharks lived on Earth before trees.', 0, 'Truth! Sharks: about 450 million years ago. Trees: about 390 million.', 'Think again — sharks are very, very old…'),
+         ('cf4', 'You can see the Great Wall of China from the Moon.', 1, 'Lie! The wall is long, but much too narrow to see from the Moon.', 'Think again — the Moon is very far away…'),
+         ('cf5', 'The national animal of Scotland is the unicorn.', 0, 'Truth! 🦄 Scotland has loved unicorns for hundreds of years.', 'Think again — Scotland loves legends…'),
+         ('cf6', 'People use only 10% of their brain.', 1, 'Lie! We use almost all of our brain — just not all at the same time.', 'Think again — it’s a famous film myth…'),
+         ('cf7', 'The Eiffel Tower is taller in summer.', 0, 'Truth! Metal gets bigger in the heat — up to about 15 cm.', 'Think again — what happens to metal when it’s hot?'),
+         ('cf8', 'Lightning never strikes the same place twice.', 1, 'Lie! Very tall buildings are hit by lightning many times every year.', 'Think again — think about very tall buildings…')]
+for k in range(2):
+    S.append({'k': 'facts' if k == 0 else 'facts2', 'tag': f'GAME · TRUTH OR LIE? · {k + 1}/2',
+              'title': ('Truth or <em>lie</em>? 🤯' if k == 0 else 'Truth or <em>lie</em>? Round 2') + MB,
+              'sub': 'Crazy facts about the world. Say what you think and why — then click!' if k == 0 else 'Which fact surprised you most? Do YOU know a crazy fact?',
+              'html': '<div class="g c2" style="gap:16px 22px">'
+                      + ''.join(qz(q, s, ['Truth 👍', 'Lie 👎'], ok, 'x', w, h, label=f'FACT {4 * k + n + 1}', cls='c2', tf=True) for n, (q, s, ok, w, h) in enumerate(FACTS[4 * k:4 * k + 4])) + '</div>',
+              'notes': ('⏱ 5 хв на обидва слайди. Перед кліком нехай скаже свою думку: «I think it’s a lie, because…». Після — реакція: «Wow, I didn’t know that!»\nВідповіді: 1 truth · 2 lie · 3 truth · 4 lie.' if k == 0 else
+                        'Відповіді: 5 truth · 6 lie · 7 truth · 8 lie.\nНаприкінці: який факт найдивніший? Нехай розкаже свій цікавий факт — про Україну, своє місто чи професію.')})
+
+# ---------- GAME · FAKE OR REAL
+STORIES = ['The strangest food I’ve ever eaten', 'My most embarrassing moment', 'The worst present I’ve ever got', 'A time I got lost',
+           'A famous person I met', 'The craziest thing I did at school', 'My worst haircut', 'A time I laughed at the wrong moment']
+S.append({'k': 'fake', 'tag': 'GAME · FAKE OR REAL? · 5 MIN', 'title': 'Fake or <em>real</em>? 🕵️' + MB,
+          'sub': 'Tell a story — real or invented. I ask 3 questions and guess. Then we swap!',
+          'html': '<div class="row" style="align-items:flex-start;gap:26px"><div style="flex:1;display:flex;flex-direction:column;gap:14px"><div class="g c2" style="gap:10px 14px">'
+                  + ''.join(f'<div class="card pick opn" style="font-size:19px;padding:11px 16px">{t}</div>' for t in STORIES) + '</div>'
+                  '<div class="box phr">1. Choose a card. 2. Secretly decide: <b>real</b> or <b>fake</b>? 3. Tell the story (about 1 minute).<br>'
+                  '4. The listener asks <b>3 questions</b> and says “Fake!” or “Real!” Fool me = <b>+1 ★</b></div></div>'
+                  + f'<div style="width:260px;flex:none;padding-top:6px">{pol("confused", "me: is it real??", 3)}</div></div>',
+          'notes': '⏱ 5 хв, 2–3 раунди. Почніть ви: розкажіть історію (можна вигадану!), учениця ставить 3 питання й вирішує: fake чи real.\nЯкщо вона вас «обдурила» — +1 ★. Найцікавіше — вигадувати деталі: так людина говорить вільно, не думаючи про граматику.'})
+
+# ---------- GAME · JUST A MINUTE
+MINUTE = ['the best food in the world', 'my perfect weekend', 'a place I love', 'my favourite app', 'a film everyone should watch', 'something that makes me laugh',
+          'my hometown', 'coffee', 'the best gift I’ve ever got', 'a skill I want to learn', 'my dream job', 'social media', 'summer holidays', 'my morning']
+S.append({'k': 'minute', 'tag': 'GAME · JUST A MINUTE · 5 MIN', 'title': 'Just a <em>minute</em> ⏱️' + MB,
+          'sub': 'Spin a topic and talk for 1 minute. No long pauses! Full minute = +1 ★',
+          'html': '<div class="row" style="align-items:stretch;gap:24px"><div style="flex:1;display:flex;flex-direction:column;gap:16px">'
+                  '<div class="card hi sx" style="padding:22px 20px"><div class="m" style="text-align:center;font-size:20px;font-weight:800">Your topic:</div><div class="spinout">?</div></div>'
+                  f'<div class="row" style="justify-content:center"><button class="nb go" data-spin="{"|".join(MINUTE)}" style="height:54px;font-size:22px;padding:0 34px">Spin ›</button></div>'
+                  '<div class="box phr">Talk for <b>60 seconds</b>. A pause of 5 seconds = I take the topic! Mistakes are OK — just keep going.</div></div>'
+                  '<div style="width:330px;flex:none;display:flex;flex-direction:column;gap:14px;align-items:center">'
+                  '<div class="card" style="width:100%;padding:16px;text-align:center"><div class="clock">01:00</div>'
+                  '<button class="nb go" data-timer="60" style="margin-top:10px;height:46px;font-size:19px;padding:0 26px">Start timer</button></div>'
+                  f'<div style="width:220px">{pol("puss-eyes", "please, 10 more seconds", -3, ar="1.35")}</div></div></div>',
+          'notes': '⏱ 5 хв. Спін → тема → «Start timer». Учениця говорить хвилину, ви мовчите й слухаєте (тільки киваєте 🙂). Потім ви — на ту саму або нову тему.\nЯкщо хвилина поки важко — почніть з 30 секунд (просто зупиніть таймер). Повна хвилина = +1 ★ кнопкою + угорі.'})
+
+# ---------- GAME · RATE IT
+RATE = [('📅', 'Mondays'), ('🍍', 'Pineapple on pizza'), ('🎤', 'Karaoke'), ('👻', 'Horror films'), ('⏰', 'Early mornings'), ('🎉', 'Surprise parties'),
+        ('⛺', 'Camping'), ('📱', 'TikTok'), ('🛍️', 'Shopping'), ('🍣', 'Sushi'), ('❄️', 'Winter'), ('💻', 'Online meetings')]
+S.append({'k': 'rate', 'tag': 'GAME · RATE IT · 3 MIN', 'title': 'Rate it <em>1–10</em>' + MB, 'sub': 'Click a card, give it a score and say why. Then guess MY score!',
+          'html': '<div class="row" style="align-items:flex-start;gap:26px"><div style="flex:1;display:flex;flex-direction:column;gap:16px"><div class="g c4" style="gap:12px">'
+                  + ''.join(f'<div class="card pick item"><span class="e">{e}</span>{t}</div>' for e, t in RATE) + '</div>'
+                  '<div class="legend"><span>1 = never again!</span><span>5 = it’s OK</span><span>10 = I love it!</span></div>'
+                  '<div class="box phr">Guess my score: “I think you give it <b>3</b>, because…” Right (±1) = <b>+1 ★</b></div></div>'
+                  + f'<div style="width:270px;flex:none;padding-top:4px">{pol("barbie-ten", "10/10, no notes", 3, ar="1.1")}</div></div>',
+          'notes': '⏱ 3 хв. Швидка гра на думки: оцінка + одне пояснення. Потім навпаки: учениця вгадує вашу оцінку («I think you give it 2, because…»). Вгадала (±1) → +1 ★.'})
+
+# ---------- GAME · HOT TAKES
+HOT = ['Pineapple on pizza is a great idea.', 'Breakfast is the most important meal of the day.', 'Money can buy happiness.', 'Cats are better than dogs.',
+       'Being 10 minutes late is OK.', 'Working from home is better than working in an office.', 'Everyone should live alone at least once.', 'Social media makes people less happy.']
+S.append({'k': 'agree', 'tag': 'GAME · HOT TAKES · 5 MIN', 'title': 'Hot <em>takes</em> 🔥' + MB, 'sub': 'Agree, disagree or “it depends”? Choose a statement and tell me what you really think.',
+          'html': '<div class="g c2" style="gap:12px 18px">' + ''.join(f'<div class="card pick opn">{t}</div>' for t in HOT) + '</div>'
+                  '<div class="legend" style="margin-top:18px"><span>👍 I totally agree, because…</span><span>🤔 It depends on…</span><span>👎 No way! I think…</span></div>'
+                  '<div class="m" style="text-align:center;margin-top:12px;font-size:18px">Then ask me: “What do <b>you</b> think?”</div>',
+          'notes': '⏱ 5 хв. Учениця обирає твердження, каже свою позицію й пояснює. Можете навмисно не погодитися — легка «суперечка» дуже розговорює.\nКорисні фрази: I totally agree · No way! · It depends on… · You have a point, but…'})
+
+# ---------- GAME · DESERT ISLAND
+ISL = [('📱', 'A phone (no internet)'), ('🔪', 'A knife'), ('📚', 'Your favourite book'), ('🎸', 'A guitar'), ('🧴', 'Sunscreen'), ('🍫', '100 chocolate bars'),
+       ('🐶', 'Your pet'), ('🔦', 'A torch'), ('🎣', 'A fishing rod'), ('🛶', 'A small boat'), ('💄', 'Your make-up bag'), ('☕', 'A coffee machine')]
+S.append({'k': 'island', 'tag': 'GAME · DESERT ISLAND · 5 MIN', 'title': 'Desert <em>island</em> 🏝️' + MB,
+          'sub': 'You’re going to a desert island for a month. You can take only 5 things. Choose and explain!',
+          'html': '<div class="g c4" style="gap:12px">' + ''.join(f'<div class="card pick item"><span class="e">{e}</span>{t}</div>' for e, t in ISL) + '</div>'
+                  '<div class="box phr" style="margin-top:18px">Which thing is the most useful? The most useless? 😄<br>'
+                  'You can take <b>one person</b> too. Who? And who would you <b>never</b> take?</div>',
+          'notes': '⏱ 5 хв. Учениця обирає 5 речей і пояснює кожну. Потім ви обираєте свої — порівняйте й домовтеся про спільний список із 5 речей (переговори = багато говоріння).\nБонус: кого б вона взяла з собою (відома людина)?'})
+
+# ---------- GAME · MEME REACTIONS
+SIT = ['Your boss texts you at 11 pm on Saturday.', 'Your friend says: “Let’s go to the gym at 6 am!”', 'You check your bank account after the weekend.',
+       'Someone eats your lunch from the office fridge.', 'Your flight is cancelled.', 'You find 500 hryvnias in an old jacket.', 'Your friend is 40 minutes late.',
+       'The teacher says: “Surprise test!”', 'Your phone is at 1% and you need a taxi.', 'Someone says: “Can I ask you a quick question?”']
+RX = ['barbie-money', 'kitten-serious', 'puss-eyes', 'anger', 'confused', 'rdj-relief', 'exit', 'granny-show']
+S.append({'k': 'react', 'tag': 'GAME · MEME REACTIONS · 4 MIN', 'title': 'Meme <em>reactions</em> 😹' + MB,
+          'sub': 'Spin a situation. Choose your reaction meme — and say what you would say or do.',
+          'html': '<div class="row" style="align-items:flex-start;gap:26px"><div style="width:400px;flex:none;display:flex;flex-direction:column;gap:14px">'
+                  '<div class="card hi sx sx2" style="padding:18px"><div class="m" style="text-align:center;font-size:18px;font-weight:800">Situation:</div><div class="spinout">?</div></div>'
+                  f'<div class="row" style="justify-content:center"><button class="nb go" data-spin="{"|".join(SIT)}" style="height:52px;font-size:21px;padding:0 32px">Spin ›</button></div>'
+                  '<div class="box phr">“I’m number <b>3</b>! I would say…” · “I would just…”</div></div>'
+                  '<div class="g c4 rx" style="flex:1;gap:16px">' + ''.join(pol(m, str(n + 1), (-2, 2, -1, 3)[n % 4], pick=True) for n, m in enumerate(RX)) + '</div></div>',
+          'notes': '⏱ 4 хв. Спін → ситуація → учениця клікає мем-реакцію й пояснює: «I’m number 4! I would call my boss and…». Потім ви на ту саму ситуацію.\nМожна навпаки: ви показуєте мем — вона вигадує ситуацію до нього.'})
+
+# ---------- GAME · ASK ME ANYTHING
+AMA = ['What’s your hidden talent?', 'What’s the weirdest food you’ve ever tried?', 'If you were an animal, what would you be?', 'What song do you sing in the shower?',
+       'What’s your guilty pleasure?', 'What would you do with a million dollars?', 'Which superpower would you choose?', 'What’s your favourite smell?',
+       'What was the last thing that made you laugh?', 'Who would play you in a film about your life?', 'What’s on your bucket list?', 'What’s the best advice you’ve ever got?']
+S.append({'k': 'ama', 'tag': 'GAME · ASK ME ANYTHING · 5 MIN', 'title': 'Ask me <em>anything</em> 🎤' + MB,
+          'sub': 'Spin a question and ask me. I answer — then you answer the same question!',
+          'html': '<div class="row" style="align-items:flex-start;gap:26px"><div style="flex:1;display:flex;flex-direction:column;gap:16px">'
+                  '<div class="card hi sx" style="padding:24px 20px"><div class="m" style="text-align:center;font-size:20px;font-weight:800">Your question:</div><div class="spinout">?</div></div>'
+                  f'<div class="row" style="justify-content:center"><button class="nb go" data-spin="{"|".join(AMA)}" style="height:54px;font-size:22px;padding:0 34px">Spin ›</button></div>'
+                  '<div class="box phr">React and ask more: <b>Really? Why?</b> · <b>Tell me more!</b> · <b>Me too!</b> / <b>Not me!</b> · <b>And you?</b></div></div>'
+                  + f'<div style="width:250px;flex:none;padding-top:4px">{pol("cat-show", "me: tell me everything", 3, ar="0.9")}</div></div>',
+          'notes': '⏱ 5 хв. Учениця «бере інтерв’ю» у вас — рідкісна нагода для неї ставити питання (зазвичай питає вчитель). Відповідайте чесно й цікаво, з деталями, і повертайте питання: «And you?»'})
+
+# ---------- GAME · WOULD YOU RATHER
+WYR = [('speak perfect English', 'play the piano perfectly'), ('live without coffee', 'live without social media for a month'),
+       ('have a job you love with a small salary', 'a boring job with a big salary'), ('travel to the past', 'travel to the future'),
+       ('watch a series in English without subtitles', 'read a whole book in English'), ('be able to read minds', 'be invisible for a day')]
+S.append({'k': 'wyr', 'tag': 'GAME · WOULD YOU RATHER · 4 MIN', 'title': 'Would you <em>rather</em>…? 🤔' + MB, 'sub': 'Choose and explain why. Then ask me — or invent your own dilemma!',
+          'html': '<div class="row" style="align-items:flex-start;gap:24px"><div class="g" style="flex:1;gap:11px">'
+                  + ''.join(f'<div class="card pick wyr">…{a} <span>or</span> {b}?</div>' for a, b in WYR) + '</div>'
+                  + f'<div style="width:260px;flex:none;padding-top:6px">{pol("umbrella-confused", "me choosing", -3, ar="1.15")}</div></div>',
+          'notes': '⏱ 4 хв. Учениця обирає й пояснює. Потім питає вас. Наприкінці — нехай вигадає свою дилему для вас.'})
+
+# ---------- GAME · HAVE YOU EVER
+EVER = ['lost your phone', 'sung karaoke', 'met a famous person', 'cried at a film', 'fallen asleep at work', 'eaten something really strange',
+        'forgotten a friend’s birthday', 'cut your own hair', 'been on TV', 'travelled alone', 'sent a message to the wrong person', 'broken a bone']
+S.append({'k': 'ever', 'tag': 'GAME · HAVE YOU EVER…? · 5 MIN', 'title': 'Have you <em>ever</em>…? ✨' + MB, 'sub': 'Spin and answer. Yes? Tell me the story! No? Would you like to?',
+          'html': '<div class="row" style="align-items:stretch;gap:24px"><div style="flex:1;display:flex;flex-direction:column;gap:16px">'
+                  '<div class="card hi" style="padding:26px 20px"><div class="m" style="text-align:center;font-size:20px;font-weight:800">Have you ever…</div><div class="spinout">?</div></div>'
+                  f'<div class="row" style="justify-content:center"><button class="nb go" data-spin="{"|".join(EVER)}" style="height:56px;font-size:22px;padding:0 34px">Spin ›</button></div>'
+                  '<div class="box phr"><b>Yes!</b> → When? Where? What happened? How did you feel?<br><b>No!</b> → Would you like to? Why / why not? · Then ask <b>me</b>!</div></div>'
+                  f'<div style="width:300px;flex:none;padding-top:10px">{pol("bean-camera", "me when I have a story to tell", 3, ar="1.1")}</div></div>',
+          'notes': '⏱ 5 хв. Гра-розмова: головне — історії, не граматика. Реагуйте: «No way! And then?»\nГрайте по черзі, 5–6 спінів.'})
+
+# ---------- GAME · DESCRIBE THE MEME
+DESC = [('laptop-bite', -3, '1.15'), ('photo-board', 2, '1.15'), ('exit', -2, '1.15'), ('salt-bae', 3, '1.15')]
+S.append({'k': 'desc', 'tag': 'GAME · DESCRIBE THE MEME · 3 MIN', 'title': 'Describe the <em>meme</em>' + MB, 'sub': 'Choose a picture and invent its story. Can I guess which one it is?',
+          'html': '<div class="g c4" style="gap:26px;padding:0 10px">' + ''.join(pol(i, f'{n + 1}', r, ar=ar) for n, (i, r, ar) in enumerate(DESC)) + '</div>'
+                  + '<div class="box phr" style="margin-top:22px">Who is this person? · Where are they? · What happened <b>5 minutes before</b>? · What happens <b>next</b>? · When do <b>you</b> feel like this?</div>',
+          'notes': '⏱ 3 хв. Учениця вигадує історію до картинки — чим смішніше, тим краще. Ви вгадуєте, про яку картинку вона говорить (або навпаки: ви описуєте, вона вгадує номер).\nСлова, які можуть знадобитися: bite, a whiteboard, take a photo, a sign, point at, salt.'})
+
+# ---------- GAME · SAY IT LIKE A NATIVE
+TR = [('curtain-cat', 'I’m hanging in there.'), ('ferret', 'It was hard, so I gave up.'), ('bird-life', 'You only live once!'),
+      ('kitten-serious', 'OK, the fun’s over. Let’s get serious.'), ('eye-drops', 'I can’t unsee this!'), ('spongebob-notes', 'Noted! Let me write that down.')]
+for i, _ in TR:
+    USED.add(i)
+S.append({'k': 'native', 'tag': 'GAME · SAY IT LIKE A NATIVE · 4 MIN', 'title': 'Say it like a <em>native</em>' + MB,
+          'sub': 'These memes speak Ukrainian. How do we say it in natural English? Guess first, then click.',
+          'html': '<div class="g c3" style="grid-template-rows:repeat(2,minmax(0,1fr));height:100%;gap:16px">'
+                  + ''.join(f'<div class="card flip tr"><img src="img/{i}.webp" alt=""><div><div class="v">UA → EN</div><div class="q">In English?</div><div class="a">{a}</div></div></div>' for i, a in TR) + '</div>',
+          'notes': '⏱ 4 хв. Приймайте будь-який природний варіант, потім покажіть «як скаже носій».\nФрази: hang in there (тримайся), give up (здатися), you only live once, the fun’s over, I can’t unsee this, noted.\nБонус: «What do you say to a friend who is stressed?» → Hang in there!'})
 
 # 9 ---------- GRAMMAR · TENSE MAP
 TENSES = [('I <b>work</b> from home on Fridays.', 'Present Simple — habits, facts'),
@@ -208,7 +393,7 @@ TENSES = [('I <b>work</b> from home on Fridays.', 'Present Simple — habits, fa
           ('I’<b>ve never tried</b> surfing.', 'Present Perfect — life experience, no time'),
           ('I’<b>m going to start</b> yoga in January.', 'be going to — a plan'),
           ('It’s cold. I’<b>ll close</b> the window.', 'will — a decision right now')]
-S.append({'tag': 'GRAMMAR · CHECK-UP · 3 MIN', 'cls': 'sec-gram', 'title': 'Grammar <em>check-up</em> 🩺', 'sub': 'Read the sentence and name the tense. Why this tense? Click to check.',
+S.append({'k': 'grammar', 'tag': 'GRAMMAR · CHECK-UP · 3 MIN', 'cls': 'sec-gram', 'title': 'Grammar <em>check-up</em> 🩺', 'sub': 'Read the sentence and name the tense. Why this tense? Click to check.',
           'html': f'<div class="row" style="align-items:flex-start;gap:24px;height:100%"><div style="width:270px;flex:none;padding-top:10px">{pol("neuralyzer", "what 8 years without English did to my grammar", -3, ar="1.05")}</div>'
                   + '<div class="g c2 tf2" style="flex:1;grid-template-rows:repeat(3,minmax(0,1fr));height:100%;gap:14px">'
                   + ''.join(f'<div class="card flip"><div class="v">{s}</div><div class="q">Which tense?</div><div class="a">{t}</div></div>' for s, t in TENSES)
@@ -263,36 +448,6 @@ S.append({'tag': 'GRAMMAR · FIX IT · 3 MIN', 'cls': 'sec-gram', 'title': 'Fix 
                   + '</div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="nb go" data-all>Show all</button></div>',
           'notes': '⏱ 3 хв. Типові помилки тих, хто «забув»: does / doesn’t, «I am agree», Present Perfect з yesterday, since + Present Simple, say / tell, very like, people is, explain me.\nЯкщо якісь із них ви вже чули від неї сьогодні — скажіть про це (м’яко): «You said… — now you know how to fix it».'})
 
-# 16 ---------- HAVE YOU EVER
-EVER = ['lost your phone', 'sung karaoke', 'met a famous person', 'cried at a film', 'fallen asleep at work', 'eaten something really strange',
-        'forgotten a friend’s birthday', 'cut your own hair', 'been on TV', 'travelled alone', 'sent a message to the wrong person', 'broken a bone']
-S.append({'tag': 'SPEAKING GAME · 5 MIN', 'title': 'Have you <em>ever</em>…?', 'sub': 'Spin and answer. If “yes” — tell the story: When? Where? What happened?',
-          'html': '<div class="row" style="align-items:stretch;gap:24px"><div style="flex:1;display:flex;flex-direction:column;gap:16px">'
-                  '<div class="card hi" style="padding:26px 20px"><div class="m" style="text-align:center;font-size:20px;font-weight:800">Have you ever…</div><div class="spinout">?</div></div>'
-                  f'<div class="row" style="justify-content:center"><button class="nb go" data-spin="{"|".join(EVER)}" style="height:56px;font-size:22px;padding:0 34px">Spin ›</button></div>'
-                  '<div class="box phr"><b>Yes, I have!</b> → I <b>lost</b> it last year in… · <b>No, I haven’t.</b> / <b>No, never.</b> → But I’d like to… / I hope I never will!<br>'
-                  'Ask me too: <b>Have you ever…?</b> → <b>When did you…?</b> <b>What happened?</b></div></div>'
-                  f'<div style="width:300px;flex:none;padding-top:10px">{pol("bean-camera", "me when I have a story to tell", 3, ar="1.1")}</div></div>',
-          'notes': '⏱ 5 хв. Головна граматика уроку в живій розмові: Have you ever + 3-тя форма → Yes, I have → деталі в Past Simple.\nГрайте по черзі: вона питає вас теж. Якщо каже «I have lost it last year» — перепитайте «When? Last year? So… I lost it». 5–6 спінів достатньо.'})
-
-# 17 ---------- DESCRIBE THE MEME
-DESC = [('laptop-bite', -3, '1.15'), ('photo-board', 2, '1.15'), ('exit', -2, '1.15'), ('salt-bae', 3, '1.15')]
-S.append({'tag': 'SPEAKING · 3 MIN', 'title': 'Describe the <em>meme</em>', 'sub': 'What is happening? How do they feel? When do YOU feel like this?',
-          'html': '<div class="g c4" style="gap:26px;padding:0 10px">' + ''.join(pol(i, f'{n + 1}', r, ar=ar) for n, (i, r, ar) in enumerate(DESC)) + '</div>'
-                  + '<div class="box phr" style="margin-top:22px">In picture 1, a woman <b>is biting</b>… · He <b>looks</b> tired / confused / proud. · '
-                    '<b>Maybe</b> she… because… · <b>I feel like this when</b> I…</div>',
-          'notes': '⏱ 3 хв. Present Continuous для опису (is biting, is taking a photo, is holding, is pointing, is putting salt) + looks + adjective + припущення (maybe / probably).\nОстаннє питання — найважливіше: «I feel like picture 1 when my laptop is slow / when I have a deadline».\nСлова, які можуть знадобитися: bite, a whiteboard, take a photo of, a sign, point at, sprinkle salt.'})
-
-# 18 ---------- LOST IN TRANSLATION
-TR = [('curtain-cat', 'I’m hanging in there.'), ('ferret', 'It was hard, so I gave up.'), ('bird-life', 'You only live once!'),
-      ('kitten-serious', 'OK, the fun’s over. Let’s get serious.'), ('eye-drops', 'I can’t unsee this!'), ('spongebob-notes', 'Noted! Let me write that down.')]
-for i, _ in TR:
-    USED.add(i)
-S.append({'tag': 'VOCABULARY · 4 MIN', 'title': 'Say it like a <em>native</em>', 'sub': 'These memes speak Ukrainian. How do we say it in natural English? Guess first, then click.',
-          'html': '<div class="g c3" style="grid-template-rows:repeat(2,minmax(0,1fr));height:100%;gap:16px">'
-                  + ''.join(f'<div class="card flip tr"><img src="img/{i}.webp" alt=""><div><div class="v">UA → EN</div><div class="q">In English?</div><div class="a">{a}</div></div></div>' for i, a in TR) + '</div>',
-          'notes': '⏱ 4 хв. Приймайте будь-який природний варіант, потім покажіть «як скаже носій».\nКорисні фрази: hang in there (тримайся), give up – gave up (здатися), you only live once, the fun’s over, I can’t unsee this, noted.\nБонус-питання: «When did you last give up on something?» (Past Simple) · «What do you say to a friend who is stressed?» → Hang in there!'})
-
 # 19 ---------- READING
 TXT = ('<div class="ptext">'
        '<p style="font:700 23px \'Playfair Display\',Georgia,serif;margin-bottom:8px">“I forgot my English… or did I?”</p>'
@@ -321,16 +476,6 @@ S.append({'tag': 'READING · CHECK · 2 MIN', 'title': 'True or <em>false</em>?'
           'html': '<div class="g c2" style="gap:10px 22px">' + ''.join(qz(q, s, ['True', 'False'], ok, 'x', w, h, label=f'STATEMENT {n + 1}', cls='c2', tf=True) for n, (q, s, ok, w, h) in enumerate(TF)) + '</div>'
                   + '<div class="box phr" style="margin-top:10px">Your story: When did you stop using English? Why? <b>Have you ever</b> needed English and couldn’t speak? <b>What are you going to</b> do differently now?</div>',
           'notes': '⏱ 2 хв. Відповіді: 1 F, 2 T, 3 F, 4 T.\nПитання внизу — найцінніше: нехай розповість свою «історію з англійською» (Past Simple + Present Perfect + going to). Це й буде основа домашнього завдання.'})
-
-# 21 ---------- WOULD YOU RATHER (bonus)
-WYR = [('speak perfect English', 'play the piano perfectly'), ('live without coffee', 'live without social media for a month'),
-       ('have a job you love with a small salary', 'a boring job with a big salary'), ('travel to the past', 'travel to the future'),
-       ('watch a series in English without subtitles', 'read a whole book in English'), ('be able to read minds', 'be invisible for a day')]
-S.append({'tag': 'BONUS · IF WE HAVE TIME', 'title': 'Would you <em>rather</em>…?', 'sub': 'Choose and explain: “I’d rather … because …”. Then ask me!',
-          'html': '<div class="row" style="align-items:flex-start;gap:24px"><div class="g" style="flex:1;gap:11px">'
-                  + ''.join(f'<div class="card wyr">…{a} <span>or</span> {b}?</div>' for a, b in WYR) + '</div>'
-                  + f'<div style="width:260px;flex:none;padding-top:6px">{pol("umbrella-confused", "me choosing", -3, ar="1.15")}</div></div>',
-          'notes': 'Бонус, якщо лишився час (або як розминка на наступний урок). I’d rather + дієслово без to. Сильніша відповідь: «I’d rather…, because if I…, I would…» — це вже B1.'})
 
 # 22-23 ---------- MINI-TEST
 MT = [
@@ -371,6 +516,14 @@ S.append({'end': 1, 'html': f'''<div class="hero" style="position:absolute;inset
 </div>''',
           'notes': 'Після уроку заповніть лист діагностики в плані уроку (teaching/lessons/…first-lesson-comeback…). Висновок про рівень + 3 пріоритети на наступні 4 уроки.'})
 
+# ---------- FINALIZE
+IDX = {s['k']: n for n, s in enumerate(S) if s.get('k')}
+for s in S:
+    for key in ('html', 'title'):
+        if key in s:
+            s[key] = s[key].replace('{HUB}', str(IDX['hub']))
+            for k, n in IDX.items():
+                s[key] = s[key].replace('{GO:' + k + '}', str(n))
 
 if __name__ == '__main__':
     os.makedirs(OUT + 'img', exist_ok=True)
