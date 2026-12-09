@@ -15,3 +15,9 @@
 - Prepare 6 = рівень A2 (6 клас, учениця 12 років, любить K-pop) — НЕ B2. Round Up 1 = 3 клас, стиль «Obby Quest» (Sam, Max, Mia, Anna, Tom, робопес Pixel).
 - ⚠️ 2026-12-01 я помилково створив другу полицю https://claude.ai/artifact/5YUH5K3aHQZpCunVqJBXFa (порожня, з посиланнями) — відкріплена; видалити лише з дозволу викладачки.
 - Джерело моєї (зайвої) сторінки: `tools/library/textbooks-shelf.html`.
+- ✅ 2026-12-09 (запит викладачки): полиця «Мої підручники» — **лише для уроків з учнями**. Матеріали для команди вчителів (навчання колег, інструкції, документи школи для команди) — НЕ на полицю, а в окрему папку **«Lingo команда»**.
+
+## Папка «Lingo команда» в Claude (для команди вчителів)
+- https://claude.ai/artifact/Nn5MEXbBo26qUgLoeJSsQn — закріплена в бічній панелі. Джерело сторінки: `starter-kit/lingo-team-folder.html`.
+- Дані: колекція `items` (kind: slides / guide / doc / file, title, desc, url, date, order). Новий матеріал — додати документ у `items` (ArtifactData), сторінку перепубліковувати не треба. Писати може лише власниця/редактори (правило db: write admin).
+- Зараз там: презентація «Claude у команді Lingo» (Utp1HG5yM71kkoTgDD7Sih) і «Lingo Teaching Studio: інструкція для колег» (LpzzpLT5apiPoZqtRb9cJJ, перенесено з полиці «Школа»).
