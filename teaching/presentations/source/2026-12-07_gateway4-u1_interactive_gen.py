@@ -337,5 +337,5 @@ S.append(end_slide('Winners get Lingo Coins. Homework: describe a family member 
 
 if __name__ == '__main__':
     os.makedirs(OUT + 'img', exist_ok=True)
-    open(OUT + 'index.html', 'w').write(page('Looks and Tenses Show', 'gw4-u1-looks-tenses', S))
+    open(OUT + 'index.html', 'w').write(page('Looks and Tenses Show', 'gw4-u1-looks-tenses', S, theme='dark'))
     print(OUT, len(S), 'slides')

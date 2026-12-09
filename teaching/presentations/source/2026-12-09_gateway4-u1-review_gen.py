@@ -231,5 +231,5 @@ if __name__ == '__main__':
     src = R + '2026-12-07_gateway4-u1-looks-present-tenses_B1plus/img/'
     for f in ('cat.webp', 'trophy.webp'):
         shutil.copy(src + f, OUT + 'img/' + f)
-    open(OUT + 'index.html', 'w').write(page('Gateway Unit 1 Review', 'gw4-u1-review-solo', S, BRIGHT, solo=True, quiet=True, tips=False))
+    open(OUT + 'index.html', 'w').write(page('Gateway Unit 1 Review', 'gw4-u1-review-solo', S, BRIGHT, solo=True, quiet=True, tips=False, theme='dark'))
     print(OUT, len(S), 'slides')

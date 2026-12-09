@@ -12,36 +12,7 @@ from lingo_show import B, R, end_slide, page, quiz, title_slide  # noqa: E402
 OUT = R + '2026-12-09_gg4-1-8-revision-warmup_A2/'
 S = []
 
-# Lingo brand theme (shared/brand-guide.md): light lilac "notebook" ground, navy text, purple accent,
-# gold for buttons/coins, olive ground for grammar slides. Overrides the engine's dark default for this deck only.
-BRAND = r"""
-:root{color-scheme:light;--bg:#D9CBF3;--set:#EEE6FB;--pan:#FFFFFF;--pan2:#F4EEFF;--line:#D6C8F0;--ink:#152547;--mut:#55607E;--lil:#7C5AA1;--gold:#EDC35F;--oli:#C4CBA7;--grn:#2E9E5B;--red:#D64545;--navy:#152547;--amb:#8F5E00}
-#stage{background-color:#EEE6FB;background-image:linear-gradient(#E1D4F8 1px,transparent 1px),linear-gradient(90deg,#E1D4F8 1px,transparent 1px);background-size:32px 32px;border-bottom:8px solid #7C5AA1}
-#stage:has(.slide.sec-gram:not([hidden])){background-color:#F1F3E8;background-image:linear-gradient(#DDE2CB 1px,transparent 1px),linear-gradient(90deg,#DDE2CB 1px,transparent 1px);border-bottom-color:#878C74}
-.tag{background:#7C5AA1;color:#fff}
-.sec-gram .tag{background:#C4CBA7;color:#152547}
-.sec-gram .card,.sec-gram .box{border-color:#D3D9BC}
-.card,.box{box-shadow:0 3px 0 #E1D4F8}
-.sec-gram .card,.sec-gram .box{box-shadow:0 3px 0 #DDE2CB}
-.team{background:#fff}.team .mini{background:#F1EBFF;color:#152547}
-#ta .nm{color:var(--amb)}
-.nb{background:#fff;color:#152547}.nb.go{background:#EDC35F;border-color:#EDC35F;color:#152547}
-.bar{background:#E1D4F8}.bar i{background:#7C5AA1}
-.note{background:#FFFFFFf7;border-color:#7C5AA1;color:#152547;box-shadow:0 6px 20px #15254722}
-.k{color:var(--amb)}.l{color:#7C5AA1}.gr{color:#1E7F46}.r{color:#C23434}
-.hi{background:#fff;border:2px solid #7C5AA1}
-.blank{border-bottom-color:#7C5AA1;color:#7C5AA1}
-.flip .a{color:#7C5AA1}.flip.open{border-color:#7C5AA1;background:#FBF8FF}
-.opt{background:#fff;border-color:#7C5AA1}.opt:hover{background:#F4EEFF}
-.opt.ok,.opt.ok:hover{background:var(--grn);border-color:var(--grn);color:#fff}.opt.bad{color:#C23434}
-.fb.y{color:#1E7F46}.fb.n{color:#C23434}
-.fix .good{color:var(--mut)}.fix.open .good{color:#1E7F46;border-color:var(--grn);background:#F0FBF4}
-.pick.on{background:#FFF6DC}.mt:hover,.ex:hover{background:#F4EEFF}.mt.sel{background:#FFF1C9}
-.toast{background:#EDC35F;color:#152547}
-.ua{color:#7C5AA1}
-"""
-
-XCSS = BRAND + r"""
+XCSS = r"""
 .sw{height:86px;border-radius:14px;border:2px solid var(--line)}
 .sw-check{background:repeating-linear-gradient(0deg,#7C5AA199 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,#7C5AA199 0 14px,#FFFFFF 14px 28px)}
 .sw-stripe{background:repeating-linear-gradient(90deg,#EDC35F 0 12px,#152547 12px 26px)}
@@ -222,8 +193,5 @@ if __name__ == '__main__':
     os.makedirs(OUT + 'img', exist_ok=True)
     for f in ('cat.webp', 'trophy.webp'):
         shutil.copy(R + '2026-12-07_gg4-1-7-writing-interactive/img/' + f, OUT + 'img/' + f)
-    for s in S:
-        if s.get('tag', '').startswith('GRAMMAR'):
-            s['cls'] = 'sec-gram'
     open(OUT + 'index.html', 'w').write(page('Go Getter 4 · 1.8 Revision', 'gg4-1-8-rev', S, XCSS, quiet=True))
     print(OUT, len(S), 'slides')

@@ -314,5 +314,5 @@ if __name__ == '__main__':
     for src in (P + '2026-12-03_katya-dream-house-review_A1/img/backpack.webp', P + '2026-12-08_anfisa-ua-bukvy-d-z/img/handbag.webp',
                 P + '2026-12-03_katya-dream-house-review_A1/img/bag.webp'):
         shutil.copy(src, OUT + 'img/' + os.path.basename(src))
-    open(OUT + 'index.html', 'w').write(page('Zoe’s Style Studio', 'p5-u8-style', S, STYLE, solo=True, quiet=True, tips=False, extra_js=AVJS))
+    open(OUT + 'index.html', 'w').write(page('Zoe’s Style Studio', 'p5-u8-style', S, STYLE, solo=True, quiet=True, tips=False, extra_js=AVJS, theme='dark'))
     print(OUT, len(S), 'slides')

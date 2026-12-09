@@ -167,5 +167,5 @@ if __name__ == '__main__':
     src = R + '2026-12-07_gateway4-u1-looks-present-tenses_B1plus/img/'
     for f in ('cat.webp', 'trophy.webp'):
         shutil.copy(src + f, OUT + 'img/' + f)
-    open(OUT + 'index.html', 'w').write(page('Holidays Vocabulary Show', 'u7-holidays-vocab', S))
+    open(OUT + 'index.html', 'w').write(page('Holidays Vocabulary Show', 'u7-holidays-vocab', S, theme='dark'))
     print(OUT, len(S), 'slides')
