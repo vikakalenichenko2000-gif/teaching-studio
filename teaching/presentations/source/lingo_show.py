@@ -118,6 +118,7 @@ JS = r"""
 const D = window.DECK, KEY = 'lingo-deck-' + D.id;
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 let st = { a: 0, b: 0, act: 'a', i: 0, done: {} };
+const SOLO = !!D.solo;
 const stage = $('#stage');
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 function boot(saved) {
@@ -128,7 +129,9 @@ function boot(saved) {
   paint(); go(Math.min(st.i || 0, D.slides.length - 1));
 }
 function paint() {
-  $('#pa').textContent = st.a; $('#pb').textContent = st.b;
+  $('#pa').textContent = st.a;
+  if (SOLO) { $$('.fa').forEach(w => w.textContent = st.a); save(); return; }
+  $('#pb').textContent = st.b;
   $('#ta').classList.toggle('act', st.act === 'a'); $('#tb').classList.toggle('act', st.act === 'b');
   $('#turn').textContent = 'Turn: Team ' + st.act.toUpperCase();
   $$('.winner').forEach(w => w.textContent = st.a === st.b ? 'It’s a draw!' : (st.a > st.b ? 'Team A wins!' : 'Team B wins!'));
@@ -153,7 +156,7 @@ function burst(x, y, n = 26) {
     c.style.setProperty('--dx', (Math.random() * 560 - 280) + 'px'); c.style.setProperty('--dy', (Math.random() * 380 - 120) + 'px');
     stage.appendChild(c); setTimeout(() => c.remove(), 1200); }
 }
-function say(t) { try { const s = speechSynthesis; s.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .95;
+function say(t) { if (D.quiet) return; try { const s = speechSynthesis; s.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = .95;
   const vs = s.getVoices().filter(v => /^en/i.test(v.lang)); const pref = ['Sonia', 'Libby', 'Google UK English Female', 'Serena', 'Samantha', 'Karen'];
   u.voice = pref.map(p => vs.find(v => v.name.includes(p))).find(Boolean) || vs[0] || null; s.speak(u); } catch (e) {} }
 function pos(el) { const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), k = sr.width / 1280;
@@ -179,16 +182,19 @@ stage.addEventListener('click', e => {
   if (t.closest('#fs')) { fsToggle(); return; }
   if (t.closest('#tip')) { const n = $('.slide:not([hidden]) .note'); if (n) n.hidden = !n.hidden; return; }
   const g = t.closest('[data-go]'); if (g) return go(+g.dataset.go);
-  if (t.closest('[data-reset]')) { st.a = 0; st.b = 0; st.act = 'a'; st.done = {}; paint(); toast('New game: 0 : 0'); return; }
+  if (t.closest('[data-reset]')) { st.a = 0; st.b = 0; st.act = 'a'; st.done = {}; paint(); toast(SOLO ? 'Start again: 0 ★' : 'New game: 0 : 0'); return; }
   const op = t.closest('.opt');
   if (op) { const q = op.closest('.quiz'); if (q.dataset.solved) return;
     const fb = $('.fb', q);
     if (op.dataset.ok) { q.dataset.solved = 1; op.classList.add('ok'); const b = $('.blank', q); if (b && q.dataset.fill) b.textContent = q.dataset.fill;
       fb.className = 'fb y'; fb.innerHTML = q.dataset.why; const [x, y] = pos(op); burst(x, y);
-      if (!st.done[q.id]) { st.done[q.id] = 1; add(st.act, 10); toast('+10 Team ' + st.act.toUpperCase() + '!'); }
+      if (!st.done[q.id]) { st.done[q.id] = 1;
+        if (!SOLO) { add(st.act, 10); toast('+10 Team ' + st.act.toUpperCase() + '!'); }
+        else if (!q.dataset.miss) { add('a', 1); toast('+1 ★  Great!'); } else toast('Correct!'); }
       if (q.dataset.say) say(q.dataset.say);
     } else { op.classList.remove('bad'); void op.offsetWidth; op.classList.add('bad');
       fb.className = 'fb n'; fb.innerHTML = 'Not quite. ' + q.dataset.hint;
+      if (SOLO) { q.dataset.miss = 1; return; }
       st.act = st.act === 'a' ? 'b' : 'a'; paint(); toast('Team ' + st.act.toUpperCase() + ' — your turn!'); }
     return; }
   const mt = t.closest('.mt');
@@ -198,9 +204,10 @@ stage.addEventListener('click', e => {
     if (sel === mt) { mt.classList.remove('sel'); return; }
     if (sel.dataset.m === mt.dataset.m) { sel.classList.remove('sel'); sel.classList.add('ok'); mt.classList.add('ok');
       const [x, y] = pos(mt); burst(x, y, 14); const id = box.id + ':' + mt.dataset.m;
-      if (!st.done[id]) { st.done[id] = 1; add(st.act, 10); toast('+10 Team ' + st.act.toUpperCase() + '!'); }
+      if (!st.done[id]) { st.done[id] = 1; if (SOLO) { add('a', 1); toast('+1 ★'); } else { add(st.act, 10); toast('+10 Team ' + st.act.toUpperCase() + '!'); } }
       if (!$('.mt:not(.ok)', box)) setTimeout(() => { burst(640, 300, 40); toast('All pairs found!'); }, 500);
     } else { sel.classList.remove('sel'); mt.classList.remove('bad'); void mt.offsetWidth; mt.classList.add('bad');
+      if (SOLO) { toast('Not a pair. Try again!'); return; }
       st.act = st.act === 'a' ? 'b' : 'a'; paint(); toast('Not a pair. Team ' + st.act.toUpperCase() + ' — your turn!'); }
     return; }
   const sp = t.closest('[data-spin]');
@@ -231,8 +238,11 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 """
 
 
-def page(title, deck_id, slides, extra_css=''):
-    data = json.dumps({'id': deck_id, 'slides': slides}, ensure_ascii=False)
+def page(title, deck_id, slides, extra_css='', solo=False, quiet=False, tips=True):
+    """solo: one student with a star counter instead of two teams; quiet: no speech at all; tips: teacher-notes button."""
+    data = json.dumps({'id': deck_id, 'slides': slides, 'solo': solo, 'quiet': quiet}, ensure_ascii=False)
+    score = SOLO_HUD if solo else TEAM_HUD
+    tip = '<button class="nb" id="tip">Підказка вчителю</button>' if tips else ''
     return f"""<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -240,16 +250,19 @@ def page(title, deck_id, slides, extra_css=''):
 <style>{CSS}{extra_css}</style>
 <div id="app"><div id="stage">
  <div class="hud"><div class="logo"><b>lingo</b><small>ENGLISH SCHOOL</small></div>
-  <div class="score"><span class="turn" id="turn"></span>
-   <div class="team" id="ta" data-team="a" style="--c:var(--gold)"><span class="nm">TEAM A</span><span class="pt" id="pa">0</span><button class="mini" data-t="a" data-p="-10" aria-label="Team A minus 10">−</button><button class="mini" data-t="a" data-p="10" aria-label="Team A plus 10">+</button></div>
-   <div class="team" id="tb" data-team="b" style="--c:var(--lil)"><span class="nm">TEAM B</span><span class="pt" id="pb">0</span><button class="mini" data-t="b" data-p="-10" aria-label="Team B minus 10">−</button><button class="mini" data-t="b" data-p="10" aria-label="Team B plus 10">+</button></div>
-  </div></div>
+  <div class="score">{score}</div></div>
  <div id="slides"></div>
- <div class="foot"><button class="nb" id="prev">‹ Back</button><button class="nb" id="fs" title="Full screen (F)">⛶ Full screen</button><button class="nb" id="tip">Підказка вчителю</button><div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt"></span><button class="nb go" id="next">Next ›</button></div>
+ <div class="foot"><button class="nb" id="prev">‹ Back</button><button class="nb" id="fs" title="Full screen (F)">⛶ Full screen</button>{tip}<div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt"></span><button class="nb go" id="next">Next ›</button></div>
 </div></div>
 <script>window.DECK={data};</script>
 <script>{JS}</script>
 """
+
+
+TEAM_HUD = """<span class="turn" id="turn"></span>
+   <div class="team" id="ta" data-team="a" style="--c:var(--gold)"><span class="nm">TEAM A</span><span class="pt" id="pa">0</span><button class="mini" data-t="a" data-p="-10" aria-label="Team A minus 10">−</button><button class="mini" data-t="a" data-p="10" aria-label="Team A plus 10">+</button></div>
+   <div class="team" id="tb" data-team="b" style="--c:var(--lil)"><span class="nm">TEAM B</span><span class="pt" id="pb">0</span><button class="mini" data-t="b" data-p="-10" aria-label="Team B minus 10">−</button><button class="mini" data-t="b" data-p="10" aria-label="Team B plus 10">+</button></div>"""
+SOLO_HUD = """<div class="team act" id="ta" style="--c:var(--gold)"><span class="nm">MY STARS ★</span><span class="pt" id="pa">0</span><button class="mini" data-t="a" data-p="-1" aria-label="Minus 1 star">−</button><button class="mini" data-t="a" data-p="1" aria-label="Plus 1 star">+</button></div>"""
 
 
 # ---------- helpers for content ----------
@@ -284,7 +297,16 @@ def title_slide(kicker, big, sub):
 </div>''', 'notes': '15 хв. Поділіть групу на 2 команди. Натисніть на команду вгорі — вона відповідає. Правильна відповідь сама додає 10 балів, неправильна передає хід іншій команді.\nБали можна правити кнопками − / +. Стрілки ← → на клавіатурі гортають слайди.'}
 
 
-def end_slide(line):
+def end_slide(line, solo=False):
+    if solo:
+        return {'end': 1, 'html': f'''<div style="position:absolute;inset:0">
+ <div style="font:800 64px/1.05 'Playfair Display',Georgia,serif;margin-top:10px">Well done!</div>
+ <div class="row" style="gap:16px;margin-top:26px"><div class="card" style="border:2px solid var(--gold);font-size:30px;font-weight:800;padding:14px 26px">My stars: <span class="k">★ <span class="fa"></span></span></div></div>
+ <div class="m" style="font-size:22px;margin-top:28px;max-width:660px">{line}</div>
+ <div class="row" style="gap:14px;margin-top:30px"><button class="nb" data-go="0">‹ Back to start</button></div>
+ <img class="cat" src="img/cat.webp" alt="Lingo the cat" style="right:10px;bottom:-10px;height:560px">
+ <img src="img/trophy.webp" alt="" style="position:absolute;right:430px;top:20px;width:120px">
+</div>'''}
     return {'end': 1, 'html': f'''<div style="position:absolute;inset:0">
  <div style="font:800 64px/1.05 'Playfair Display',Georgia,serif;margin-top:10px" class="winner"></div>
  <div class="row" style="gap:16px;margin-top:26px"><div class="card" style="border:2px solid var(--gold);font-size:28px;font-weight:800;padding:14px 26px"><span class="k">TEAM A</span>&nbsp;&nbsp;<span class="fa"></span></div>

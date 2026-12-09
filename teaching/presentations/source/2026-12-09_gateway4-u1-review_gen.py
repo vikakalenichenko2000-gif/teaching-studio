@@ -1,5 +1,6 @@
 """Gateway B1+ (Gateway 4) Unit 1 — Review Challenge (~30 min): warm-up, speaking, quick recap of all words and
-grammar rules, word check, grammar check, final test. Bright colourful theme on the lingo_show engine."""
+grammar rules, word check, grammar check, final test. Bright colourful theme on the lingo_show engine.
+Individual lesson (one student, star counter), no speech, no on-slide teacher notes — the teacher plan is a separate doc."""
 import os
 import random
 import shutil
@@ -35,7 +36,7 @@ BRIGHT = r"""
 .fix .good{color:var(--mut)}.fix.open .good{color:#15803D;border-color:var(--grn);background:#F0FBF4}
 .spinout{color:var(--acc)}
 .chip{display:inline-block;border-radius:9px;padding:4px 11px;margin:4px 4px 0 0;font-weight:800;font-size:21px;border:1.5px solid #0000001a;color:var(--navy);cursor:pointer}
-.chip:hover{filter:brightness(.95)}
+.chip{cursor:default}
 .c1{background:#FFE1E0}.c2b{background:#FFE9C7}.c3b{background:#D7F5E6}.c4b{background:#DCEBFF}.c5{background:#EBE2FF}.c6{background:#FFDDEB}
 .box{border-radius:16px;padding:14px 18px;color:var(--navy)}
 .box h4{margin:0 0 6px;font-size:15px;letter-spacing:.06em}
@@ -45,11 +46,11 @@ BRIGHT = r"""
 
 
 def chips(words, cls):
-    return ''.join(f'<span class="chip {cls}" data-say="{w}">{w}</span>' for w in words)
+    return ''.join(f'<span class="chip {cls}">{w}</span>' for w in words)
 
 
-def ex(text, say):
-    return f'<span class="ex" data-say="{say}">{text}</span>'
+def ex(text, _say=None):
+    return text
 
 
 def flips(pairs, cols=4, cls='sm'):
@@ -58,10 +59,9 @@ def flips(pairs, cols=4, cls='sm'):
             '<div class="row" style="margin-top:14px;justify-content:flex-end"><button class="nb go" data-all>Show all</button></div>')
 
 
-def qslide(cls, qid, tag, sent, opts, ok, fill, why, hint, say, note, c='c3'):
-    S.append({'cls': cls, 'tag': tag, 'title': 'Choose the correct answer', 'sub': 'Choose the team at the top, then click the answer.',
-              'html': quiz(qid, sent, opts, ok, fill, why, hint, say, c),
-              'notes': 'Команда радиться 10 секунд. Правильно — +10 автоматично, неправильно — хід іншої команди.\n' + note})
+def qslide(cls, qid, tag, sent, opts, ok, fill, why, hint, c='c3'):
+    S.append({'cls': cls, 'tag': tag, 'title': 'Choose the correct answer', 'sub': 'Click the answer. Right the first time = +1 ★',
+              'html': quiz(qid, sent, opts, ok, fill, why, hint, None, c)})
 
 
 # 1 ---------- TITLE
@@ -70,17 +70,16 @@ S.append({'html': '''<div style="position:absolute;inset:0">
  <div style="font:800 84px/1.02 'Playfair Display',Georgia,serif;margin-top:20px;letter-spacing:-.02em">Unit 1<br>Review Challenge</div>
  <div class="m" style="font-size:22px;margin-top:12px">Appearance · Synonyms · Present Simple &amp; Present Continuous</div>
  <div class="road" style="margin-top:22px;max-width:700px"><span style="background:#F0544F">1 Warm-up</span><span style="background:#F28C28">2 Speaking</span><span style="background:#2F80ED">3 Quick recap</span><span style="background:#1FA971">4 Word check</span><span style="background:#8E5CF7">5 Grammar check</span><span style="background:#E0457B">6 Final test</span></div>
- <div class="row" style="margin-top:30px;gap:16px"><button class="nb go" data-go="1" style="height:58px;font-size:22px;padding:0 30px">Start ›</button><button class="nb" data-reset>New game: 0 : 0</button></div>
- <div class="m" style="margin-top:18px;font-size:16px;max-width:640px">Click a team at the top to choose who answers. Correct answer = +10 points automatically. Wrong answer = the other team’s turn.</div>
+ <div class="row" style="margin-top:30px;gap:16px"><button class="nb go" data-go="1" style="height:58px;font-size:22px;padding:0 30px">Start ›</button><button class="nb" data-reset>Start again: 0 ★</button></div>
+ <div class="m" style="margin-top:18px;font-size:16px;max-width:640px">Collect stars ★ at the top! Right answer the first time = +1 ★ automatically.</div>
  <img class="cat" src="img/cat.webp" alt="Lingo the cat" style="right:10px;bottom:-10px;height:540px">
-</div>''', 'notes': 'Урок-повторення ≈ 30 хв: warm-up 3 · speaking 5 · нагадування 6 · перевірка слів 7 · перевірка граматики 6 · фінальний тест 4.\nКоманди A і B (якщо учень один — Team A = учень, Team B = вчитель). Правильна відповідь у квізі сама додає +10, неправильна передає хід. Бали можна правити − / +. ← → гортають слайди, F — повний екран.'})
+</div>'''})
 
 # 2 ---------- WARM-UP: quick-fire
 QF = ['What’s your best friend like? Use 3 adjectives.', 'Who do you look like in your family?', 'Describe your hair: length → style → colour.',
       'What do you usually do on Saturday mornings?', 'What are you doing these days that is new for you?', 'Who in your family has an annoying habit? “He’s always …-ing!”']
 S.append({'cls': 'sec-warm', 'tag': 'WARM-UP · QUICK-FIRE · 2 MIN', 'title': 'Quick-fire questions', 'sub': 'Choose a card, open it and answer fast. Full sentences!',
-          'html': flips([(f'Card {i + 1}', q) for i, q in enumerate(QF)], cols=3, cls=''),
-          'notes': 'Швидкі питання: по 15–20 секунд на відповідь. Картки вже «підігрівають» усе з юніту: характер, зовнішність, Simple vs Continuous, always + -ing.'})
+          'html': flips([(f'Card {i + 1}', q) for i, q in enumerate(QF)], cols=3, cls='')})
 
 # 3 ---------- WARM-UP: personality spin
 PERS = ['bossy', 'patient', 'talkative', 'arrogant', 'reliable', 'outgoing', 'determined', 'cheerful', 'shy', 'generous', 'hard-working', 'easy-going', 'sensitive', 'confident', 'lively', 'serious']
@@ -90,8 +89,7 @@ S.append({'cls': 'sec-warm', 'tag': 'WARM-UP · PERSONALITY · 1 MIN', 'title': 
                   '<div class="spinout">ready?</div>'
                   f'<button class="nb go" data-spin="{"|".join(PERS)}" style="height:56px;font-size:22px;padding:0 34px">Spin</button></div>'
                   '<div class="card" style="font-size:21px;line-height:1.7"><b class="k">Say it!</b><br>… is really … because he / she always …<br>I’m not very … — I usually …'
-                  '<div class="ua" style="margin-top:10px">Назви людину з такою рисою і поясни чому.</div></div></div>',
-          'notes': 'Personality — лише розминка (учні ці слова знають). Кнопка Spin обирає і вимовляє слово.'})
+                  '<div class="ua" style="margin-top:10px">Назви людину з такою рисою і поясни чому.</div></div></div>'})
 
 # 4 ---------- SPEAKING: talk for 30 seconds
 TOP = ['my best friend', 'my mum or dad', 'my favourite singer', 'a cartoon character', 'myself', 'a famous footballer', 'my grandma or grandad', 'a teacher I like']
@@ -105,21 +103,19 @@ S.append({'cls': 'sec-speak', 'tag': 'SPEAKING · 2 MIN', 'title': 'Talk for 30 
                   '<div class="box c6"><h4>LOOKS</h4>He’s / She’s … · He’s got … hair.</div>'
                   '<div class="box c2b"><h4>PERSONALITY</h4>He / She seems … · People say he’s …</div>'
                   '<div class="box c3b"><h4>HABITS</h4>He usually … · She never …</div>'
-                  '<div class="box c4b"><h4>THESE DAYS</h4>At the moment he’s … · This month she’s …</div></div></div>',
-          'notes': '30 секунд на учня. Інша команда рахує: скільки слів з юніту прозвучало (кожне = +10 кнопкою +).\nТаймер: Start / Pause; щоб знову з 0:30 — перейдіть на інший слайд і назад.'})
+                  '<div class="box c4b"><h4>THESE DAYS</h4>At the moment he’s … · This month she’s …</div></div></div>'})
 
 # 5 ---------- SPEAKING: describe & guess
-S.append({'cls': 'sec-speak', 'tag': 'SPEAKING · DESCRIBE &amp; GUESS · 3 MIN', 'title': 'Who is it?', 'sub': 'Think of someone everyone knows. Describe them — don’t say the name! The others guess.',
+S.append({'cls': 'sec-speak', 'tag': 'SPEAKING · DESCRIBE &amp; GUESS · 3 MIN', 'title': 'Who is it?', 'sub': 'Think of someone we both know. Describe them — don’t say the name! Your teacher guesses. Then swap!',
           'html': '<div class="g c3" style="gap:14px">'
                   '<div class="box c6" style="font-size:19px;line-height:1.6"><h4>1 · LOOKS</h4>He’s tall and well-built.<br>She’s got long curly fair hair.<br>He’s got a short dark beard.</div>'
                   '<div class="box c5" style="font-size:19px;line-height:1.6"><h4>2 · PERSONALITY</h4>She seems calm and bright.<br>He’s very sociable.<br>People think she’s gorgeous.</div>'
                   '<div class="box c4b" style="font-size:19px;line-height:1.6"><h4>3 · SIMPLE vs CONTINUOUS</h4>He usually wears a cap.<br>These days she’s working on a new film.<br>He’s always joking!</div></div>'
                   '<div class="row" style="margin-top:20px;gap:16px"><span class="clock" style="font-size:44px;font-weight:900;font-variant-numeric:tabular-nums">01:00</span><button class="nb go" data-timer="60">Start timer</button>'
-                  '<span class="m" style="font-size:17px">Guess in 1 minute = +10 for both teams!</span></div>',
-          'notes': 'Учень описує відому людину / персонажа / однокласника: зовнішність → характер → що зазвичай робить і що робить зараз. Інша команда вгадує.'})
+                  '<span class="m" style="font-size:17px">Guessed in 1 minute = +1 ★</span></div>'})
 
 # 6 ---------- RECAP: appearance words
-S.append({'cls': 'sec-recap', 'tag': 'QUICK RECAP · WORDS 1 · 2 MIN', 'title': 'All the appearance words', 'sub': 'Read them fast. Click a word to hear it. Which ones do you forget?',
+S.append({'cls': 'sec-recap', 'tag': 'QUICK RECAP · WORDS 1 · 2 MIN', 'title': 'All the appearance words', 'sub': 'Read them fast. Which ones do you sometimes forget?',
           'html': '<div class="g c2" style="gap:12px">'
                   f'<div class="box c1"><h4>BUILD &amp; HEIGHT</h4>{chips(["stocky", "strong", "thin", "well-built", "tall", "medium-height", "short"], "c1")}</div>'
                   f'<div class="box c2b"><h4>HAIR: COLOUR &amp; STYLE</h4>{chips(["dark", "fair", "blonde", "straight", "wavy", "curly", "spiky"], "c2b")} <span class="m" style="font-size:15px">+ He’s <b>bald</b>.</span></div>'
@@ -127,8 +123,7 @@ S.append({'cls': 'sec-recap', 'tag': 'QUICK RECAP · WORDS 1 · 2 MIN', 'title':
                   f'<div class="box c4b"><h4>GENERAL: ordinary → wow!</h4>{chips(["plain", "cute", "pretty", "attractive", "good-looking", "gorgeous"], "c4b")}</div></div>'
                   '<div class="box c5" style="margin-top:12px;font-size:20px"><b>ORDER:</b> length → style → colour + hair · '
                   + ex('She’s got <b>long straight dark</b> hair.', 'She has got long straight dark hair.') + ' · ' + ex('He’s got a <b>short grey</b> beard.', 'He has got a short grey beard.')
-                  + '<div class="ua">bald — про людину: He’s bald (не “bald hair”).</div></div>',
-          'notes': 'Швидке нагадування: учні читають слова хором по групах, клік — озвучка. Питання: Яке слово ви найчастіше забуваєте?'})
+                  + '<div class="ua">bald — про людину: He’s bald (не “bald hair”).</div></div>'})
 
 # 7 ---------- RECAP: synonyms
 SYN = [('beautiful', 'gorgeous'), ('handsome', 'good-looking'), ('slim', 'thin'), ('elderly', 'old'), ('bright', 'clever'), ('intelligent', 'clever'),
@@ -141,11 +136,10 @@ S.append({'cls': 'sec-recap', 'tag': 'QUICK RECAP · WORDS 2 · 1 MIN', 'title':
                   '<div class="box c3b"><h4>SYNONYMS ≈</h4><div class="g c2" style="gap:12px 10px">'
                   + ''.join(f'<div style="font-size:21px;font-weight:800">{ex(a, a)} <span class="m">≈</span> {ex(b, b)}</div>' for a, b in SYN) + '</div></div>'
                   '<div class="box c6"><h4>BE CAREFUL!</h4>'
-                  + ''.join(f'<div style="font-size:20px;margin-top:12px;line-height:1.35"><span class="pill gold" style="padding:1px 8px;font-size:17px">{a}</span> {b}</div>' for a, b in CARE) + '</div></div>',
-          'notes': 'Часткові синоніми: схоже значення, але різне вживання (handsome — про чоловіків, glad — не перед іменником, elderly — лише про людей і ввічливо).'})
+                  + ''.join(f'<div style="font-size:20px;margin-top:12px;line-height:1.35"><span class="pill gold" style="padding:1px 8px;font-size:17px">{a}</span> {b}</div>' for a, b in CARE) + '</div></div>'})
 
 # 8 ---------- RECAP: Simple vs Continuous
-S.append({'cls': 'sec-recap', 'tag': 'QUICK RECAP · GRAMMAR 1 · 2 MIN', 'title': 'Present Simple vs Present Continuous', 'sub': 'Forms, uses and time words — click an example to hear it.',
+S.append({'cls': 'sec-recap', 'tag': 'QUICK RECAP · GRAMMAR 1 · 2 MIN', 'title': 'Present Simple vs Present Continuous', 'sub': 'Forms, uses and time words.',
           'html': '<div class="g c2" style="gap:14px">'
                   '<div class="box c2b" style="font-size:20px;line-height:1.75"><h4>PRESENT SIMPLE</h4>'
                   '<b>+</b> I play · she play<b class="k">s</b> &nbsp; <b>−</b> I <b class="k">don’t</b> play · he <b class="k">doesn’t</b> play &nbsp; <b>?</b> <b class="k">Do</b> you…? <b class="k">Does</b> she…?<br>'
@@ -159,8 +153,7 @@ S.append({'cls': 'sec-recap', 'tag': 'QUICK RECAP · GRAMMAR 1 · 2 MIN', 'title
                   '✔ temporary: ' + ex('Dad’s working from home this month.', 'Dad is working from home this month.') + '<br>'
                   '✔ changing: ' + ex('My English is getting better!', 'My English is getting better!') + '<br>'
                   '✔ annoying habit: ' + ex('She’s always taking my hoodies!', 'She is always taking my hoodies!') + '<br>'
-                  '<span class="m">now · at the moment · currently · today · this week · these days</span></div></div>',
-          'notes': 'Правила за Grammar reference підручника. Попросіть учня до кожного «✔» дати свій приклад (по черзі команди, +10 за правильний).'})
+                  '<span class="m">now · at the moment · currently · today · this week · these days</span></div></div>'})
 
 # 9 ---------- RECAP: frequency + state verbs
 S.append({'cls': 'sec-recap', 'tag': 'QUICK RECAP · GRAMMAR 2 · 1 MIN', 'title': 'Word order &amp; state verbs', 'sub': 'Two rules people often forget!',
@@ -174,25 +167,22 @@ S.append({'cls': 'sec-recap', 'tag': 'QUICK RECAP · GRAMMAR 2 · 1 MIN', 'title
                   '<b>feeling:</b> like, love, hate, want, prefer, need<br><b>thinking:</b> know, understand, believe, remember, mean<br>'
                   '<b>senses:</b> seem, look (= seem), sound, hear, smell<br><b>possession:</b> have (got), own, belong<br>'
                   '<span class="r">✗</span> I’m knowing → <span class="gr">✓</span> I know<br>'
-                  '<b>BOTH:</b> I <b>have</b> a cat / We’re <b>having</b> lunch · I <b>think</b> it’s cool / I’m <b>thinking</b> about it</div></div>',
-          'notes': 'Нагадування двох «пасток»: місце прислівника частотності й дієслова стану. Після цього — перевірка.'})
+                  '<b>BOTH:</b> I <b>have</b> a cat / We’re <b>having</b> lunch · I <b>think</b> it’s cool / I’m <b>thinking</b> about it</div></div>'})
 
 # 10 ---------- WORD CHECK: definitions
 DEFS = [('with lots of small curls', 'curly'), ('hair on a man’s chin and cheeks', 'beard'), ('light-coloured hair or skin', 'fair'),
         ('big and strong, with a lot of muscle', 'well-built'), ('pretty and sweet, like a puppy', 'cute'), ('a polite word for old (about people)', 'elderly'),
         ('quick to learn and understand', 'bright'), ('short and standing up in sharp points', 'spiky')]
-S.append({'cls': 'sec-words', 'tag': 'WORD CHECK · 1 · 2 MIN', 'title': 'Definition → word', 'sub': 'Teams take turns: say the word, then click to check. Correct = +10 (the + button).',
-          'html': flips(DEFS, cols=4),
-          'notes': 'Учитель читає дефініцію, команда називає слово. Бонус +10: вжити слово в реченні.'})
+S.append({'cls': 'sec-words', 'tag': 'WORD CHECK · 1 · 2 MIN', 'title': 'Definition → word', 'sub': 'Say the word, then click to check. Correct = +1 ★ (the + button at the top).',
+          'html': flips(DEFS, cols=4)})
 
 # 11 ---------- WORD CHECK: synonym pairs
 PAIRS = [('handsome', 'good-looking'), ('beautiful', 'gorgeous'), ('intelligent', 'clever'), ('relaxed', 'easy-going'),
          ('happy', 'cheerful'), ('difficult', 'hard'), ('childish', 'immature'), ('slim', 'thin')]
 tiles = [(w, k) for k, p in enumerate(PAIRS) for w in p]
 random.Random(11).shuffle(tiles)
-S.append({'cls': 'sec-words', 'tag': 'WORD CHECK · 2 · SYNONYM PAIRS · 2 MIN', 'title': 'Find the pairs', 'sub': 'Click two words with a similar meaning. A pair = +10. Wrong = the other team’s turn.',
-          'html': '<div class="match" id="m1">' + ''.join(f'<button class="mt" data-m="{k}">{w}</button>' for w, k in tiles) + '</div>',
-          'notes': 'Пари: handsome–good-looking, beautiful–gorgeous, intelligent–clever, relaxed–easy-going, happy–cheerful, difficult–hard, childish–immature, slim–thin.'})
+S.append({'cls': 'sec-words', 'tag': 'WORD CHECK · 2 · SYNONYM PAIRS · 2 MIN', 'title': 'Find the pairs', 'sub': 'Click two words with a similar meaning. Each pair = +1 ★',
+          'html': '<div class="match" id="m1">' + ''.join(f'<button class="mt" data-m="{k}">{w}</button>' for w, k in tiles) + '</div>'})
 
 # 12-16 ---------- WORD CHECK: quiz rounds
 WQ = [('w1', 'My grandpa hasn’t got any hair. He’s ' + B() + '.', ['fair', 'bald', 'plain'], 1, 'bald', 'bald = with little or no hair on the head.', 'No hair at all…', 'My grandpa has not got any hair. He is bald.', 'bald — про людину.'),
@@ -200,8 +190,8 @@ WQ = [('w1', 'My grandpa hasn’t got any hair. He’s ' + B() + '.', ['fair', '
       ('w3', 'What a ' + B() + ' baby! Look at her little nose!', ['cute', 'elderly', 'well-built'], 0, 'cute', 'cute = pretty and sweet (babies, pets).', 'Babies and puppies are…', 'What a cute baby!', 'cute — про малюків і тварин.'),
       ('w4', 'He’s tall and very ' + B() + ' — he looks like a film star.', ['pretty', 'handsome', 'plain'], 1, 'handsome', 'handsome — usually about men; pretty — about girls.', 'Which word is usually for men?', 'He is tall and very handsome.', 'handsome vs pretty.'),
       ('w5', 'That’s a really ' + B() + ' phone — it’s from 2010!', ['elderly', 'old'], 1, 'old', 'elderly is only for people (and polite).', 'Is a phone a person?', 'That is a really old phone.', 'elderly — лише про людей.')]
-for i, (qid, sent, opts, ok, fill, why, hint, say, n) in enumerate(WQ):
-    qslide('sec-words', qid, f'WORD CHECK · ROUND {i + 1}/5 · 10 POINTS', sent, opts, ok, fill, why, hint, say, n, 'c2' if len(opts) == 2 else 'c3')
+for i, (qid, sent, opts, ok, fill, why, hint, _say, _n) in enumerate(WQ):
+    qslide('sec-words', qid, f'WORD CHECK · ROUND {i + 1}/5', sent, opts, ok, fill, why, hint, 'c2' if len(opts) == 2 else 'c3')
 
 # 17-24 ---------- GRAMMAR CHECK: quiz rounds
 GQ = [('g1', 'Look! It ' + B() + ' outside! Let’s build a snowman!', ['snows', 'is snowing', 'snow'], 1, 'is snowing', 'Look! → happening now → Present Continuous.', 'Look at “Look!”', 'Look! It is snowing outside!', 'Зараз → Continuous.'),
@@ -212,17 +202,16 @@ GQ = [('g1', 'Look! It ' + B() + ' outside! Let’s build a snowman!', ['snows',
       ('g6', 'Ugh! You ' + B() + ' your phone during dinner!', ['are always checking', 'always check', 'check always'], 0, 'are always checking', 'always + Present Continuous = an annoying habit.', 'It’s annoying!', 'You are always checking your phone during dinner!', 'always + Continuous — дратує.'),
       ('g7', B('___') + ' she usually ' + B('___') + ' to school by bus?', ['Is … go', 'Does … go', 'Does … goes'], 1, '', 'Does + she + go (no -s after does).', 'After does — no -s.', 'Does she usually go to school by bus?', 'Питання Present Simple.'),
       ('g8', 'We ' + B() + ' pizza right now — do you want some?', ['have', 'are having', 'has'], 1, 'are having', 'have = eat here (an action) → -ing is OK.', 'have pizza = eat it.', 'We are having pizza right now.', 'have як дія.')]
-for i, (qid, sent, opts, ok, fill, why, hint, say, n) in enumerate(GQ):
-    qslide('sec-gram', qid, f'GRAMMAR CHECK · ROUND {i + 1}/8 · 10 POINTS', sent, opts, ok, fill, why, hint, say, n)
+for i, (qid, sent, opts, ok, fill, why, hint, _say, _n) in enumerate(GQ):
+    qslide('sec-gram', qid, f'GRAMMAR CHECK · ROUND {i + 1}/8', sent, opts, ok, fill, why, hint)
 
 # 25 ---------- GRAMMAR CHECK: fix the mistake
 FIX = [('She is having long dark hair.', 'She <b>has (got)</b> long dark hair.'), ('I am liking this song.', 'I <b>like</b> this song.'),
        ('He doesn’t wears glasses.', 'He doesn’t <b>wear</b> glasses.'), ('My brother plays usually football on Sundays.', 'My brother <b>usually plays</b> football on Sundays.'),
        ('Look! The cat sleeps on my bed.', 'Look! The cat <b>is sleeping</b> on my bed.')]
-S.append({'cls': 'sec-gram', 'tag': 'GRAMMAR CHECK · FIX IT · 2 MIN', 'title': 'Find and fix the mistake', 'sub': 'Teams take turns. Say the correct sentence, then click to check. Correct = +10.',
+S.append({'cls': 'sec-gram', 'tag': 'GRAMMAR CHECK · FIX IT · 2 MIN', 'title': 'Find and fix the mistake', 'sub': 'Say the correct sentence, then click to check. Correct = +1 ★ (the + button at the top).',
           'html': '<div class="g" style="gap:10px">' + ''.join(f'<div class="fix"><div class="card bad" style="font-size:20px;padding:10px 16px">{a}</div><div class="card good" style="font-size:20px;padding:10px 16px"><em>click to check</em><span>{b}</span></div></div>' for a, b in FIX)
-                  + '</div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="nb go" data-all>Show all</button></div>',
-          'notes': 'Помилки: have (володіння) без -ing; like — дієслово стану; doesn’t + дієслово без -s; usually перед основним дієсловом; Look! → Continuous.'})
+                  + '</div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="nb go" data-all>Show all</button></div>'})
 
 # 26 ---------- FINAL TEST
 FT = [('1. A polite word for “old” (people)', 'elderly'), ('2. Hair that stands up in sharp points', 'spiky'),
@@ -232,16 +221,15 @@ FT = [('1. A polite word for “old” (people)', 'elderly'), ('2. Hair that sta
       ('9. Order: always / is / she / cheerful', 'She is always cheerful.'), ('10. He ___ (always / lose) his keys! Grr!', 'is always losing')]
 S.append({'cls': 'sec-final', 'tag': 'FINAL TEST · 4 MIN', 'title': 'Final test: 10 questions', 'sub': 'Write the answers in your notebook (online — in the chat). Then click to check. 1 point each.',
           'html': '<div class="g c2" style="gap:8px 16px">' + ''.join(f'<div class="fix" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)"><div class="card qq" style="font-size:17px;padding:8px 12px">{a}</div><div class="card good" style="font-size:17px;padding:8px 12px"><em>click</em><span>{b}</span></div></div>' for a, b in FT)
-                  + '</div><div class="row" style="margin-top:12px;gap:14px;justify-content:flex-end"><span class="m" style="font-size:17px">9–10 ★★★ · 7–8 ★★ · 5–6 ★ · less — revise the recap slides!</span><button class="nb go" data-all>SHOW ANSWERS</button></div>',
-          'notes': 'Фінальний тест: 4 хв на письмо, потім перевірка. 9–10 — Lingo Coin.\nЯкщо помилки в граматиці — поверніться до слайдів 8–9 (нагадування).'})
+                  + '</div><div class="row" style="margin-top:12px;gap:14px;justify-content:flex-end"><span class="m" style="font-size:17px">9–10 ★★★ · 7–8 ★★ · 5–6 ★ · less — revise the recap slides!</span><button class="nb go" data-all>SHOW ANSWERS</button></div>'})
 
 # 27 ---------- END
-S.append(end_slide('Great revision! Winners get Lingo Coins. Homework: write 6 sentences about a family member — 2 about looks, 2 habits (Present Simple), 2 about these days (Present Continuous).'))
+S.append(end_slide('Great revision! Homework: write 6 sentences about a family member — 2 about looks, 2 about habits (Present Simple), 2 about these days (Present Continuous).', solo=True))
 
 if __name__ == '__main__':
     os.makedirs(OUT + 'img', exist_ok=True)
     src = R + '2026-12-07_gateway4-u1-looks-present-tenses_B1plus/img/'
     for f in ('cat.webp', 'trophy.webp'):
         shutil.copy(src + f, OUT + 'img/' + f)
-    open(OUT + 'index.html', 'w').write(page('Gateway Unit 1 Review', 'gw4-u1-review', S, BRIGHT))
+    open(OUT + 'index.html', 'w').write(page('Gateway Unit 1 Review', 'gw4-u1-review-solo', S, BRIGHT, solo=True, quiet=True, tips=False))
     print(OUT, len(S), 'slides')
