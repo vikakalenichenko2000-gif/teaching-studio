@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude у команді Lingo</title>
-<meta name="claude:search" content="Інтерактивна презентація для команди вчителів англійської: як готувати уроки з ШІ-асистентом Claude, з мемами на кожному слайді. Ведучий гортає слайди, а зал голосує, грає у вчительське бінго, рахує на калькуляторі зекономлений час і проходить вікторину «Правда чи міф». Бузковий зошит у клітинку, меми приклеєні скотчем, як фото у щоденнику. Схоже на презентацію для педради або воркшоп.">
+<meta name="claude:search" content="Інтерактивна презентація для команди вчителів англійської: як готувати уроки з ШІ-асистентом Claude, з мемами на кожному слайді. Є калькулятор, щоб поділити одну підписку між кількома вчителями, розклад днів підготовки і покрокове встановлення зі скриншотами: застосунок Claude, GitHub Desktop, Claude у Chrome. Бузковий зошит у клітинку, меми вклеєні як фото у щоденнику. Схоже на презентацію для педради або воркшоп.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a staff meeting that sells an idea with memes, cheeky but kind
    IDEA a teacher's planner scrapbook: grid-paper pages with memes taped in like photos and handwritten captions
-   PICTURE on each slide one taped meme polaroid next to the working part (poll, bingo, calculator, checklist, quiz)
+   PICTURE on each slide one taped meme polaroid next to the working part (poll, bingo, calculator, schedule, screenshots, quiz)
    COLOUR lilac grid paper, navy ink, purple accent, gold tape and buttons; olive paper for the serious part
    TYPE Playfair Display titles + Nunito text + Caveat handwriting on captions
-   LAYOUT 16:9 stage scaled to the window: content left, meme right, nav bar at the bottom; phones see the same stage scaled */
+   LAYOUT 16:9 stage scaled to the window: content left, meme right, nav bar at the bottom; setup steps get a browser-window screenshot viewer */
 :root{color-scheme:light dark;--out:light-dark(#D9CBF3,#1B1731);--lil:#E1D4F8;--paper:#EEE6FB;--pur:#7C5AA1;--oli:#C4CBA7;--olid:#878C74;--navy:#152547;--gold:#EDC35F;--mut:#4B5472;--line:#D6C8F0;--grn:#2E9E5B;--red:#C23434;--cream:#FFF6DC}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -24,6 +24,7 @@ body{font:19px/1.45 'Nunito',system-ui,sans-serif;color:var(--navy)}
 #stage{color-scheme:light;position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;overflow:hidden;background-color:var(--paper);background-image:linear-gradient(var(--lil) 1px,transparent 1px),linear-gradient(90deg,var(--lil) 1px,transparent 1px);background-size:32px 32px;border-bottom:8px solid var(--pur);box-shadow:0 20px 60px #15254733}
 #stage.olive{background-color:#F1F3E8;background-image:linear-gradient(#DDE2CB 1px,transparent 1px),linear-gradient(90deg,#DDE2CB 1px,transparent 1px);border-bottom-color:var(--olid)}
 button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .hd{position:absolute;top:16px;left:48px;right:48px;height:42px;display:flex;align-items:center;gap:14px}
 .logo{display:flex;align-items:center;gap:10px}
@@ -35,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .two{display:grid;grid-template-columns:minmax(0,1fr) var(--pw,360px);gap:40px;height:100%;align-items:center}
 .lc{align-self:start;display:flex;flex-direction:column;height:100%}
 .rc{display:flex;justify-content:center;align-items:center;height:100%}
-.kick{align-self:flex-start;background:var(--pur);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:5px 14px}
+.kick{align-self:flex-start;width:fit-content;background:var(--pur);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:5px 14px}
 .olive-s .kick{background:var(--oli);color:var(--navy)}
 h1{font:800 104px/1 'Playfair Display',Georgia,serif;letter-spacing:-.02em;margin:18px 0 0}
 h2{font:800 46px/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.01em;margin:12px 0 0;text-wrap:balance}
@@ -44,20 +45,25 @@ h2{font:800 46px/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.01em;mar
 .src{font-size:14px;color:var(--mut);margin-top:auto;padding-top:10px}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .g{display:grid;gap:14px}
-.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 3px 0 var(--lil)}
 .olive-s .card{border-color:#D3D9BC;box-shadow:0 3px 0 #DDE2CB}
 .card h3{margin:0;font-size:20px;line-height:1.25;font-weight:800}
 .card p{margin:5px 0 0;font-size:17px;line-height:1.4;color:var(--mut)}
+.card.hl{border:2px solid var(--pur)}
 .b{min-height:50px;padding:0 22px;border-radius:14px;border:2px solid var(--pur);background:#fff;color:var(--navy);font-weight:800;font-size:19px}
 .b:hover{background:#F4EEFF}
 .b.go{background:var(--gold);border-color:var(--gold)}
 .b.go:hover{background:#F3D07E}
 .b.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.b.sm2{min-height:40px;font-size:16px;padding:0 14px}
 .pol{position:relative;margin:0;background:#fff;padding:12px 12px 0;width:var(--w,340px);transform:rotate(var(--r,2deg));box-shadow:0 14px 30px #15254729}
 .pol::before{content:"";position:absolute;top:-15px;left:50%;width:120px;height:30px;background:#EDC35FC0;transform:translateX(-50%) rotate(-3deg)}
 .pol img{display:block;width:100%;height:auto}
 .pol figcaption{font:700 28px/1.12 'Caveat',cursive;text-align:center;padding:10px 6px 14px}
+.pol.mini{padding:8px 8px 0}
+.pol.mini::before{width:80px;height:22px;top:-11px}
+.pol.mini figcaption{font-size:21px;padding:6px 4px 10px}
 .sl:not([hidden]) .pol{animation:drop .45s ease-out both}
 @keyframes drop{from{opacity:0;transform:translateY(-18px) rotate(calc(var(--r,2deg) - 6deg))}}
 .memo{position:relative;background:var(--cream);width:300px;padding:34px 26px;font:700 32px/1.15 'Caveat',cursive;text-align:center;transform:rotate(-2deg);box-shadow:0 10px 24px #1525471f}
@@ -97,19 +103,57 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
 .tb{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:18px;margin-top:16px;box-shadow:0 3px 0 var(--lil)}
 .tb th{background:var(--lil);text-align:left;font-size:15px;padding:9px 12px}
 .olive-s .tb th{background:#E4E8D3}
-.tb td{padding:8px 12px;border-top:1px solid #EFE8FA;vertical-align:top}
+.tb td{padding:8px 12px;border-top:1px solid #EFE8FA;vertical-align:middle}
 .tb td:first-child{font-weight:800;white-space:nowrap}
-.tb tr.hl td{background:#FFF1C9}
+/* shared subscription calculator */
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;font-weight:700}
+.ctl input[type=number]{width:92px;height:44px;border:2px solid var(--pur);border-radius:12px;padding:0 10px;font-weight:800;font-size:20px;background:#fff}
+.ctl .seg{display:inline-flex;border:2px solid var(--pur);border-radius:14px;overflow:hidden}
+.ctl .seg button{border:0;background:#fff;padding:0 16px;height:42px;font-weight:800;font-size:17px}
+.ctl .seg button.on{background:var(--pur);color:#fff}
+.tb.split td:first-child{white-space:normal}
+.nm{width:100%;height:40px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font-weight:800;font-size:18px;background:#fff}
+.nm:focus{border-color:var(--pur);outline:0}
+.stp{display:inline-flex;align-items:center;gap:8px}
+.stp button{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:900;font-size:18px;line-height:1}
+.stp output{min-width:28px;text-align:center;font-weight:900;font-size:20px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.money{font:800 24px/1 'Playfair Display',Georgia,serif;color:var(--pur);white-space:nowrap}
+.del{width:34px;height:34px;border-radius:10px;border:0;background:transparent;font-weight:900;font-size:20px;color:var(--mut)}
+.del:hover{background:#F4EEFF;color:var(--red)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:18px}
+.day{min-height:116px;border-radius:14px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px}
+.day b{font:800 30px/1 'Playfair Display',Georgia,serif}
+.day span{font-size:16px;font-weight:800;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.day.free{border-style:dashed;background:transparent}
+.day.free span{color:var(--mut);font-weight:700}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:17px;font-weight:700}
+/* screenshot viewer */
+.shots{display:grid;grid-template-columns:400px minmax(0,1fr) 168px;gap:20px;height:452px;margin-top:12px}
+.sts{display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.st2{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:7px 12px}
+.st2:hover{border-color:var(--pur)}
+.st2 b{width:28px;height:28px;border-radius:50%;background:var(--lil);display:grid;place-items:center;font-size:15px;font-weight:900}
+.st2 h3{margin:2px 0 0;font-size:17px;line-height:1.25;font-weight:800}
+.st2 p{display:none;margin:4px 0 2px;font-size:15.5px;line-height:1.38;color:var(--mut)}
+.st2.on{border-color:var(--pur);background:#F7F2FF}
+.st2.on b{background:var(--pur);color:#fff}
+.st2.on p{display:block}
+.st2 p em{font-style:normal;font-weight:800;color:var(--navy)}
+.win{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#fff;border:2px solid var(--navy);border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--lil)}
+.wbar{display:flex;align-items:center;gap:6px;padding:7px 12px;background:#F4EEFF;border-bottom:1px solid var(--line)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#CDBDEB}
+.wurl{margin-left:8px;flex:1;background:#fff;border-radius:999px;padding:3px 12px;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wzoom{font-size:13px;font-weight:800;color:var(--pur);white-space:nowrap}
+.wbody{position:relative;cursor:zoom-in;border:0;padding:0;background:#fff;display:block;width:100%}
+.wbody img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}
+.wcap{font-size:13.5px;line-height:1.35;color:var(--mut);padding:6px 12px;border-top:1px solid #EFE8FA;min-height:30px}
+.mcol{display:flex;align-items:center;justify-content:center}
+#zoom{position:absolute;inset:0;z-index:10;background:#152547E8;display:grid;place-items:center;cursor:zoom-out;border:0;padding:0;width:100%}
+#zoom img{max-width:1180px;max-height:640px;object-fit:contain;background:#fff;border-radius:12px;box-shadow:0 20px 60px #0008}
+#zoom span{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:16px}
+/* misc */
 .verdict{font:800 34px/1.1 'Playfair Display',Georgia,serif;margin-top:16px}
-.step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 14px}
-.step:hover{border-color:var(--pur)}
-.step .n{width:40px;height:40px;border-radius:50%;background:var(--oli);display:grid;place-items:center;font-weight:900;font-size:19px}
-.step h3{margin:0;font-size:19px;font-weight:800}
-.step p{margin:2px 0 0;font-size:16px;line-height:1.35;color:var(--mut)}
-.step.on{border-color:var(--grn);background:#F0FBF4}
-.step.on .n{background:var(--grn);color:#fff;font-size:0}
-.step.on .n::after{content:"✓";font-size:22px}
-.step.on h3{text-decoration:line-through;color:var(--mut)}
 .fig3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .fig3 .big{font-size:52px}
 .qcard{margin-top:18px;background:#fff;border:2px solid var(--pur);border-radius:18px;padding:20px 24px}
@@ -119,7 +163,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
 .qb .b.no{border-color:var(--red);color:var(--red)}
 .fb{margin-top:14px;font-size:20px;font-weight:700;min-height:58px}
 .fb.y{color:#1E7F46}.fb.n{color:var(--red)}
-.chk{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:19px}
+.chk{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:18px}
 .chk i{width:28px;height:28px;border:2px solid var(--pur);border-radius:7px;flex:none;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff}
 .chk.on i{background:var(--grn);border-color:var(--grn)}
 .chk.on i::after{content:"✓"}
@@ -271,7 +315,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
   <div class="two" style="--pw:320px"><div class="lc">
    <div class="kick">Як це влаштовано</div>
    <h2>Claude забуває. Студія пам’ятає</h2>
-   <p class="lead">Після кожної сесії Claude забуває розмову. Тому пам’ять живе у файлах: папка teaching-studio у вашому GitHub. На початку роботи Claude її читає.</p>
+   <p class="lead">Після кожної сесії Claude забуває розмову. Тому пам’ять живе у файлах: папка teaching-studio на GitHub. На початку роботи Claude її читає.</p>
    <div class="route">
     <div class="card st"><span class="n">1</span><h3 style="margin-top:6px">Ви</h3><p>Фото сторінки, тема або слова + група, рівень, хвилини.</p></div>
     <div class="card st"><span class="n">2</span><h3 style="margin-top:6px">Claude Code</h3><p>Застосунок Claude, вкладка Code. Виконує команди студії.</p></div>
@@ -282,7 +326,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
   </div><div class="rc">
    <figure class="pol" style="--w:320px;--r:-2deg"><img src="img/neuralyzer.webp" alt="Агент у чорних окулярах тримає нейралайзер"><figcaption>Claude наприкінці кожної сесії</figcaption></figure>
   </div></div>
-  <aside class="nt">Ключова ідея: кожна вчителька має свою копію студії у своєму GitHub. Тому Claude знає саме її групи й побажання.</aside>
+  <aside class="nt">Ключова ідея: у кожної вчительки своя студія на GitHub. Тому Claude знає саме її групи й побажання — навіть у спільній підписці.</aside>
  </section>
 
  <!-- 9 -->
@@ -294,7 +338,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
     <div class="card"><h3>1. Надішліть</h3><p>Фото сторінки або тему + команду й деталі.</p></div>
     <div class="card"><h3>2. Claude робить</h3><p>Готує матеріал і дає посилання.</p></div>
     <div class="card"><h3>3. Перевірте</h3><p>Просіть виправити звичайними словами.</p></div>
-    <div class="card"><h3>4. Збережено</h3><p>Усе лежить у вашому GitHub.</p></div>
+    <div class="card"><h3>4. Збережено</h3><p>Усе лежить у вашій студії на GitHub.</p></div>
    </div>
    <p style="font-weight:800;margin:18px 0 8px">Приклади запитів — копіюйте й міняйте під себе:</p>
    <div class="g" style="gap:8px">
@@ -329,109 +373,207 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
  </section>
 
  <!-- 11 -->
- <section class="sl" aria-label="Одна підписка на всіх?" hidden>
-  <div class="two" style="--pw:360px"><div class="lc">
+ <section class="sl" aria-label="Одна підписка на трьох" hidden>
+  <div class="two" style="--pw:320px"><div class="lc">
    <div class="kick">Підписка</div>
-   <h2>А може, одна підписка на всіх?</h2>
-   <div class="row" style="margin-top:20px"><button class="b" data-vote="yes">Так, скинемося!</button><button class="b" data-vote="no">Ні, кожній свою</button></div>
-   <div id="vAns" hidden>
-    <div class="verdict" id="vVerdict"></div>
-    <div class="g c3" style="margin-top:14px">
-     <div class="card"><h3>Правила Anthropic</h3><p>Умови забороняють передавати свій логін іншим. Один акаунт — одна людина.</p></div>
-     <div class="card"><h3>Ліміт один на акаунт</h3><p>П’ятеро з одного акаунта вичерпають його дуже швидко, і всі чекатимуть до 5 годин.</p></div>
-     <div class="card"><h3>Рішення — план Team</h3><p>Школа платить одним рахунком, а в кожної свій вхід і свій ліміт.</p></div>
-    </div>
+   <h2>Одна підписка на трьох</h2>
+   <div class="g c2" style="margin-top:20px;gap:16px">
+    <div class="card hl"><h3>Спільна · ≈ $25 на місяць</h3><p>Для тих, у кого небагато учнів і матеріалів. Ділимо на трьох оплату й дні підготовки. Наприклад, у Галі зараз один учень — цілої підписки їй забагато.</p></div>
+    <div class="card"><h3>Своя</h3><p>Для тих, хто готує багато: свій ліміт, свої чати, ні з ким не ділити дні. Так у мене і в Поліни.</p></div>
    </div>
-   <p class="src">Джерела: anthropic.com/legal/consumer-terms · support.claude.com — перевірено 09.12.2026</p>
+   <div class="box gd" style="margin-top:16px"><b>Поліна може приєднатися до спільної будь-коли</b> — тоді просто перерахуємо частки й розклад.</div>
+   <div class="box wh" style="margin-top:10px">План — <b>Claude Pro</b>: у ньому є Claude Code і Claude у Chrome. Стане тісно на трьох — є Max: у 5 разів більше роботи.</div>
+   <p class="src">Pro — $20 на місяць без податків, Max — $100 (claude.com/pricing, 09.12.2026). У рахунку з податком сума більша.</p>
   </div><div class="rc">
-   <div class="memo" id="vMemo">Спершу голосуємо, потім мем</div>
-   <figure class="pol" id="vPol" style="--w:340px;--r:-2deg" hidden><img id="vImg" src="img/cringe-cat.webp" alt="Мем-реакція на відповідь"><figcaption id="vCap"></figcaption></figure>
+   <figure class="pol" style="--w:300px;--r:3deg"><img src="img/barbie-money.webp" alt="Лялька Барбі витирає сльозу купюрою 100 доларів"><figcaption>Коли рахунок ділиться на трьох</figcaption></figure>
   </div></div>
-  <aside class="nt">Це відповідь на «чому б не купити одну підписку на робочу пошту». Перша причина — правила: спільний акаунт порушує умови, його можуть заблокувати. Друга — практична: ліміт рахується на акаунт.</aside>
+  <aside class="nt">Чесно про правила: в умовах Anthropic написано, що акаунтом не можна ділитися з іншими людьми («You may not share your Account login information… You also may not make your Account available to anyone else»). Ризик — акаунт можуть обмежити. Матеріали при цьому не пропадуть: вони лежать у студіях на GitHub. Кому стане тісно — переходить на свою підписку.</aside>
  </section>
 
  <!-- 12 -->
- <section class="sl" aria-label="Тарифи" hidden>
-  <div class="two" style="--pw:300px"><div class="lc">
-   <div class="kick">Тарифи · ціни в USD без податків</div>
-   <h2>Які є плани</h2>
-   <table class="tb">
-    <thead><tr><th>План</th><th>Ціна на місяць</th><th>Скільки роботи</th><th>Кому</th></tr></thead>
-    <tbody>
-     <tr><td>Free</td><td>$0</td><td>мало, без Claude Code</td><td>не підходить</td></tr>
-     <tr><td>Pro</td><td>$20 (за рік: $17/міс.)</td><td>1× — базовий ліміт</td><td>1 вчителька</td></tr>
-     <tr><td>Max</td><td>$100</td><td>5× Pro</td><td>дуже багато роботи</td></tr>
-     <tr><td>Ultra</td><td>$200</td><td>10× Pro на тиждень*</td><td>для школи зайве</td></tr>
-     <tr class="hl"><td>Team · стандартне</td><td>$25 / особа (рік: $20)</td><td>1,25× Pro за сесію</td><td>кожна вчителька</td></tr>
-     <tr><td>Team · преміум</td><td>$125 / особа (рік: $100)</td><td>6,25× Pro за сесію</td><td>хто робить найбільше</td></tr>
-    </tbody>
+ <section class="sl" aria-label="Ділимо по-чесному" hidden>
+  <div class="two" style="--pw:290px"><div class="lc">
+   <div class="kick">Калькулятор</div>
+   <h2>Ділимо по-чесному</h2>
+   <div class="ctl">
+    <label for="inPrice">Підписка на місяць, $</label><input type="number" id="inPrice" min="1" max="500" step="1" value="25">
+    <span style="margin-left:10px">Ділимо:</span>
+    <span class="seg"><button data-split="eq" class="on">порівну</button><button data-split="les">за кількістю уроків</button></span>
+   </div>
+   <table class="tb split">
+    <thead><tr><th style="width:34%">Хто</th><th>Уроків на тиждень</th><th>Внесок</th><th>Днів підготовки</th><th style="width:40px"></th></tr></thead>
+    <tbody id="shRows"></tbody>
    </table>
-   <p class="src">Claude Code і Claude у Chrome є в усіх платних планах. *Ultra: для підтверджених акаунтів немає 5-годинного ліміту. Джерела: claude.com/pricing, support.claude.com — 09.12.2026; ціни можуть змінитися.</p>
+   <div class="row" style="margin-top:12px;justify-content:space-between">
+    <button class="b sm2" id="shAdd">+ Додати колегу</button>
+    <span style="font-size:18px">Разом: <b id="shTotal">$25</b> · <span id="shPart">ліміт у кожної ≈ третина Pro</span></span>
+   </div>
+   <p class="src">Імена й цифри — приклад. Заповнюємо разом на зустрічі. Дні рахуються з 6 робочих (Пн–Сб), неділя — запас.</p>
   </div><div class="rc">
-   <figure class="pol" style="--w:290px;--r:3deg"><img src="img/barbie-money.webp" alt="Лялька Барбі витирає сльозу купюрою 100 доларів"><figcaption>Плачу, але з вільними вечорами</figcaption></figure>
+   <figure class="pol" style="--w:270px;--r:-3deg"><img src="img/salt-bae.webp" alt="Кухар у сонцезахисних окулярах елегантно посипає сіллю"><figcaption>Ділю ліміт по-чесному</figcaption></figure>
   </div></div>
-  <aside class="nt">Для нас важливі два рядки: Pro — якщо вчителька купує сама собі, і Team — якщо купує школа. Стандартне місце в Team дає трохи більше, ніж Pro (1,25×). Преміум-місце можна дати тій, хто робить найбільше матеріалів.</aside>
+  <aside class="nt">Впишіть справжні імена й кількість уроків. «За кількістю уроків» — хто готує більше, той платить більше і має більше днів. Кнопка «+ Додати колегу» — якщо приєднується Поліна. Розклад на наступному слайді заповнюється сам.</aside>
  </section>
 
  <!-- 13 -->
- <section class="sl" aria-label="Моя порада: Team" hidden>
-  <div class="two" style="--pw:320px"><div class="lc">
-   <div class="kick">Моя порада</div>
-   <h2>Для Lingo — план Team</h2>
-   <div class="g c2" style="margin-top:18px;gap:16px">
-    <div class="card">
-     <h3>Як підключити</h3>
-     <p>1. Зайдіть на claude.ai з робочою поштою школи.</p>
-     <p>2. Оберіть план Team (claude.com/pricing), організація — «Lingo English School».</p>
-     <p>3. Купіть місця: по одному на кожну вчительку (від 2 до 150).</p>
-     <p>4. Запросіть кожну на її пошту — вона входить під своїм акаунтом.</p>
-    </div>
-    <div class="card" style="border:2px solid var(--pur)">
-     <div class="rng" style="margin-top:0"><div class="lb"><label for="inT">Скільки вчительок</label><output id="oT">5</output></div><input type="range" id="inT" min="2" max="15" step="1" value="5"></div>
-     <div class="big" style="margin-top:14px">$<span id="tM">125</span></div>
-     <p style="font-size:18px;color:var(--navy)">на місяць, або <b>$<span id="tY">100</span></b> на місяць при оплаті за рік</p>
-     <p>$25 за вчительку на місяць ($20 при оплаті за рік). Кому замало — преміум-місце або докупити ліміт (usage credits).</p>
-    </div>
+ <section class="sl" aria-label="Розклад підготовки" hidden>
+  <div class="two" style="--pw:280px"><div class="lc">
+   <div class="kick">Розклад</div>
+   <h2>Чий сьогодні Claude?</h2>
+   <p class="lead" style="font-size:19px;margin-top:8px">Клацніть день, щоб віддати його іншій колезі. Розподіл з калькулятора — кнопкою нижче.</p>
+   <div class="days" id="days"></div>
+   <div class="row" style="margin-top:12px;justify-content:space-between"><div class="legend" id="legend"></div><button class="b sm2" id="daysAuto">Розподілити автоматично</button></div>
+   <div class="g c3" style="margin-top:14px;gap:12px">
+    <div class="card" style="padding:10px 14px"><h3 style="font-size:17px">Свій день — свій ліміт</h3><p style="font-size:15.5px">Працюєте спокійно, ніхто не з’їсть ліміт.</p></div>
+    <div class="card" style="padding:10px 14px"><h3 style="font-size:17px">Велике — зранку</h3><p style="font-size:15.5px">5-годинний ліміт оновлюється: до вечора буде ще.</p></div>
+    <div class="card" style="padding:10px 14px"><h3 style="font-size:17px">Треба не в свій день?</h3><p style="font-size:15.5px">Напишіть у чат і поміняйтеся днями.</p></div>
    </div>
-   <p class="src">Назви кнопок у меню можуть трохи відрізнятися. Ціни — claude.com/pricing, 09.12.2026.</p>
   </div><div class="rc">
-   <figure class="pol" style="--w:310px;--r:-2deg"><img src="img/roll-safe.webp" alt="Чоловік хитро стукає пальцем по скроні"><figcaption>Одна оплата від школи, а акаунти в кожної свої</figcaption></figure>
+   <figure class="pol" style="--w:260px;--r:3deg"><img src="img/spongebob-notes.webp" alt="Губка Боб пише в блокноті, підпис «Так і запишемо»"><figcaption>Протокол педради</figcaption></figure>
   </div></div>
-  <aside class="nt">Адміністратор — та, хто купує план з робочої пошти. Кожна вчителька отримує запрошення на свою пошту і входить під своїм акаунтом: свої чати, свій ліміт.</aside>
+  <aside class="nt">Розклад можна сфотографувати або записати в загальний чат. Тижневий ліміт теж спільний, тож якщо хтось у свій день зробив щось дуже велике — попередьте інших.</aside>
  </section>
 
  <!-- 14 -->
+ <section class="sl" aria-label="Правила спільного акаунта" hidden>
+  <div class="two" style="--pw:320px"><div class="lc">
+   <div class="kick">Спільний акаунт</div>
+   <h2>Живемо в одному акаунті</h2>
+   <div class="g c2" style="margin-top:20px;gap:16px">
+    <div class="card"><h3>Вхід — через адміністраторку</h3><p>Вона особисто входить на кожному комп’ютері, один раз. Коди й паролі — ніколи в чат.</p></div>
+    <div class="card"><h3>Кожна — у своїй студії</h3><p>Студії лежать в організації школи на GitHub: teaching-studio-ім’я. Нова сесія → свій репозиторій.</p></div>
+    <div class="card"><h3>Чати бачать усі</h3><p>Історія в акаунті спільна. Про учнів — лише ім’я, вік, рівень.</p></div>
+    <div class="card"><h3>Налаштування не чіпаємо</h3><p>Свої побажання — командою /remember у своїй студії, а не в налаштуваннях акаунта.</p></div>
+   </div>
+  </div><div class="rc">
+   <figure class="pol" style="--w:300px;--r:-2deg"><img src="img/dog-side-eye.webp" alt="Собака косо дивиться вбік"><figcaption>Коли хтось сидить у Claude не у свій день</figcaption></figure>
+  </div></div>
+  <aside class="nt">Організацію школи на GitHub (безкоштовна) створює адміністраторка спільної підписки, запрошує туди колег і один раз дає Claude доступ до неї. Хто має свою підписку — працює у своєму GitHub, як і раніше.</aside>
+ </section>
+
+ <!-- 15 -->
  <section class="sl" aria-label="Налаштування" hidden>
   <div class="two" style="--pw:430px"><div class="lc" style="justify-content:center">
    <div class="kick">Налаштування</div>
    <h2 style="font-size:58px">Коли почули слово «GitHub»</h2>
-   <p class="lead" style="font-size:24px">Спокійно. П’ять кроків, 30–40 хвилин, один раз. Робимо разом, кожна зі своїм ноутбуком.</p>
+   <p class="lead" style="font-size:24px">Спокійно. Далі — усе, що треба скачати, зі скриншотами. 30–40 хвилин, один раз. Робимо разом, кожна зі своїм ноутбуком.</p>
   </div><div class="rc">
    <figure class="pol" style="--w:400px;--r:3deg"><img src="img/confused.webp" alt="Розгублений хлопець, навколо знаки питання"><figcaption>???</figcaption></figure>
   </div></div>
   <aside class="nt">Найкраще налаштовувати разом на зустрічі: кожна зі своїм ноутбуком, ви показуєте на екрані.</aside>
  </section>
 
- <!-- 15 -->
- <section class="sl" aria-label="П’ять кроків" hidden>
-  <div class="two" style="--pw:320px"><div class="lc">
-   <div class="row"><div class="kick">П’ять кроків</div><span class="sm" id="stCnt" style="font-weight:800">Готово: 0 з 5</span></div>
-   <h2 style="font-size:40px;margin-top:6px">Налаштовуємо разом</h2>
-   <div class="g" style="gap:8px;margin-top:12px" id="steps">
-    <button class="step"><span class="n">1</span><span><h3>Акаунт і застосунок · 5 хв</h3><p>Прийміть запрошення від школи, увійдіть на claude.ai, завантажте застосунок: claude.ai/download. Має бути вкладка Code.</p></span></button>
-    <button class="step"><span class="n">2</span><span><h3>Студія на GitHub · 10 хв</h3><p>Зареєструйтеся на github.com, встановіть GitHub Desktop, розпакуйте архів у «Документи» → Add local repository → Publish (приватний).</p></span></button>
-    <button class="step"><span class="n">3</span><span><h3>GitHub → Claude · 5 хв</h3><p>claude.ai/connect-github, потім Claude GitHub App з доступом лише до teaching-studio.</p></span></button>
-    <button class="step"><span class="n">4</span><span><h3>Перша сесія · 10 хв</h3><p>Code → нова сесія → репозиторій teaching-studio → хмарне середовище → вставте текст із ПРОМПТ-ПЕРШИЙ-ЗАПУСК.txt.</p></span></button>
-    <button class="step"><span class="n">5</span><span><h3>Claude у Chrome · 5 хв</h3><p>Розширення Claude від Anthropic, вхід тим самим акаунтом. У ReadyTo входите самі.</p></span></button>
+ <!-- 16 -->
+ <section class="sl" aria-label="Що скачати" hidden>
+  <div class="two" style="--pw:290px"><div class="lc">
+   <div class="kick">Список завантажень</div>
+   <h2>Що скачати і де взяти</h2>
+   <div class="g c3" style="margin-top:18px;gap:12px">
+    <div class="card"><h3>1. Google Chrome</h3><p>Браузер. Claude у Chrome працює лише в ньому, на комп’ютері.</p></div>
+    <div class="card"><h3>2. Застосунок Claude</h3><p>claude.com/download. Для Windows і Mac.</p></div>
+    <div class="card"><h3>3. Акаунт GitHub</h3><p>github.com. Безкоштовно, своя пошта.</p></div>
+    <div class="card"><h3>4. GitHub Desktop</h3><p>desktop.github.com. Програма, щоб не писати команд.</p></div>
+    <div class="card"><h3>5. Розширення Claude</h3><p>З Chrome Web Store, видавець claude.com.</p></div>
+    <div class="card"><h3>6. Архів студії</h3><p>Lingo-Teaching-Studio-Kit.zip — я надішлю в чат.</p></div>
    </div>
+   <p class="src">Усе безкоштовне. Платна лише підписка Claude — своя або спільна.</p>
   </div><div class="rc">
-   <div class="memo" id="stMemo">Відмітьте всі п’ять кроків — буде сюрприз</div>
-   <figure class="pol" id="stPol" style="--w:310px;--r:2deg" hidden><img src="img/barbie-flex.webp" alt="Лялька Барбі показує біцепс"><figcaption>Ви, коли все налаштували</figcaption></figure>
+   <figure class="pol" style="--w:270px;--r:2deg"><img src="img/cat-show.webp" alt="Кіт виглядає з дверей, підпис «показуй»"><figcaption>Ну, показуй, що качати</figcaption></figure>
   </div></div>
-  <aside class="nt">Клацайте крок, коли всі в залі його зробили. Якщо після розпакування вийшла папка в папці — перенесіть внутрішню teaching-studio на рівень вище. Репозиторій обов’язково приватний.</aside>
+  <aside class="nt">Попросіть заздалегідь встановити Chrome і завантажити архів студії — тоді на зустрічі вистачить 30 хвилин.</aside>
  </section>
 
- <!-- 16 -->
+ <!-- 17 -->
+ <section class="sl" aria-label="Крок 1: Claude на комп’ютер" data-shots="s1" hidden>
+  <div class="kick">Крок 1 з 4 · 5 хв</div>
+  <h2 style="font-size:40px;margin-top:8px">Claude на комп’ютер</h2>
+  <div class="shots">
+   <div class="sts">
+    <button class="st2" data-img="img/screens/s-claude-download.webp" data-url="claude.com/download" data-cap="Знімок: claude.com/download, 09.12.2026. На Mac кнопка — Download for macOS."><b>1</b><span><h3>Відкрийте claude.com/download</h3><p>Натисніть <em>Download for Windows</em>. На Mac буде <em>Download for macOS</em>.</p></span></button>
+    <button class="st2"><b>2</b><span><h3>Встановіть</h3><p>Відкрийте завантажений файл і дочекайтеся кінця встановлення. Нічого міняти не треба.</p></span></button>
+    <button class="st2"><b>3</b><span><h3>Увійдіть</h3><p>Своя підписка — своїм акаунтом. Спільна — вхід робить адміністраторка, особисто.</p></span></button>
+    <button class="st2"><b>4</b><span><h3>Знайдіть вкладку Code</h3><p>Саме в ній працює студія. Немає вкладки — оновіть застосунок.</p></span></button>
+   </div>
+   <div class="win"><div class="wbar"><i></i><i></i><i></i><span class="wurl"></span><span class="wzoom">клацніть, щоб збільшити</span></div><button class="wbody" aria-label="Збільшити знімок"><img alt=""></button><div class="wcap"></div></div>
+   <div class="mcol"><figure class="pol mini" style="--w:160px;--r:4deg"><img src="img/jim-thumbs.webp" alt="Джим Керрі показує великий палець"><figcaption>Next, Next, Install. Готово!</figcaption></figure></div>
+  </div>
+  <aside class="nt">Клацайте кроки по черзі — праворуч змінюється знімок. Клац по знімку — збільшити. Вкладку Code покажіть наживо на своєму екрані.</aside>
+ </section>
+
+ <!-- 18 -->
+ <section class="sl" aria-label="Крок 2: GitHub" data-shots="s2" hidden>
+  <div class="kick">Крок 2 з 4 · 10–15 хв</div>
+  <h2 style="font-size:40px;margin-top:8px">GitHub і GitHub Desktop</h2>
+  <div class="shots">
+   <div class="sts">
+    <button class="st2" data-img="img/screens/s-gh-signup.webp" data-url="github.com" data-cap="Знімок: github.com, 09.12.2026."><b>1</b><span><h3>Створіть акаунт GitHub</h3><p>github.com → впишіть пошту → <em>Sign up for GitHub</em>. Безкоштовно.</p></span></button>
+    <button class="st2" data-img="img/screens/s-gh-desktop.webp" data-url="desktop.github.com" data-cap="Знімок: desktop.github.com, 09.12.2026."><b>2</b><span><h3>Встановіть GitHub Desktop</h3><p><em>Download for Windows</em> → встановіть → увійдіть своїм акаунтом GitHub.</p></span></button>
+    <button class="st2" data-img="img/screens/s-gh-start.webp" data-url="GitHub Desktop" data-cap="Знімок з довідки GitHub Docs. Те саме: меню File → Add local repository (Ctrl+O)."><b>3</b><span><h3>Розпакуйте архів і додайте папку</h3><p>Архів студії — у «Документи». У GitHub Desktop: <em>Add an Existing Repository from your Hard Drive</em>.</p></span></button>
+    <button class="st2" data-img="img/screens/s-gh-choose.webp" data-url="GitHub Desktop" data-cap="Знімок з довідки GitHub Docs (вікно однакове на Windows і Mac)."><b>4</b><span><h3>Оберіть папку teaching-studio</h3><p><em>Choose…</em> → папка → <em>Add Repository</em>. Якщо спитає — натисніть <em>create a repository</em>.</p></span></button>
+    <button class="st2" data-img="img/screens/s-gh-publish.webp" data-url="GitHub Desktop" data-cap="Знімок з довідки GitHub Docs."><b>5</b><span><h3>Опублікуйте як приватний</h3><p><em>Publish repository</em> → галочка <em>Keep this code private</em>. Спільна підписка: Organization — організація школи, назва teaching-studio-ім’я.</p></span></button>
+   </div>
+   <div class="win"><div class="wbar"><i></i><i></i><i></i><span class="wurl"></span><span class="wzoom">клацніть, щоб збільшити</span></div><button class="wbody" aria-label="Збільшити знімок"><img alt=""></button><div class="wcap"></div></div>
+   <div class="mcol"><figure class="pol mini" style="--w:160px;--r:-3deg"><img src="img/dog-glasses.webp" alt="Пес у темних окулярах, підписи «бачу перешкоди» і «не бачу цілі»"><figcaption>GitHub з першого погляду</figcaption></figure></div>
+  </div>
+  <aside class="nt">Якщо після розпакування вийшла папка в папці — оберіть внутрішню teaching-studio. Репозиторій обов’язково приватний: там дані ваших груп.</aside>
+ </section>
+
+ <!-- 19 -->
+ <section class="sl" aria-label="Крок 3: GitHub і Claude" data-shots="s3" hidden>
+  <div class="kick">Крок 3 з 4 · 10 хв</div>
+  <h2 style="font-size:40px;margin-top:8px">GitHub → Claude і перша сесія</h2>
+  <div class="shots">
+   <div class="sts">
+    <button class="st2" data-img="img/screens/s-gh-app.webp" data-url="claude.ai/connect-github → github.com/apps/claude" data-cap="Знімок: github.com/apps/claude, 09.12.2026. Справжній застосунок — від anthropics."><b>1</b><span><h3>Підключіть GitHub</h3><p>Відкрийте <em>claude.ai/connect-github</em> і дозвольте доступ своїм GitHub.</p></span></button>
+    <button class="st2"><b>2</b><span><h3>Дайте доступ лише до студії</h3><p>Застосунок Claude у GitHub → <em>Only select repositories</em> → teaching-studio. Спільна підписка: адміністраторка робить це один раз — для організації школи.</p></span></button>
+    <button class="st2"><b>3</b><span><h3>Нова сесія</h3><p>Застосунок Claude → <em>Code</em> → нова сесія → ваш репозиторій → хмарне середовище.</p></span></button>
+    <button class="st2"><b>4</b><span><h3>Перше повідомлення</h3><p>Вставте текст із файлу <em>ПРОМПТ-ПЕРШИЙ-ЗАПУСК.txt</em>. Claude розпитає про ваші групи й запам’ятає.</p></span></button>
+   </div>
+   <div class="win"><div class="wbar"><i></i><i></i><i></i><span class="wurl"></span><span class="wzoom">клацніть, щоб збільшити</span></div><button class="wbody" aria-label="Збільшити знімок"><img alt=""></button><div class="wcap"></div></div>
+   <div class="mcol"><figure class="pol mini" style="--w:160px;--r:3deg"><img src="img/puss-eyes.webp" alt="Кіт у чоботях дивиться великими очима"><figcaption>Claude чекає на вашу студію</figcaption></figure></div>
+  </div>
+  <aside class="nt">Вкладку Code і першу сесію покажіть наживо на своєму екрані: у кожної вона виглядає однаково. Перша сесія — це знайомство: групи, рівні, побажання.</aside>
+ </section>
+
+ <!-- 20 -->
+ <section class="sl" aria-label="Крок 4: Claude у Chrome" data-shots="s4" hidden>
+  <div class="kick">Крок 4 з 4 · 5 хв</div>
+  <h2 style="font-size:40px;margin-top:8px">Claude у Chrome</h2>
+  <div class="shots">
+   <div class="sts">
+    <button class="st2" data-img="img/screens/s-chrome-page.webp" data-url="claude.com/chrome" data-cap="Знімок: claude.com/chrome, 09.12.2026. Працює в усіх платних планах."><b>1</b><span><h3>Відкрийте claude.com/chrome</h3><p>Саме в Google Chrome на комп’ютері → <em>Add to Chrome</em>. Інші браузери й телефон не підтримуються.</p></span></button>
+    <button class="st2" data-img="img/screens/s-cws-search-full.webp" data-url="chromewebstore.google.com" data-cap="Знімок: Chrome Web Store, пошук «Claude», 09.12.2026. Справжнє — перше, видавець claude.com."><b>2</b><span><h3>Або через Chrome Web Store</h3><p>Пошук «Claude». Обирайте видавця <em>claude.com</em> з галочкою — схожих розширень там багато.</p></span></button>
+    <button class="st2" data-img="img/screens/s-cws-item.webp" data-url="chromewebstore.google.com/detail/claude" data-cap="Знімок зроблено не в Chrome, тому кнопка сіра. У вашому Chrome вона синя."><b>3</b><span><h3>Add to Chrome → Add extension</h3><p>Перевірте: Claude, claude.com, понад 27 млн користувачів.</p></span></button>
+    <button class="st2"><b>4</b><span><h3>Закріпіть значок</h3><p>Значок пазла праворуч від адреси → шпилька біля Claude. Тепер він завжди на панелі.</p></span></button>
+    <button class="st2"><b>5</b><span><h3>Увійдіть</h3><p>Тим самим акаунтом Claude: своя підписка — свій, спільна — спільний.</p></span></button>
+    <button class="st2" data-img="img/screens/s-connectors.webp" data-url="Claude · Settings → Connectors" data-cap="Знімок з довідки Claude (support.claude.com, «Get started with Claude in Chrome»)."><b>6</b><span><h3>За бажанням: зв’язок із застосунком</h3><p>Claude → <em>Settings</em> → <em>Connectors</em> → Claude in Chrome → увімкнути.</p></span></button>
+   </div>
+   <div class="win"><div class="wbar"><i></i><i></i><i></i><span class="wurl"></span><span class="wzoom">клацніть, щоб збільшити</span></div><button class="wbody" aria-label="Збільшити знімок"><img alt=""></button><div class="wcap"></div></div>
+   <div class="mcol"><figure class="pol mini" style="--w:160px;--r:-3deg"><img src="img/umbrella-confused.webp" alt="Жінка з парасолькою, навколо знаки питання"><figcaption>Коли в магазині п’ять «Claude»</figcaption></figure></div>
+  </div>
+  <aside class="nt">Наголосіть на кроці 2: у магазині є розширення-двійники зі схожими назвами. Справжнє — від claude.com.</aside>
+ </section>
+
+ <!-- 21 -->
+ <section class="sl" aria-label="Claude прямо на сторінці" data-shots="s5" hidden>
+  <div class="kick">Магія</div>
+  <h2 style="font-size:40px;margin-top:8px">Як Claude робить завдання прямо на сторінці</h2>
+  <div class="shots">
+   <div class="sts">
+    <button class="st2"><b>1</b><span><h3>Увійдіть у ReadyTo самі</h3><p>Відкрийте урок, у який треба внести вправи. Пароль Claude не потрібен.</p></span></button>
+    <button class="st2"><b>2</b><span><h3>Відкрийте панель Claude</h3><p>Клацніть значок Claude на панелі Chrome — збоку від сторінки відкриється чат.</p></span></button>
+    <button class="st2"><b>3</b><span><h3>Напишіть завдання</h3><p>«Внеси в цей урок вправи з тексту нижче» — і вставте текст, який підготувала студія.</p></span></button>
+    <button class="st2" data-img="img/screens/s-allow.webp" data-url="Claude у Chrome · дозвіл" data-cap="Знімок з довідки Claude («Claude in Chrome permissions guide»)."><b>4</b><span><h3>Дозвольте сайт</h3><p><em>Allow this action</em> — один раз, <em>Always allow actions on this site</em> — для ReadyTo назавжди.</p></span></button>
+    <button class="st2" data-img="img/screens/s-plan.webp" data-url="Claude у Chrome · план" data-cap="Знімок з довідки Claude. Приклад плану з іншим сайтом — у вас буде readyto.net."><b>5</b><span><h3>Або схваліть план</h3><p>У режимі з планом Claude покаже сайти й кроки → <em>Approve plan</em>.</p></span></button>
+    <button class="st2"><b>6</b><span><h3>Дивіться й перевіряйте</h3><p>Claude сам клікає й заповнює, зупинити можна будь-коли. Наприкінці — перегляньте урок.</p></span></button>
+   </div>
+   <div class="win"><div class="wbar"><i></i><i></i><i></i><span class="wurl"></span><span class="wzoom">клацніть, щоб збільшити</span></div><button class="wbody" aria-label="Збільшити знімок"><img alt=""></button><div class="wcap"></div></div>
+   <div class="mcol"><figure class="pol mini" style="--w:160px;--r:3deg"><img src="img/rdj-relief.webp" alt="Чоловік з полегшенням тримає руку на серці"><figcaption>Коли Claude сам заповнив урок у ReadyTo</figcaption></figure></div>
+  </div>
+  <aside class="nt">Claude не купує, не створює акаунтів і не проходить капчі без вас — це видно й на знімку дозволу. Якщо щось пішло не так — зупиніть і перевірте урок вручну.</aside>
+ </section>
+
+ <!-- 22 -->
  <section class="sl olive-s" data-olive aria-label="Ліміти за часом" hidden>
   <div class="two" style="--pw:300px"><div class="lc">
    <div class="kick">Серйозна частина</div>
@@ -439,17 +581,17 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
    <div class="fig3">
     <div class="card"><div class="big">5 год</div><h3 style="margin-top:8px">Сесійний ліміт</h3><p>Обсяг роботи на п’ять годин. Потім він оновлюється.</p></div>
     <div class="card"><div class="big">7 днів</div><h3 style="margin-top:8px">Тижневий ліміт</h3><p>Загальний обсяг на тиждень, оновлюється раз на тиждень.</p></div>
-    <div class="card"><div class="big">1</div><h3 style="margin-top:8px">Спільний рахунок</h3><p>Чат, Claude Code і Claude у Chrome витрачають один ліміт акаунта.</p></div>
+    <div class="card"><div class="big">1</div><h3 style="margin-top:8px">Один на акаунт</h3><p>Чат, Claude Code і Claude у Chrome витрачають один ліміт. У спільній підписці — один на трьох.</p></div>
    </div>
    <div class="box wh" style="margin-top:16px"><b>Ліміт закінчився?</b> Claude допише поточний крок. Далі: зачекати оновлення, докупити ліміт (usage credits) або перейти на більший план. Скільки лишилося — команда /status у Claude Code.</div>
    <p class="src">Джерело: support.claude.com, «Use Claude Code with your Pro, Max, or Ultra plan» (30.10.2026).</p>
   </div><div class="rc">
    <figure class="pol" style="--w:300px;--r:-3deg"><img src="img/kitten-serious.webp" alt="Серйозне кошеня, підпис «хіханьки хаханьки закінчились»"><figcaption>Ок, тепер серйозно</figcaption></figure>
   </div></div>
-  <aside class="nt">Точну кількість презентацій на ліміт назвати не можна: велика інтерактивна презентація витрачає значно більше, ніж короткий список слів для Quizlet. Радьте перші тижні стежити за /status.</aside>
+  <aside class="nt">Точну кількість презентацій на ліміт назвати не можна: велика інтерактивна презентація витрачає значно більше, ніж короткий список слів для Quizlet. Радьте перші тижні стежити за /status — особливо в спільній підписці.</aside>
  </section>
 
- <!-- 17 -->
+ <!-- 23 -->
  <section class="sl olive-s" data-olive aria-label="Ліміти за розміром" hidden>
   <div class="two" style="--pw:300px"><div class="lc">
    <div class="kick">Ліміти за розміром</div>
@@ -473,7 +615,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
   <aside class="nt">Практичне правило: надсилайте фото або скриншоти лише тих сторінок, з якими працюєте. Весь підручник у PDF — це повільно, а картинки після сотої сторінки Claude не бачить.</aside>
  </section>
 
- <!-- 18 -->
+ <!-- 24 -->
  <section class="sl olive-s" data-olive aria-label="Шість звичок" hidden>
   <div class="two" style="--pw:310px"><div class="lc">
    <div class="kick">Щоб вистачало ліміту</div>
@@ -483,7 +625,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
     <div class="card"><h3>Лише потрібні сторінки</h3><p>Фото чи скриншот уроку, а не весь підручник.</p></div>
     <div class="card"><h3>Усе в першому повідомленні</h3><p>Група, вік, рівень, хвилини, що вже пройшли.</p></div>
     <div class="card"><h3>Команди студії</h3><p>/lesson, /slides, /readyto-lesson знають наш формат.</p></div>
-    <div class="card"><h3>Розподіляйте роботу</h3><p>Частину вранці, частину ввечері: 5-годинний ліміт оновлюється.</p></div>
+    <div class="card"><h3>Працюйте у свій день</h3><p>Велике — зранку: 5-годинний ліміт до вечора оновиться.</p></div>
     <div class="card"><h3>Діліться готовим</h3><p>Беріть матеріали колег і адаптуйте командою /adapt.</p></div>
    </div>
   </div><div class="rc">
@@ -492,13 +634,13 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
   <aside class="nt">Найбільше ліміту з’їдають довгі сесії з десятками правок і великі файли. Якщо правок багато — краще одним повідомленням перелічити всі зміни.</aside>
  </section>
 
- <!-- 19 -->
+ <!-- 25 -->
  <section class="sl" aria-label="Безпека" hidden>
   <div class="two" style="--pw:340px"><div class="lc">
    <div class="kick">Безпека</div>
    <h2>Чотири правила для всіх</h2>
    <div class="g c2" style="margin-top:20px;gap:16px">
-    <div class="card"><h3>Паролі — ніколи</h3><p>Ні в чат, ні у файли. У ReadyTo, Wordwall і Google входите самі.</p></div>
+    <div class="card"><h3>Паролі й коди — ніколи</h3><p>Ні в чат, ні у файли — і коди входу в спільний акаунт теж. У ReadyTo, Wordwall і Google входите самі.</p></div>
     <div class="card"><h3>Дані учнів — мінімум</h3><p>Ім’я, вік, рівень. Без прізвищ, телефонів, адрес і фото дітей.</p></div>
     <div class="card"><h3>Перевіряйте перед уроком</h3><p>Відповіді, англійську й посилання. Відповідальність за урок — наша.</p></div>
     <div class="card"><h3>Діліться свідомо</h3><p>Нова сторінка-презентація приватна, доки ви не поділитеся нею через Share.</p></div>
@@ -509,13 +651,13 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
   <aside class="nt">Студія вже налаштована так, що Claude ніколи не просить паролів. Якщо колись попросить — це помилка, не вводьте.</aside>
  </section>
 
- <!-- 20 -->
+ <!-- 26 -->
  <section class="sl" aria-label="Правда чи міф" hidden>
   <div class="two" style="--pw:340px"><div class="lc">
    <div class="row"><div class="kick">Міні-вікторина</div><span class="sm" style="font-weight:800" id="qScore">Правильно: 0</span></div>
    <h2>Правда чи міф?</h2>
    <div class="qcard">
-    <div class="sm" id="qNum">Твердження 1 з 6</div>
+    <div class="sm" id="qNum">Твердження 1 з 7</div>
     <div class="qs" id="qText"></div>
     <div class="row qb"><button class="b" data-ans="t">Правда</button><button class="b" data-ans="f">Міф</button><button class="b go" id="qNext" style="margin-left:auto" hidden>Наступне ›</button></div>
     <div class="fb" id="qFb"></div>
@@ -526,27 +668,28 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
   <aside class="nt">Читайте твердження вголос, зал голосує руками, потім клацайте відповідь. Кнопка «Наступне» з’являється після відповіді.</aside>
  </section>
 
- <!-- 21 -->
+ <!-- 27 -->
  <section class="sl" aria-label="Чекліст" hidden>
-  <div class="two" style="--pw:330px"><div class="lc">
-   <div class="kick">Чекліст</div>
-   <h2>Усе готово, якщо…</h2>
-   <div class="g" style="gap:8px;margin-top:16px" id="chk">
-    <button class="chk"><i></i>Ви прийняли запрошення в Team, а в застосунку Claude є вкладка Code.</button>
-    <button class="chk"><i></i>Студія teaching-studio лежить у вашому приватному GitHub.</button>
-    <button class="chk"><i></i>GitHub підключено до Claude.</button>
-    <button class="chk"><i></i>Перша сесія пройшла, і Claude знає ваші групи.</button>
-    <button class="chk"><i></i>Claude у Chrome встановлено, ReadyTo відкривається.</button>
+  <div class="two" style="--pw:320px"><div class="lc">
+   <div class="row"><div class="kick">Чекліст</div><span class="sm" id="chkCnt" style="font-weight:800">Готово: 0 з 6</span></div>
+   <h2 style="font-size:40px;margin-top:6px">Усе готово, якщо…</h2>
+   <div class="g" style="gap:7px;margin-top:12px" id="chk">
+    <button class="chk"><i></i>Claude встановлено, вхід є, у застосунку видно вкладку Code.</button>
+    <button class="chk"><i></i>Є акаунт GitHub і встановлено GitHub Desktop.</button>
+    <button class="chk"><i></i>Студія опублікована як приватна (спільна підписка — в організації школи).</button>
+    <button class="chk"><i></i>GitHub підключено до Claude, перша сесія пройшла.</button>
+    <button class="chk"><i></i>Claude у Chrome встановлено й закріплено, ReadyTo відкривається.</button>
+    <button class="chk"><i></i>Спільна підписка: я знаю свої дні в розкладі.</button>
    </div>
-   <div class="box wh" style="margin-top:12px"><b>Не виходить?</b> Напишіть Claude у студії «щось не працює: …» і вставте текст помилки. Або напишіть мені — розберемося разом.</div>
-   <div class="box gd" style="margin-top:10px"><b>Завдання на завтра:</b> зробіть один матеріал до свого уроку і покажіть у загальному чаті.</div>
+   <div class="box wh" style="margin-top:10px;font-size:17px"><b>Не виходить?</b> Напишіть Claude у студії «щось не працює: …» і вставте текст помилки. Або напишіть мені.</div>
+   <div class="box gd" style="margin-top:8px;font-size:17px"><b>Завдання на завтра:</b> зробіть один матеріал до свого уроку і покажіть у загальному чаті.</div>
   </div><div class="rc">
-   <figure class="pol" style="--w:320px;--r:2deg"><img src="img/cats-thumbs.webp" alt="Два коти показують великі пальці, підпис «Просто во»"><figcaption>Коли всі п’ять галочок стоять</figcaption></figure>
+   <figure class="pol" style="--w:300px;--r:2deg"><img id="chkImg" src="img/cats-thumbs.webp" alt="Два коти показують великі пальці, підпис «Просто во»"><figcaption id="chkCap">Ставте галочки — буде сюрприз</figcaption></figure>
   </div></div>
-  <aside class="nt">Попросіть кожну пройти чекліст до кінця зустрічі.</aside>
+  <aside class="nt">Попросіть кожну пройти чекліст до кінця зустрічі. Коли всі шість галочок стоять — з’являється сюрприз.</aside>
  </section>
 
- <!-- 22 -->
+ <!-- 28 -->
  <section class="sl" aria-label="Дякую" data-end hidden>
   <div class="two" style="--pw:560px"><div class="lc" style="justify-content:center">
    <div class="kick">Фінал</div>
@@ -557,18 +700,20 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pur);margin:6px 0 0}
    <figure class="pol" style="--w:230px;--r:-7deg;position:absolute;left:0;top:30px"><img src="img/bean-camera.webp" alt="Містер Бін з фотоапаратом"><figcaption>До</figcaption></figure>
    <figure class="pol" style="--w:360px;--r:4deg;position:absolute;right:0;top:110px"><img src="img/barbie-ten.webp" alt="Ляльки Барбі піднімають таблички з оцінкою 10"><figcaption>Після. Десять із десяти</figcaption></figure>
   </div></div>
-  <aside class="nt">Запитання. Нагадайте про завдання на завтра і про те, що всі матеріали лежать у папці «Lingo команда».</aside>
+  <aside class="nt">Запитання. Нагадайте про завдання на завтра, про розклад спільної підписки і про те, що всі матеріали лежать у папці «Lingo команда».</aside>
  </section>
 
  <div id="notes" hidden></div>
+ <button id="zoom" hidden aria-label="Закрити збільшений знімок"><img alt=""><span>Клацніть будь-де або Esc, щоб закрити</span></button>
  <div id="flash"></div>
  <div class="ft"><button class="nb" id="prev">‹ Назад</button><button class="nb" id="fs" title="На весь екран (F)">⛶ На весь екран</button><button class="nb" id="tip" title="Нотатки ведучої (N)">Нотатки</button><div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt"></span><button class="nb go" id="next">Далі ›</button></div>
 </div></div>
 <script>
 {
-const KEY = 'lingo-team-claude-memes-v1';
+const KEY = 'lingo-team-claude-memes-v2';
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const stage = $('#stage'), S = $$('.sl');
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const EX = [
  ['Інтерактивна презентація', '/slides Go Getter 4, Unit 1.8 — повторення на 15 хв, 2 команди', 'сторінку-презентацію в кольорах Lingo: бали команд, кнопки відповідей, картки слів, підказки для вчителя, повний екран.'],
  ['Урок у ReadyTo', 'фото сторінки + /readyto-lesson Prepare 5, Unit 8 — 30 хв практики', 'готовий текст для «Імпорт зі списку», перевірений валідатором. Claude у Chrome може сам внести вправи в ReadyTo.'],
@@ -579,15 +724,19 @@ const EX = [
 ];
 const Q = [
  ['Claude сам пам’ятає всі наші розмови.', false, 'Міф. Після сесії він забуває розмову. Пам’ять — це файли студії, які він читає на початку роботи.'],
- ['Можна купити одну підписку і працювати з неї всією школою.', false, 'Міф. Один акаунт — одна людина, і ліміт у нього один. Для команди — план Team.'],
+ ['У спільній підписці в кожної свій окремий ліміт.', false, 'Міф. Ліміт один на весь акаунт — тому ми й ділимо дні підготовки.'],
  ['Щоб почати, досить сфотографувати сторінку підручника.', true, 'Правда. Фото + команда + група й рівень — і можна працювати.'],
+ ['Розширення Claude працює в будь-якому браузері й на телефоні.', false, 'Міф. Лише Google Chrome на комп’ютері.'],
  ['Пароль від ReadyTo треба написати Claude в чат.', false, 'Міф. Ніколи. У ReadyTo ви входите самі, а Claude працює у вашому браузері.'],
  ['Claude у Chrome може сам внести вправи в ReadyTo.', true, 'Правда. А готовий урок ми все одно перевіряємо.'],
  ['Готовий матеріал можна давати учням без перевірки.', false, 'Міф. Перевіряємо відповіді, англійську й посилання. Відповідальність за урок — наша.']
 ];
 const POLL = { harold: 'Чоловік усміхається через силу з чашкою в руці', 'curtain-cat': 'Кошеня висить на шторі, підпис «та нічьо тримаюся»', anger: 'Червоний персонаж Гнів з вогнем на голові' };
 const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-let st = { i: 0, L: 15, P: 40, C: 15, T: 5, mode: 'more', bingo: [], steps: [], chk: [], poll: 'curtain-cat', vote: '', ex: 0, q: 0, qs: 0, qa: null, notes: false };
+const COL = [['#7C5AA1', '#fff'], ['#EDC35F', '#152547'], ['#C4CBA7', '#152547'], ['#F4A7B9', '#152547']];
+const DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+let st = { i: 0, L: 15, P: 40, C: 15, mode: 'more', bingo: [], chk: [], poll: 'curtain-cat', ex: 0, q: 0, qs: 0, qa: null, notes: false, snap: 0,
+  price: 25, split: 'eq', rows: [{ n: 'Галя', l: 2 }, { n: 'Колега 2', l: 6 }, { n: 'Колега 3', l: 6 }], days: null, shots: {} };
 
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 function toast(t) { $$('.toast', stage).forEach(x => x.remove()); const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; stage.appendChild(el); setTimeout(() => el.remove(), 1800); }
@@ -598,10 +747,12 @@ function burst(x, y, n = 30) {
     c.style.setProperty('--dx', (Math.random() * 560 - 280) + 'px'); c.style.setProperty('--dy', (Math.random() * 380 - 120) + 'px'); stage.appendChild(c); setTimeout(() => c.remove(), 1300); }
 }
 const fmt = h => h < 10 ? String(Math.round(h * 10) / 10).replace('.', ',') : String(Math.round(h));
+const usd = v => '$' + (Math.round(v * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '');
+const dni = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'день' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'дні' : 'днів');
 
 function go(n) {
   n = Math.max(0, Math.min(S.length - 1, n)); st.i = n;
-  $$('.toast', stage).forEach(x => x.remove());
+  $$('.toast', stage).forEach(x => x.remove()); $('#zoom').hidden = true;
   S.forEach((s, k) => s.hidden = k !== n);
   stage.classList.toggle('olive', S[n].hasAttribute('data-olive'));
   $('#cnt').textContent = (n + 1) + ' / ' + S.length;
@@ -612,14 +763,13 @@ function go(n) {
   save();
 }
 function calc() {
-  const { L, P, C, T } = st;
-  $('#inL').value = L; $('#inP').value = P; $('#inC').value = C; $('#inT').value = T;
-  $('#oL').textContent = L; $('#oP').textContent = P + ' хв'; $('#oC').textContent = C + ' хв'; $('#oT').textContent = T;
+  const { L, P, C } = st;
+  $('#inL').value = L; $('#inP').value = P; $('#inC').value = C;
+  $('#oL').textContent = L; $('#oP').textContent = P + ' хв'; $('#oC').textContent = C + ' хв';
   const wk = L * P / 60; $('#rWeek').textContent = fmt(wk); $('#rMonth').textContent = fmt(wk * 4); $('#rSeries').textContent = Math.round(wk * 4 * 60 / 45);
   $('#bP').textContent = P; $('#bL').textContent = L;
   const sv = Math.max(0, L * (P - C)); $('#bWeek').textContent = fmt(sv / 60); $('#bMonth').textContent = fmt(sv * 4 / 60); $('#bRestH').textContent = fmt(sv * 4 / 60);
   $('#bExtra').textContent = Math.floor(sv / (60 + C));
-  $('#tM').textContent = 25 * T; $('#tY').textContent = 20 * T;
   save();
 }
 function mode() {
@@ -642,27 +792,72 @@ function tiles() {
   $('#tiles').innerHTML = EX.map((e, k) => `<button class="tile${k === st.ex ? ' on' : ''}" data-ex="${k}">${e[0]}</button>`).join('');
   $('#exYou').textContent = '«' + EX[st.ex][1] + '»'; $('#exGet').textContent = EX[st.ex][2];
 }
-function vote() {
-  if (!st.vote) return; const yes = st.vote === 'yes';
-  $$('[data-vote]').forEach(b => b.classList.toggle('on', b.dataset.vote === st.vote));
-  $('#vAns').hidden = false; $('#vMemo').hidden = true; $('#vPol').hidden = false;
-  $('#vVerdict').textContent = yes ? 'Ой, ні. Ось чому:' : 'Саме так! Ось чому:';
-  $('#vImg').src = yes ? 'img/cringe-cat.webp' : 'img/leo-clap.webp';
-  $('#vImg').alt = yes ? 'Сірий кіт, підпис «Не побоюся цього слова: крінж»' : 'Чоловік у костюмі аплодує';
-  $('#vCap').textContent = yes ? 'Ідея спільного акаунта' : 'Правильна відповідь!';
+
+/* shared subscription */
+function weights() { return st.rows.map(r => st.split === 'eq' ? 1 : Math.max(0, r.l)); }
+function autoDays() {
+  const w = weights(), n = st.rows.length, tot = w.reduce((a, b) => a + b, 0) || n;
+  const raw = w.map(x => (tot ? x : 1) / (tot || n) * 6);
+  let cnt = raw.map(x => Math.max(1, Math.floor(x)));
+  while (cnt.reduce((a, b) => a + b, 0) > 6) { const k = cnt.indexOf(Math.max(...cnt)); cnt[k]--; }
+  while (cnt.reduce((a, b) => a + b, 0) < 6) { let best = 0, bv = -1e9; raw.forEach((x, k) => { const v = x - cnt[k]; if (v > bv) { bv = v; best = k; } }); cnt[best]++; }
+  const left = cnt.slice(), out = [];
+  while (out.length < 6) { for (let k = 0; k < n && out.length < 6; k++) if (left[k] > 0) { out.push(k); left[k]--; } }
+  st.days = out.concat([-1]);
 }
-function steps() {
-  $$('.step').forEach((s, k) => s.classList.toggle('on', st.steps.includes(k)));
-  const n = st.steps.length; $('#stCnt').textContent = 'Готово: ' + n + ' з 5';
-  $('#stMemo').hidden = n === 5; $('#stPol').hidden = n !== 5;
+function shareRows() {
+  $('#shRows').innerHTML = st.rows.map((r, k) => `<tr data-r="${k}"><td><div style="display:flex;align-items:center"><span class="dot" style="background:${COL[k][0]};flex:none"></span><input class="nm" data-nm="${k}" maxlength="18" value="${esc(r.n)}" aria-label="Ім’я"></div></td>` +
+    `<td><span class="stp"><button data-les="-1" aria-label="Менше">−</button><output data-lo="${k}">${r.l}</output><button data-les="1" aria-label="Більше">+</button></span></td>` +
+    `<td><span class="money" data-mo="${k}"></span></td><td><b data-dn="${k}"></b></td>` +
+    `<td>${st.rows.length > 2 ? `<button class="del" data-del="${k}" aria-label="Прибрати">×</button>` : ''}</td></tr>`).join('');
+  $('#shAdd').hidden = st.rows.length >= 4;
 }
-function checks() { $$('.chk').forEach((c, k) => c.classList.toggle('on', st.chk.includes(k))); }
+function share() {
+  const w = weights(), tot = w.reduce((a, b) => a + b, 0), n = st.rows.length, price = Math.max(0, +st.price || 0);
+  if (!st.days || st.days.length !== 7 || st.days.some(d => d >= n)) autoDays();
+  $('#inPrice').value = st.price;
+  $$('[data-split]').forEach(b => b.classList.toggle('on', b.dataset.split === st.split));
+  st.rows.forEach((r, k) => {
+    const part = tot ? w[k] / tot : 1 / n;
+    const mo = $(`[data-mo="${k}"]`); if (mo) mo.textContent = usd(price * part);
+    const lo = $(`[data-lo="${k}"]`); if (lo) lo.textContent = r.l;
+    const dn = $(`[data-dn="${k}"]`); if (dn) dn.textContent = dni(st.days.filter(d => d === k).length);
+  });
+  $('#shTotal').textContent = usd(price);
+  $('#shPart').textContent = st.split === 'les' ? 'ліміт ділимо так само, як дні' : 'ліміт у кожної ≈ ' + (n === 2 ? 'половина' : n === 3 ? 'третина' : 'чверть') + ' Pro';
+  $('#days').innerHTML = st.days.map((d, k) => d < 0
+    ? `<button class="day free" data-day="${k}"><b>${DAYS[k]}</b><span>запас</span></button>`
+    : `<button class="day" data-day="${k}" style="background:${COL[d][0]};border-color:${COL[d][0]};color:${COL[d][1]}"><b>${DAYS[k]}</b><span>${esc(st.rows[d].n || '—')}</span></button>`).join('');
+  $('#legend').innerHTML = st.rows.map((r, k) => `<span><span class="dot" style="background:${COL[k][0]}"></span>${esc(r.n || '—')}: ${dni(st.days.filter(d => d === k).length)}</span>`).join('');
+  save();
+}
+
+/* screenshot viewers */
+function shots(sec) {
+  const id = sec.dataset.shots, steps = $$('.st2', sec);
+  let a = st.shots[id] || 0; if (a >= steps.length) a = 0;
+  steps.forEach((s, k) => s.classList.toggle('on', k === a));
+  let src = null; for (let k = a; k >= 0 && !src; k--) if (steps[k].dataset.img) src = steps[k];
+  if (!src) src = steps.find(s => s.dataset.img);
+  if (!src) return;
+  const img = $('.wbody img', sec);
+  if (img.getAttribute('src') !== src.dataset.img) img.src = src.dataset.img;
+  img.alt = 'Скриншот: ' + $('h3', src).textContent;
+  $('.wurl', sec).textContent = src.dataset.url || ''; $('.wcap', sec).textContent = src.dataset.cap || '';
+}
+function checks() {
+  $$('.chk').forEach((c, k) => c.classList.toggle('on', st.chk.includes(k)));
+  const n = st.chk.length, all = n === 6; $('#chkCnt').textContent = 'Готово: ' + n + ' з 6';
+  $('#chkImg').src = all ? 'img/barbie-flex.webp' : 'img/cats-thumbs.webp';
+  $('#chkImg').alt = all ? 'Лялька Барбі показує біцепс' : 'Два коти показують великі пальці, підпис «Просто во»';
+  $('#chkCap').textContent = all ? 'Ви, коли все налаштували' : 'Ставте галочки — буде сюрприз';
+}
 function quiz() {
   const done = st.q >= Q.length;
   $('#qScore').textContent = 'Правильно: ' + st.qs;
   $$('[data-ans]').forEach(b => { b.classList.remove('ok', 'no'); b.hidden = done; });
   if (done) { $('#qNum').textContent = 'Готово!'; $('#qText').textContent = 'Результат: ' + st.qs + ' з ' + Q.length + '.';
-    $('#qFb').className = 'fb y'; $('#qFb').textContent = st.qs >= 5 ? 'Ви готові до роботи з Claude!' : 'Непогано! Ще раз гляньте слайди про пам’ять і безпеку.';
+    $('#qFb').className = 'fb y'; $('#qFb').textContent = st.qs >= 6 ? 'Ви готові до роботи з Claude!' : 'Непогано! Ще раз гляньте слайди про ліміти й безпеку.';
     $('#qNext').hidden = false; $('#qNext').textContent = 'Ще раз'; return; }
   const [s, a, w] = Q[st.q];
   $('#qNum').textContent = 'Твердження ' + (st.q + 1) + ' з ' + Q.length; $('#qText').textContent = s;
@@ -672,7 +867,7 @@ function quiz() {
   $(`[data-ans="${st.qa}"]`).classList.add(right ? 'ok' : 'no');
   $('#qFb').className = 'fb ' + (right ? 'y' : 'n'); $('#qFb').textContent = (right ? 'Так! ' : 'Ні. ') + w;
 }
-function all() { calc(); mode(); poll(); bingo(); tiles(); vote(); steps(); checks(); quiz();
+function all() { calc(); mode(); poll(); bingo(); tiles(); shareRows(); share(); $$('[data-shots]').forEach(shots); checks(); quiz();
   if (st.snap) $('#snapCap').textContent = 'Фото «до» є. Порівняємо в кінці'; }
 
 function toggleIn(arr, k) { const i = arr.indexOf(k); if (i < 0) arr.push(k); else arr.splice(i, 1); }
@@ -688,11 +883,14 @@ document.addEventListener('fullscreenchange', fsLabel); document.addEventListene
 function notes() { st.notes = !st.notes; const nt = $('.nt', S[st.i]); $('#notes').hidden = !st.notes || !nt; save(); }
 
 stage.addEventListener('input', e => {
-  const t = e.target, m = { inL: 'L', inP: 'P', inC: 'C', inT: 'T' }[t.id];
-  if (m) { st[m] = +t.value; calc(); }
+  const t = e.target, m = { inL: 'L', inP: 'P', inC: 'C' }[t.id];
+  if (m) { st[m] = +t.value; calc(); return; }
+  if (t.id === 'inPrice') { st.price = Math.min(500, Math.max(0, +t.value || 0)); share(); return; }
+  if (t.dataset.nm != null) { st.rows[+t.dataset.nm].n = t.value; share(); }
 });
 stage.addEventListener('click', e => {
   const t = e.target;
+  if (t.closest('#zoom')) { $('#zoom').hidden = true; return; }
   if (t.closest('#prev')) return go(st.i - 1);
   if (t.closest('#next')) return go(st.i + 1);
   if (t.closest('#fs')) return fsToggle();
@@ -706,15 +904,22 @@ stage.addEventListener('click', e => {
   const cp = t.closest('[data-copy]'); if (cp) { const txt = cp.previousElementSibling.textContent;
     try { navigator.clipboard.writeText(txt).then(() => toast('Скопійовано'), () => toast('Не вдалося скопіювати: виділіть текст вручну')); } catch (er) { toast('Не вдалося скопіювати: виділіть текст вручну'); } return; }
   const md = t.closest('[data-mode]'); if (md) { st.mode = md.dataset.mode; mode(); return; }
-  const vt = t.closest('[data-vote]'); if (vt) { st.vote = vt.dataset.vote; vote(); save(); if (st.vote === 'no') { const [x, y] = pos(vt); burst(x, y); } return; }
-  const sp = t.closest('.step'); if (sp) { const was = st.steps.length; toggleIn(st.steps, $$('.step').indexOf(sp)); steps(); save();
-    if (was < 5 && st.steps.length === 5) { burst(1040, 300, 50); toast('Усе налаштовано!'); } return; }
-  const ck = t.closest('.chk'); if (ck) { toggleIn(st.chk, $$('.chk').indexOf(ck)); checks(); save(); return; }
+  const sp = t.closest('[data-split]'); if (sp) { st.split = sp.dataset.split; autoDays(); share(); return; }
+  const ls = t.closest('[data-les]'); if (ls) { const k = +ls.closest('tr').dataset.r; st.rows[k].l = Math.min(40, Math.max(0, st.rows[k].l + +ls.dataset.les)); if (st.split === 'les') autoDays(); share(); return; }
+  const dl = t.closest('[data-del]'); if (dl) { st.rows.splice(+dl.dataset.del, 1); autoDays(); shareRows(); share(); return; }
+  if (t.closest('#shAdd')) { if (st.rows.length < 4) { st.rows.push({ n: st.rows.length === 3 ? 'Поліна' : 'Колега ' + (st.rows.length + 1), l: 4 }); autoDays(); shareRows(); share(); } return; }
+  const dy = t.closest('[data-day]'); if (dy) { const k = +dy.dataset.day, n = st.rows.length; st.days[k] = st.days[k] + 1 >= n ? -1 : st.days[k] + 1; share(); return; }
+  if (t.closest('#daysAuto')) { autoDays(); share(); toast('Розподілено за калькулятором'); return; }
+  const s2 = t.closest('.st2'); if (s2) { const sec = s2.closest('[data-shots]'); st.shots[sec.dataset.shots] = $$('.st2', sec).indexOf(s2); shots(sec); save(); return; }
+  const wb = t.closest('.wbody'); if (wb) { const img = $('img', wb); if (img.getAttribute('src')) { $('#zoom img').src = img.src; $('#zoom img').alt = img.alt; $('#zoom').hidden = false; } return; }
+  const ck = t.closest('.chk'); if (ck) { const was = st.chk.length; toggleIn(st.chk, $$('.chk').indexOf(ck)); checks(); save();
+    if (was < 6 && st.chk.length === 6) { burst(1040, 300, 50); toast('Усе налаштовано!'); } return; }
   const an = t.closest('[data-ans]'); if (an) { if (st.qa !== null) return; st.qa = an.dataset.ans; if ((st.qa === 't') === Q[st.q][1]) { st.qs++; const [x, y] = pos(an); burst(x, y, 20); } quiz(); save(); return; }
   if (t.closest('#qNext')) { if (st.q >= Q.length) { st.q = 0; st.qs = 0; } else st.q++; st.qa = null; quiz(); save();
     if (st.q >= Q.length) burst(640, 300, 46); return; }
 });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { $('#zoom').hidden = true; return; }
   if (e.target.matches && e.target.matches('input')) return;
   if (['ArrowRight', 'PageDown'].includes(e.key)) go(st.i + 1);
   else if (['ArrowLeft', 'PageUp'].includes(e.key)) go(st.i - 1);
@@ -725,6 +930,8 @@ function fit() { const k = Math.min(innerWidth / 1280, innerHeight / 720); stage
 addEventListener('resize', fit); fit();
 function boot(saved) {
   try { const s = saved && saved.i != null ? saved : JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = Object.assign(st, s); } catch (e) {}
+  if (!Array.isArray(st.rows) || st.rows.length < 2) st.rows = [{ n: 'Галя', l: 2 }, { n: 'Колега 2', l: 6 }, { n: 'Колега 3', l: 6 }];
+  st.shots = st.shots || {};
   all(); go(Math.min(st.i || 0, S.length - 1));
 }
 window.claude?.hot?.snapshot?.(() => st);
