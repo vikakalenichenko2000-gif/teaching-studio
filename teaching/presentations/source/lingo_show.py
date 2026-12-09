@@ -123,7 +123,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (
 function boot(saved) {
   try { const s = saved && saved.i != null ? saved : JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = Object.assign(st, s); } catch (e) {}
   $('#slides').innerHTML = D.slides.map((s, i) =>
-    `<section class="slide" data-i="${i}" hidden>${s.tag ? `<div class="tag">${s.tag}</div>` : ''}${s.title ? `<h2>${s.title}</h2>` : ''}${s.sub ? `<div class="sub">${s.sub}</div>` : ''}${s.ua ? '<button class="nb uab" data-ua>Hide UA</button>' : ''}<div class="body">${s.html}</div>${s.notes ? `<div class="note" hidden>${s.notes}</div>` : ''}</section>`).join('');
+    `<section class="slide ${s.cls || ''}" data-i="${i}" hidden>${s.tag ? `<div class="tag">${s.tag}</div>` : ''}${s.title ? `<h2>${s.title}</h2>` : ''}${s.sub ? `<div class="sub">${s.sub}</div>` : ''}${s.ua ? '<button class="nb uab" data-ua>Hide UA</button>' : ''}<div class="body">${s.html}</div>${s.notes ? `<div class="note" hidden>${s.notes}</div>` : ''}</section>`).join('');
   $$('.draft').forEach(t => { try { t.value = localStorage.getItem(KEY + '-draft') || ''; } catch (e) {} wc(t); });
   paint(); go(Math.min(st.i || 0, D.slides.length - 1));
 }
@@ -231,13 +231,13 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 """
 
 
-def page(title, deck_id, slides):
+def page(title, deck_id, slides, extra_css=''):
     data = json.dumps({'id': deck_id, 'slides': slides}, ensure_ascii=False)
     return f"""<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}{extra_css}</style>
 <div id="app"><div id="stage">
  <div class="hud"><div class="logo"><b>lingo</b><small>ENGLISH SCHOOL</small></div>
   <div class="score"><span class="turn" id="turn"></span>
