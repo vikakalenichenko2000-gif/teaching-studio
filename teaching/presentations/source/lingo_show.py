@@ -273,9 +273,11 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 """
 
 
-def page(title, deck_id, slides, extra_css='', solo=False, quiet=False, tips=True, extra_js='', theme='brand'):
+def page(title, deck_id, slides, extra_css='', solo=False, quiet=False, tips=True, extra_js='', theme='brand', hud_left=None, head=''):
     """solo: one student with a star counter instead of two teams; quiet: no speech at all; tips: teacher-notes button;
-    theme: 'brand' (default, light Lingo colours) or 'dark' (the original night studio)."""
+    theme: 'brand' (default, light Lingo colours) or 'dark' (the original night studio); any other value = no Lingo layer
+    (pass your own palette in extra_css). hud_left: HTML that replaces the Lingo logo in the top-left corner (no logo);
+    head: extra <head> markup such as another Google Fonts <link>."""
     if theme == 'brand':
         slides = [dict(s, cls='sec-gram') if not s.get('cls') and str(s.get('tag', '')).upper().startswith('GRAMMAR') else s
                   for s in slides]
@@ -286,10 +288,10 @@ def page(title, deck_id, slides, extra_css='', solo=False, quiet=False, tips=Tru
     return f"""<title>{title}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">{head}
 <style>{CSS}{BRAND_CSS if theme == 'brand' else ''}{extra_css}</style>
 <div id="app"><div id="stage">
- <div class="hud"><div class="logo"><b>lingo</b><small>ENGLISH SCHOOL</small></div>
+ <div class="hud">{LOGO if hud_left is None else hud_left}
   <div class="score">{score}</div></div>
  <div id="slides"></div>
  <div class="foot"><button class="nb" id="prev">‹ Back</button><button class="nb" id="fs" title="Full screen (F)">⛶ Full screen</button>{tip}<div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt"></span><button class="nb go" id="next">Next ›</button></div>
@@ -299,6 +301,7 @@ def page(title, deck_id, slides, extra_css='', solo=False, quiet=False, tips=Tru
 """
 
 
+LOGO = '<div class="logo"><b>lingo</b><small>ENGLISH SCHOOL</small></div>'
 TEAM_HUD = """<span class="turn" id="turn"></span>
    <div class="team" id="ta" data-team="a" style="--c:var(--gold)"><span class="nm">TEAM A</span><span class="pt" id="pa">0</span><button class="mini" data-t="a" data-p="-10" aria-label="Team A minus 10">−</button><button class="mini" data-t="a" data-p="10" aria-label="Team A plus 10">+</button></div>
    <div class="team" id="tb" data-team="b" style="--c:var(--lil)"><span class="nm">TEAM B</span><span class="pt" id="pb">0</span><button class="mini" data-t="b" data-p="-10" aria-label="Team B minus 10">−</button><button class="mini" data-t="b" data-p="10" aria-label="Team B plus 10">+</button></div>"""
