@@ -1,0 +1,538 @@
+<title>Anfisa's Beehive Adventure</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800;900&display=swap">
+<style>
+/* A pixel-game lesson for a 5-year-old who does not read yet: Beehive Starter, Hello + Units 1–2.
+   One 1280x720 stage + control bar, scaled to fit. Tap a picture and it speaks; textbook tracks play from audio/NNN.mp3. */
+:root{color-scheme:light;--navy:#152547;--gold:#EDC35F;--green:#3E9A36;--pink:#E86A92;--purple:#7C5AA1}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0d1733;overflow:hidden}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--navy)}
+#wrap{position:fixed;inset:0}
+#frame{position:absolute;left:0;top:0;width:1280px;height:776px;transform-origin:0 0}
+#stage,#ov{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:hidden;background-size:cover}
+#ov{z-index:20}
+.a{position:absolute}
+.a svg{width:100%;height:100%;display:block}
+.blk{position:absolute;border:3px solid var(--navy);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.1}
+.tx{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.15;white-space:pre-line}
+.px{font-family:'Press Start 2P',monospace;font-weight:400}
+[data-act]{cursor:pointer}
+.blk[data-act],.a[data-act]{transition:transform .12s}
+.blk[data-act]:hover,.a[data-act]:hover{transform:translate(-2px,-2px)}
+.blk[data-act]:active,.a[data-act]:active{transform:translate(4px,4px)}
+img.a{pointer-events:none}
+.hint{position:absolute;left:29px;top:658px;width:1219px;height:48px;display:flex;pointer-events:none;align-items:center;color:#fff;font:600 16px/1.25 'Nunito';text-shadow:0 1px 2px #0008}
+.nohint .hint{display:none}
+.hint.dk{color:var(--navy);text-shadow:none}
+.done{opacity:.5}
+.tick{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;border:3px solid var(--navy);display:flex;align-items:center;justify-content:center;font:900 22px 'Nunito';pointer-events:none}
+.pop{animation:pop .45s}
+@keyframes pop{30%{transform:scale(1.08) rotate(-2deg)}60%{transform:scale(.97)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.glow{outline:6px solid var(--gold);outline-offset:3px}
+.tri{width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:20px solid var(--navy);display:inline-block}
+.tri.b{border-left:0;border-right:20px solid var(--navy)}
+.flag{position:absolute;clip-path:polygon(0 0,100% 0,50% 100%);display:flex;justify-content:center;padding-top:14px;color:#fff;font:26px 'Press Start 2P';text-shadow:3px 3px 0 var(--navy)}
+.flag.on{filter:brightness(1.15) drop-shadow(0 0 0 #fff);transform:translateY(10px)}
+.playing{background:#BDEBB0!important}
+#bar{position:absolute;left:0;top:720px;width:1280px;height:56px;background:var(--navy);display:flex;align-items:center;gap:10px;padding:0 14px;color:#fff}
+#bar button{font:800 15px 'Nunito';background:#fff;color:var(--navy);border:2px solid #fff;border-radius:6px;height:38px;padding:0 14px;cursor:pointer}
+#bar button.g{background:var(--gold);border-color:var(--gold)}
+#bar .sp{flex:1}
+#cnt{font:12px 'Press Start 2P';min-width:72px;text-align:center}
+#coins{display:flex;align-items:center;gap:8px;font:14px 'Press Start 2P'}
+#coins img{width:30px;height:30px}
+#toast{position:absolute;left:50%;top:600px;transform:translateX(-50%);background:var(--navy);color:#fff;font:800 18px 'Nunito';padding:10px 18px;border-radius:8px;border:3px solid var(--gold);z-index:40;max-width:900px;text-align:center}
+#notes{position:absolute;left:150px;top:90px;width:980px;max-height:540px;overflow:auto;background:#fff;border:4px solid var(--navy);box-shadow:10px 10px 0 var(--navy);padding:22px 28px;z-index:30;font:700 19px/1.5 'Nunito';white-space:pre-line}
+#notes h3{margin:0 0 8px;font:16px 'Press Start 2P'}
+#notes button{margin-top:12px;font:800 16px 'Nunito';background:var(--gold);border:3px solid var(--navy);padding:6px 16px;cursor:pointer}
+.memo{position:absolute;left:38px;top:96px;width:1204px;height:552px;background:#fff;border:4px solid var(--navy);box-shadow:8px 8px 0 var(--navy);padding:16px 26px;display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:22px;font:700 20.5px/1.38 'Nunito'}
+.memo h4{margin:0 0 10px;font:900 24px 'Nunito';color:var(--purple)}
+.memo b{color:var(--navy)}.memo i{font-style:normal;color:#5B5673}
+.memo p{margin:0 0 10px}
+</style>
+<div id="wrap"><div id="frame">
+<div id="stage"></div><div id="ov" hidden></div>
+<div id="notes" hidden></div>
+<div id="bar">
+<div id="coins"><img src="img/coin.png" alt=""><span id="cc">0</span></div>
+<div class="sp"></div>
+<button id="bNotes">Нотатки вчителя</button>
+<button id="bHint">Підказки: так</button>
+<button id="bFs">⛶ Повний екран</button>
+<div class="sp"></div>
+<button id="bPrev" class="g">◀</button><span id="cnt">1 / 1</span><button id="bNext" class="g">▶</button>
+</div>
+<div id="toast" hidden></div>
+</div></div>
+<script>
+{
+const NAVY='#152547',WHITE='#FFFFFF',GOLD='#EDC35F',PURPLE='#7C5AA1',PINK='#E86A92',BLUE='#2F80ED',GREEN='#3E9A36',ORANGE='#F2994A';
+const TILE=[PINK,BLUE,GREEN,ORANGE,PURPLE];
+/* Videos: put a file name (video/story1.mp4) or a YouTube link here when the teacher sends them. */
+const VIDEOS={v1:{title:'Teacher’s helper',src:''},v2:{title:'What’s your favourite colour?',src:''}};
+const COL={red:'#E53935',orange:'#FB8C00',yellow:'#FDD835',green:'#43A047',blue:'#1E88E5',purple:'#8E44AD',black:'#222222',white:'#FFFFFF',pink:'#F48FB1',brown:'#8D5A2B'};
+const U1=['bag','book','notebook','ruler','crayon','pencil'],U1C=['desk','chair','board','bookshelf'];
+const C6=['red','orange','yellow','green','blue','purple'],C4=['black','white','pink','brown'],C10=[...C6,...C4];
+const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const SVGS=new Set(['bag','book','notebook','ruler','crayon','pencil','chair','apple','ant','boat','butterfly','crab','caterpillar','dinosaur','rabbit','dog','blackcat','flamingo','bird','squirrel','bear','car','kite','balloon','flower','leaf','tree','blossom','rainbow','palette','books','desk','bookshelf','board','doll',...C10.map(c=>'pot_'+c)]);
+const U=96,F=4/3,q=v=>Math.round(v*U);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const art=k=>/^[aeiou]/.test(k)?'an':'a';
+
+/* ---------- primitives ---------- */
+const box=(x,y,wd,h)=>`left:${q(x)}px;top:${q(y)}px;width:${q(wd)}px;height:${q(h)}px;`;
+const act=a=>a?` data-act="${esc(a)}"`:'';
+function B(x,y,wd,h,o={}){
+  const d=o.d??0.08,f=o.font==='px'?`font-family:'Press Start 2P';font-weight:400;`:'';
+  return `<div class="blk ${o.cls||''}" style="${box(x,y,wd,h)}background:${o.fill||WHITE};box-shadow:${q(d)}px ${q(d)}px 0 ${NAVY};${o.style||''}"${act(o.act)}>${o.t!=null?`<span style="${f}font-size:${Math.round((o.size||20)*F)}px;color:${o.color||NAVY}">${o.t}</span>`:''}${o.html||''}</div>`;
+}
+function T(x,y,wd,h,t,o={}){
+  const f=o.font==='px'?`font-family:'Press Start 2P';font-weight:400;`:'';
+  const sh=o.sh?`text-shadow:5px 5px 0 ${o.sh};`:'';
+  return `<div class="tx" style="${box(x,y,wd,h)}${f}font-size:${Math.round((o.size||20)*F)}px;color:${o.color||NAVY};justify-content:${o.left?'flex-start':'center'};${o.nowrap?'white-space:nowrap;':''}${sh}${o.style||''}"${act(o.act)}>${t}</div>`;
+}
+function P(n,x,y,wd,h,o={}){
+  let s=`left:${q(x)}px;top:${q(y)}px;`;
+  if(wd&&h)s+=`width:${q(wd)}px;height:${q(h)}px;object-fit:contain;`;
+  else if(h)s+=`height:${q(h)}px;width:auto;`;else s+=`width:${q(wd)}px;height:auto;`;
+  return `<img class="a" src="img/${n}.${SVGS.has(n)?'svg':'png'}" style="${s}${o.style||''}" alt="">`;
+}
+const PA=(n,x,y,wd,h)=>P(n,x,y,wd,h,{style:'position:absolute'});
+const S=(x,y,wd,h,svg,a,extra='')=>`<div class="a ${extra}" style="${box(x,y,wd,h)}"${act(a)}>${svg}</div>`;
+const circ=(x,y,d,t,o={})=>B(x,y,d,d,{fill:GOLD,d:0,style:'border-radius:50%;border-width:3px;',t,font:'px',size:o.size||16,act:o.act});
+function NAV(x,y,wd,t,a,back){
+  const tri=`<span class="tri${back?' b':''}"></span>`;
+  return B(x,y,wd,.72,{fill:GOLD,act:a,html:`<span style="display:flex;align-items:center;gap:16px;font:20px 'Press Start 2P'">${back?tri+t:t+tri}</span>`});
+}
+/* audio button for a textbook track */
+const AB=(x,y,wd,n,label)=>B(x,y,wd,.62,{fill:GOLD,act:'aud:'+n,cls:'aud'+n,d:.05,html:`<span style="display:flex;align-items:center;gap:10px;font:800 ${Math.round(15*F)}px 'Nunito'"><span class="tri" style="border-top-width:9px;border-bottom-width:9px;border-left-width:15px"></span>${label}<span style="font:11px 'Press Start 2P';opacity:.7">${n}</span></span>`});
+const HINT=t=>t?`<div class="hint">${t}</div>`:'';
+let SLIDES=[];
+function HUD(tag,title,key,dark){
+  const i=SLIDES.findIndex(s=>s.key===key),frac=Math.max(.06,Math.min(1,i/(SLIDES.length-2)));
+  const tc=dark?WHITE:NAVY,sc=dark?NAVY:WHITE;
+  return B(.3,.28,2.35,.56,{fill:NAVY,d:.05,t:tag,font:'px',size:11,color:WHITE})
+   +T(2.9,.22,7,.7,title,{font:'px',size:22,color:tc,sh:sc,nowrap:1,left:1})
+   +T(9.95,.3,.6,.5,'XP',{font:'px',size:12,color:tc})
+   +`<div class="a" style="${box(10.55,.36,1.6,.38)}background:#fff;border:3px solid ${NAVY}"></div><div class="a" style="${box(10.6,.41,1.5*frac,.28)}background:${GREEN}"></div>`
+   +B(12.38,.26,.62,.6,{fill:GOLD,d:.05,act:'go:map',html:PA('house',.05,.04,.52,.52)});
+}
+function CARD(x,y,wd,h,img,word,o={}){
+  const ph=.6;
+  return B(x,y,wd,h,{act:'say:'+(o.say||word),html:
+    PA(img,.15,.12,wd-.3,h-ph-.32)
+    +`<div class="blk" style="${box(.18,h-ph-.17,wd-.36,ph)}background:${o.fill||GOLD};border-width:2px;font-size:${Math.round((o.size||24)*F)}px;color:${o.color||NAVY}">${word}</div>`
+    +`<div class="blk" style="${box(wd-.53,-.25,.62,.62)}border-radius:50%;background:#fff;border-width:2px">${PA('speaker',.04,.04,.48,.48)}</div>`});
+}
+/* own vector pictures with a colour parameter */
+const BAL=c=>`<svg viewBox="0 0 60 92"><path d="M30 4 C48 4 56 20 54 34 C52 50 40 60 30 62 C20 60 8 50 6 34 C4 20 12 4 30 4Z" fill="${c}" stroke="${NAVY}" stroke-width="2.5"/><path d="M26 62 L34 62 L30 67Z" fill="${c}" stroke="${NAVY}" stroke-width="2"/><path d="M30 67 Q24 76 32 82 Q38 88 30 91" stroke="${NAVY}" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="22" rx="5" ry="9" fill="#fff" opacity=".45"/></svg>`;
+const KITE=c=>`<svg viewBox="0 0 80 104"><path d="M40 4 L70 40 L40 76 L10 40Z" fill="${c}" stroke="${NAVY}" stroke-width="3" stroke-linejoin="round"/><path d="M40 4 V76 M10 40 H70" stroke="${NAVY}" stroke-width="2"/><path d="M40 76 Q30 86 40 92 Q50 98 40 103" stroke="${NAVY}" stroke-width="2" fill="none"/><path d="M33 84 l7 3 l-7 3z M41 94 l7 3 l-7 3z" fill="${NAVY}"/></svg>`;
+const STAR=c=>`<svg viewBox="0 0 100 100"><polygon points="50,5 61,37 95,38 68,59 78,92 50,73 22,92 32,59 5,38 39,37" fill="${c}" stroke="${NAVY}" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+const FISH=c=>`<svg viewBox="0 0 104 72"><path d="M84 36 L100 20 L100 52Z" fill="${c}" stroke="${NAVY}" stroke-width="3" stroke-linejoin="round"/><path d="M6 36 Q30 6 62 14 Q80 20 86 36 Q80 52 62 58 Q30 66 6 36Z" fill="${c}" stroke="${NAVY}" stroke-width="3"/><circle cx="26" cy="31" r="4.5" fill="${NAVY}"/><path d="M50 22 Q58 36 50 50" stroke="${NAVY}" stroke-width="2" fill="none"/></svg>`;
+const HEART=c=>`<svg viewBox="0 0 100 92"><path d="M50 88 C20 66 4 50 4 30 C4 14 16 4 30 4 C40 4 47 10 50 18 C53 10 60 4 70 4 C84 4 96 14 96 30 C96 50 80 66 50 88Z" fill="${c}" stroke="${NAVY}" stroke-width="3.5"/></svg>`;
+const CHAM=c=>`<svg viewBox="0 0 124 84"><path d="M92 48 Q114 50 112 66 Q110 78 98 74 Q90 70 96 64" fill="none" stroke="${NAVY}" stroke-width="10" stroke-linecap="round"/><path d="M92 48 Q114 50 112 66 Q110 78 98 74 Q90 70 96 64" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M38 56 l-6 16 M54 58 l2 16 M74 56 l-4 16 M86 52 l6 14" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/><path d="M22 50 Q20 26 50 24 Q82 22 94 42 Q98 52 86 56 L36 58 Q24 60 22 50Z" fill="${c}" stroke="${NAVY}" stroke-width="3"/><path d="M34 26 l6 -8 l6 7 l6 -8 l6 7 l6 -8 l6 7 l6 -6 l5 8" fill="none" stroke="${NAVY}" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 50 Q8 48 8 38 Q10 26 28 28" fill="${c}" stroke="${NAVY}" stroke-width="3"/><circle cx="24" cy="36" r="7" fill="#fff" stroke="${NAVY}" stroke-width="2.5"/><circle cx="22" cy="36" r="3" fill="${NAVY}"/><path d="M10 44 Q16 47 22 45" stroke="${NAVY}" stroke-width="2" fill="none"/></svg>`;
+const SHAPES={balloon:BAL,kite:KITE,star:STAR,fish:FISH};
+const LET=(L,c,sz)=>`<span style="font:900 ${sz}px 'Nunito';color:${c}">${L}</span>`;
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),ov=$('#ov'),frame=$('#frame');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let ST={i:0,coins:0,won:[],seen:[],hint:true,wh:{r:0,open:[]},pk:{i:0,open:[]},mem:{order:[],open:[],done:[]},ms:-1,tidy:[],fa:[],fd:[],tc:0,fav:'',brush:'red',painted:{},an:0,hr:0,hd:[]};
+function win(k){if(!ST.won.includes(k)){ST.won.push(k);ST.coins++;}$('#cc').textContent=ST.coins;}
+
+/* ---------- game data ---------- */
+const WHERE=[{t:'pencil',at:['book','pencil','ruler','crayon']},{t:'ruler',at:['ruler','crayon','book','pencil']},{t:'book',at:['crayon','ruler','pencil','book']},{t:'crayon',at:['pencil','book','crayon','ruler']}];
+const SPOTS=['desk','chair','bookshelf','bag'];
+const PEEK=['ruler','crayon','notebook','bag','pencil','book'];
+const TIDY=[['pencil',1.1,1.6,-18],['book',3.4,1.35,8],['ruler',.9,3.9,25],['crayon',3.2,3.7,-12],['notebook',5.3,2.6,10],['bag',5.6,4.6,-6]];
+const FINDA=['A','o','a','s','t','A','a','s','o','t','A','o','a','s','A','t','a','o','s','t','a'];
+const FINDD=['D','b','a','d','C','D','c','d','B','A','D','b','d','c','a','D','C','B','d','A','c'];
+const TOUCH=['red','blue','yellow','green','purple','orange'],TPOS=['orange','green','red','purple','yellow','blue'];
+const ANIM=[['blackcat','black cat'],['rabbit','white rabbit'],['flamingo','pink bird'],['bear','brown bear']],AORD=[2,0,3,1];
+const HIDE=[['pink','flowers'],['green','leaves'],['brown','tree']];
+
+/* ---------- slides ---------- */
+const BG=n=>`url(img/${n}.png)`;
+const VID=(key,v,tag,next)=>({key,bg:'bg_night',hint:'',
+ notes:`Відео «${VIDEOS[v].title}». Дивимось 2 рази: 1) просто дивимось; 2) Анфіса показує пальчиком і повторює слова за героями.\nЯкщо відео ще немає — пропустіть цей екран (▶).`,
+ html:()=>{const src=VIDEOS[v].src;let inner;
+  if(src&&!/^https?:/.test(src))inner=`<video src="${esc(src)}" controls playsinline style="${box(2.45,1.35,8.43,4.74)}position:absolute;background:#000;border:3px solid ${NAVY}"></video>`;
+  else if(src)inner=`<a href="${esc(src)}" target="_blank" rel="noopener" class="a" style="${box(2.45,1.35,8.43,4.74)}background:#0F0A24;border:3px solid ${NAVY};display:block;text-decoration:none"><span class="blk" style="${box(3.5,1.4,1.45,1.45)}border-radius:50%;background:${GOLD};border-width:4px"><span class="tri" style="border-top-width:26px;border-bottom-width:26px;border-left-width:42px;margin-left:10px"></span></span><span class="tx" style="${box(0,3.55,8.43,.9)}color:#C9B6F0;font-size:22px">Відео відкриється в новій вкладці</span></a>`;
+  else inner=`<div class="a" style="${box(2.45,1.35,8.43,4.74)}background:#0F0A24;border:3px solid ${NAVY}"></div>`+T(2.45,2.6,8.43,2.2,`🎬 «${VIDEOS[v].title}»\nВідео додамо, щойно викладачка його надішле`,{size:20,color:'#C9B6F0'});
+  return HUD(tag,'WATCH!',key,1)+`<div class="a" style="${box(2.25,1.15,8.83,5.15)}background:#3A2A5C;border:5px solid ${GOLD}"></div>`+inner+P('lingo-px',.25,4.15,null,2.6)+P('popcorn',11.35,4.4,1.7,1.9)+NAV(9.6,6.45,3.2,'NEXT','go:'+next);}});
+const COUNT=(key,tag,img,n,opts,next)=>({key,bg:'bg_sky',hint:`Натисніть на рамку з картинками — котик рахує разом з Анфісою. Потім Анфіса обирає число.`,
+ notes:`How many? Рахуємо пальчиком: one, two… Натисніть на рамку — рахує голос.\nВідповідь: ${n} — ${NUM[n]}.`,
+ html:()=>{const cols=n<=3?n:Math.ceil(n/2),rows=n<=3?1:2,cw=5.6/cols,ch=rows===1?3.4:2.1;
+  let h=HUD(tag,'HOW MANY?',key)+B(.8,1.3,6.4,4.9,{act:'count:'+n});
+  for(let i=0;i<n;i++)h+=P(img,.95+(i%cols)*cw+.1,(rows===1?2.05:1.55)+Math.floor(i/cols)*(ch+.15),cw-.2,ch);
+  opts.forEach((o,i)=>h+=B(7.9+i*1.75,2.3,1.5,1.5,{fill:TILE[(i+2)%5],t:String(o),font:'px',size:30,color:WHITE,act:`ans:${key}:${o===n?1:0}`}));
+  return h+T(7.8,4.15,5.2,.7,'How many?',{size:30,act:'say:How many?'})+P('think',11.6,4.9,1.1,1.1)+P('lingo-px',9.2,4.85,null,1.8);}});
+const ODD=(key,tag,items,ans,next)=>({key,bg:'bg_sky',hint:`Яка картинка зайва? Анфіса натискає. Потім називаємо: It’s ${art(items[ans])} ${items[ans]}!`,
+ notes:'Circle the odd one out → у нас: натисни зайве. Спершу називаємо всі картинки: It’s a crayon. It’s a crayon…\nWhich one is different?',
+ html:()=>HUD(tag,'ODD ONE OUT',key)+items.map((k,i)=>B(.95+i*2.95,1.35,2.6,2.6,{act:`ans:${key}:${i===ans?1:0}`,html:PA(k,.25,.25,2.1,2.1)})).join('')
+  +T(3.2,4.4,7,.8,'Which one is different?',{size:30,act:'say:Which one is different?'})+P('lingo-px',.6,4.25,null,2.3)+P('think',2.4,4.2,.9,.9)});
+const BC=(key,tag,img,ans,next)=>({key,bg:'bg_lilac',hint:`Котик тягне перший звук: ${ans==='B'?'b-b-butterfly':'c-c-crab'}! Яка літера? Анфіса натискає.`,
+ notes:'Look and circle the correct letter → у нас: натисни літеру. Протягуємо перший звук. Натисніть картинку — прозвучить слово.',
+ html:()=>HUD(tag,'B OR C?',key)+B(1,1.3,4.9,4.9,{act:'say:'+img,html:PA(img,.35,.35,4.1,4.1)})
+  +['B','C'].map((L,i)=>B(6.9+i*2.9,2.3,2.4,2.4,{fill:TILE[i+1],t:L+L.toLowerCase(),size:58,color:WHITE,act:`ans:${key}:${L===ans?1:0}`})).join('')});
+const FIND=(key,tag,title,list,targets,st,yes)=>({key,bg:'bg_lilac',hint:`Знайди всі ${targets.join(' і ')}! Правильна — зелена галочка. Решта — «Oops!».`,
+ notes:`Circle the letters ${targets.join(' and ')} → у нас: натисни всі. Кажемо літеру щоразу: ${targets[0]}!\nЗнайдено: показує лічильник.`,
+ html:()=>{const W=1.35,G=.3,x0=(13.333-(7*W+6*G))/2;let n=0,f=0;
+  const h=list.map((t,i)=>{const x=x0+(i%7)*(W+G),y=1.4+Math.floor(i/7)*1.65,ok=targets.includes(t),got=ST[st].includes(i);if(ok)n++;if(got)f++;
+   let inner;if(t==='o')inner=`<div class="a" style="${box(.28,.28,.72,.72)}border:5px solid ${TILE[i%5]};border-radius:50%"></div>`;
+   else if(t==='s')inner=`<div class="a" style="${box(.3,.3,.68,.68)}border:5px solid ${TILE[i%5]}"></div>`;
+   else if(t==='t')inner=S(.22,.22,.85,.85,`<svg viewBox="0 0 10 10"><polygon points="5,1 9.3,9 .7,9" fill="none" stroke="${TILE[i%5]}" stroke-width=".9"/></svg>`);
+   else inner=`<div class="tx" style="${box(0,0,1.29,1.29)}">${LET(t,TILE[(i+2)%5],64)}</div>`;
+   return B(x,y,W,W,{act:`find:${st}:${i}:${ok?1:0}`,fill:got?'#BDEBB0':WHITE,html:inner})+(got?`<div class="tick" style="left:${q(x+W-.25)}px;top:${q(y-.2)}px">✓</div>`:'');}).join('');
+  return HUD(tag,title,key)+h+B(10.9,6.15,2.1,.55,{fill:GOLD,d:.04,t:`${f} / ${n}`,font:'px',size:12});}});
+
+SLIDES=[
+{key:'cover',bg:'bg_sky',hint:'Нова книжка Beehive Starter: абетка, числа, Unit 1 «Let’s learn!», Unit 2 «Colours». Натисніть START.',
+ notes:'Hello, Anfisa! Сьогодні нова книжка. Котик Lingo проведе нас по світах.\nКожен світ — 3–5 хв. За кожну гру — Lingo Coin (лічильник унизу ліворуч).\nПрезентація на кілька занять: на карті видно, які світи вже пройдені (✓). На початку заняття повторюємо минулий світ.',
+ html:()=>B(.8,.45,3.3,.5,{d:.05,t:'Lingo English School',size:15})
+  +T(.75,1.25,8.6,1.1,'LET’S LEARN!',{font:'px',size:44,color:WHITE,sh:NAVY,left:1,nowrap:1})
+  +B(.8,2.55,6.3,.6,{d:.05,t:'Beehive Starter · Hello · Units 1–2',size:18})
+  +B(.8,3.35,4.2,.55,{d:.05,fill:GOLD,t:'Anfisa’s adventure',size:17})
+  +`<div class="a" data-act="say:a bag" style="${box(.7,4.65,2,2)}">${PA('bag',0,0,2,2)}</div>`
+  +`<div class="a" data-act="say:a pencil" style="${box(2.75,5.05,1.5,1.5)}">${PA('pencil',0,0,1.5,1.5)}</div>`
+  +`<div class="a" data-act="say:red" style="${box(4.3,4.9,1.6,1.6)}">${PA('pot_red',0,0,1.6,1.6)}</div>`
+  +NAV(6.3,5.6,3,'START','go:map')
+  +P('lingo-px',9.6,2.25,null,4.55)+P('coin',7.6,2.4,.6,.6)+P('coin',12.3,1.1,.55,.55)+P('star',8.2,3.6,.5,.5)},
+{key:'map',bg:'bg_sky',hint:'Карта світів: натисніть на світ. Будиночок у кутку завжди повертає сюди. ✓ — світ уже відвідали.',
+ notes:'Світи йдуть як сторінки підручника: 1 — абетка і числа 1–10 (с. 5); 2–7 — Unit 1 (с. 6–15); 8–13 — Unit 2 (с. 16–23).\nОдне заняття ≈ 3–4 світи. Наступного разу почніть з повторення останнього світу.',
+ html:()=>{
+  const W=[['abc','ABC 1-10',null,'ABC'],['u1w','SCHOOL','bag'],['itsa','IT’S A…','pencil'],['u1c','CLASS','desk'],['n3','1 2 3',null,'123'],['st1','STORY','bird'],['abcw','A B C','apple'],
+   ['u2w','COLOURS','palette'],['u2g','WHAT COLOUR?','pot_red'],['u2c','MORE COLOURS','pot_pink'],['n6','4 5 6',null,'456'],['st2','STORY','rainbow'],['dd','D d','doll'],['win','FINISH','trophy']];
+  let h=HUD('MAP','WORLD MAP','map');
+  W.forEach(([k,cap,ic,txt],i)=>{const r=Math.floor(i/7),c=i%7,x=.55+(r?6-c:c)*1.78,y=r?3.95:1.3,seen=ST.seen.includes(k);
+   h+=B(x,y,1.5,1.62,{act:'go:'+k,fill:k==='win'?GOLD:WHITE,html:(ic?PA(ic,.25,.1,.95,.95):T(-.03,.1,1.5,.95,txt,{font:'px',size:15,color:PURPLE}))+T(-.03,1.08,1.5,.45,cap,{size:10.5})});
+   if(k!=='win')h+=circ(x-.22,y-.22,.6,String(i+1),{act:'go:'+k,size:12});
+   if(seen&&k!=='win')h+=`<div class="tick" style="left:${q(x+1.2)}px;top:${q(y-.2)}px">✓</div>`;});
+  h+=`<div class="tx px" style="${box(12.1,2.95,.9,.9)}font-size:28px;color:${NAVY}">↓</div>`;
+  return h+P('lingo-px',.3,5.75,null,1.05);}},
+
+/* WORLD 1 — ABC & numbers (p.5) */
+{key:'abc',bg:'bg_lilac',hint:'▶ 003 — пісенька ABC. Натисніть на літеру — вона прозвучить. Співаємо й показуємо пальчиком.',
+ notes:'Listen and chant (003). Спершу слухаємо, потім співаємо разом і ведемо пальчиком по літерах.\nГра: вчитель називає літеру — Анфіса знаходить і натискає. Поки не вчимо всі — просто знайомимось.',
+ html:()=>{let h=HUD('WORLD 1-1','ABC SONG','abc')+AB(.6,1.12,3.7,'003','Listen & chant');
+  const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',W=1.2,G=.15,x0=(13.333-(9*W+8*G))/2;
+  [...L].forEach((c,i)=>h+=B(x0+(i%9)*(W+G),2.05+Math.floor(i/9)*1.42,W,1.15,{fill:TILE[i%5],t:c+c.toLowerCase(),size:30,color:WHITE,act:'say:'+c}));
+  return h+P('lingo-px',11.75,4.85,null,1.75);}},
+{key:'num10',bg:'bg_sky',hint:'▶ 004 — числа 1–10. Натисніть на прапорець — число прозвучить. COUNT — рахуємо разом.',
+ notes:'Listen, point and repeat (004). Рахуємо прапорці пальчиком.\nГра: вчитель каже число — Анфіса натискає прапорець. Потім навпаки: Анфіса каже — вчитель натискає.',
+ html:()=>{let h=HUD('WORLD 1-2','NUMBERS 1-10','num10')+AB(.6,1.12,3.9,'004','Listen & repeat')
+  +`<div class="a" style="${box(.4,2.12,12.5,.08)}background:${NAVY};transform:rotate(1.2deg)"></div>`;
+  const cl=['#E53935','#FB8C00','#FDD835','#43A047','#1E88E5','#8E44AD','#E86A92','#26A69A','#F2994A','#7C5AA1'];
+  for(let i=0;i<10;i++)h+=`<div class="flag" id="fl${i}" data-act="say:${NUM[i+1]}" style="${box(.55+i*1.24,2.15+i*.026,1.12,1.45)}background:${cl[i]}">${i+1}</div>`;
+  return h+NAV(4.9,4.4,3.6,'COUNT!','count10')+P('lingo-px',1,4.2,null,2.4)+P('star',9.2,4.5,.8,.8)+P('coin',10.6,5,.7,.7);}},
+
+/* WORLD 2 — classroom items (p.6–7) */
+{key:'u1w',bg:'bg_sky',hint:'▶ 005 — слова. Натисніть на картку — слово прозвучить. Анфіса повторює і показує таку річ у себе.',
+ notes:'Look, share, learn → Listen, point and repeat (005).\nНатискаємо картки, повторюємо. Потім «Show me!»: вчитель каже — Анфіса показує свою річ (Show me a pencil!).',
+ html:()=>HUD('WORLD 2-1','SCHOOL THINGS','u1w')+AB(9.05,1.08,3.9,'005','Listen & repeat')
+  +U1.map((k,i)=>CARD(.75+(i%3)*4.04,1.95+Math.floor(i/3)*2.35,3.7,2.2,k,k,{say:`${art(k)} ${k}`,size:24})).join('')},
+ODD('odd1','WORLD 2-2',['crayon','crayon','book','crayon'],2,'odd2'),
+ODD('odd2','WORLD 2-3',['bag','ruler','ruler','ruler'],0,'where'),
+{key:'where',bg:'bg_sand',hint:'Котик питає Where’s my…? Анфіса шукає: натискає меблі. Знайшла — Here it is! — Thanks!',
+ notes:'Listen and repeat (006): Where’s my pencil? — Here it is! — Thanks!\nГра «Хованки»: котик загубив річ. Анфіса натискає, де шукати, і каже Here it is!\nПотім зіграйте по-справжньому: сховайте олівець у кімнаті.',
+ html:()=>{const R=WHERE[ST.wh.r%WHERE.length];
+  let h=HUD('WORLD 2-4','WHERE’S MY…?','where')+AB(9.05,1.08,3.9,'006','Listen & repeat')
+   +B(2.6,1.15,5.6,1.25,{act:`say:Where's my ${R.t}?`,html:T(.1,0,3.7,1.2,`Where’s my ${R.t}?`,{size:26})+PA(R.t,4.25,.12,1,1)})+P('lingo-px',.55,.95,null,1.75);
+  SPOTS.forEach((s,i)=>{const x=.75+i*3.1,o=ST.wh.open.includes(i);
+   h+=B(x,2.85,2.7,2.7,{act:'spot:'+i,html:PA(s,.25,.25,2.2,2.2)+(o?`<div class="blk" style="${box(1.45,-.35,1.3,1.3)}border-radius:50%;background:${R.at[i]===R.t?'#BDEBB0':'#fff'}">${PA(R.at[i],.15,.15,.95,.95)}</div>`:'')});
+   h+=T(x,5.65,2.7,.5,s==='bag'?'in the bag':s==='bookshelf'?'bookshelf':s,{size:16});});
+  return h;}},
+
+/* WORLD 3 — It's a… (p.8–9) */
+{key:'itsa',bg:'bg_lilac',hint:'▶ 007 / 008 — It’s a… ▶ 009 — пісенька «It’s a pencil». Натисніть картинку: What is it? — It’s a…',
+ notes:'Listen and learn (007), Listen and repeat (008), Listen and sing (009 пісня, 010 — мінусовка для співу).\nНатискаємо картинку: голос питає What is it? — Анфіса відповідає It’s a… (пауза, потім голос каже відповідь).',
+ html:()=>HUD('WORLD 3-1','IT’S A…','itsa')+AB(.6,1.2,3.9,'007','Listen & learn')+AB(.6,2.05,3.9,'008','Listen & repeat')+AB(.6,2.9,3.9,'009','Song: It’s a pencil')+AB(.6,3.75,3.9,'010','Sing along!')
+  +P('lingo-px',1.2,4.6,null,1.95)+B(2.65,4.75,1.9,.9,{act:'say:What is it?',t:'What is it?',size:16})
+  +U1.map((k,i)=>B(5.05+(i%3)*2.7,1.2+Math.floor(i/3)*2.65,2.4,2.4,{act:'itsa:'+k,html:PA(k,.3,.3,1.8,1.8)})).join('')},
+{key:'peek',bg:'bg_sky',hint:'Анфіса відкриває віконця по одному і вгадує: It’s a ruler! Кнопка IT’S A… показує відповідь, NEXT — нова картинка.',
+ notes:'Гра «Підглянь»: відкриваємо віконця, поки Анфіса не вгадає. What is it? — It’s a…\nМенше віконець відкрито — більше похвали!',
+ html:()=>{const k=PEEK[ST.pk.i%PEEK.length];
+  let h=HUD('WORLD 3-2','WHAT IS IT?','peek')+B(1,1.3,5.4,4.9,{html:PA(k,.5,.4,4.4,4.1)});
+  for(let j=0;j<6;j++)if(!ST.pk.open.includes(j))h+=B(1.05+(j%3)*1.77,1.35+Math.floor(j/3)*2.4,1.76,2.39,{d:0,fill:TILE[j%5],act:'pk:'+j,t:'?',font:'px',size:30,color:WHITE,style:'border-width:2px'});
+  return h+T(7,1.45,5.5,.8,'What is it?',{size:34,act:'say:What is it?'})+NAV(7.4,2.6,4.6,'IT’S A…','pkShow')+NAV(7.4,3.65,4.6,'NEXT','pkNext')
+   +(ST.pk.open.length===6?B(7.4,4.75,4.6,.9,{fill:'#BDEBB0',t:`It’s ${art(k)} ${k}!`,size:26,act:`say:It's ${art(k)} ${k}!`}):'')+P('lingo-px',11.4,4.75,null,1.85);}},
+{key:'memory',bg:'bg_lilac',hint:'Гра «Пари»: відкрий 2 картки. Однакові — залишаються відкритими. ↺ — нова гра.',
+ notes:'Play a matching game (Team Up 2). Анфіса відкриває 2 картки й називає: It’s a bag! Пара — картки залишаються.\nМожна грати по черзі з вчителем.',
+ html:()=>{if(ST.mem.order.length!==8)ST.mem={order:shuffle(['bag','bag','pencil','pencil','crayon','crayon','notebook','notebook']),open:[],done:[]};
+  const W=2.3,x0=(13.333-(4*W+3*.35))/2;let h=HUD('WORLD 3-3','MATCHING GAME','memory');
+  ST.mem.order.forEach((k,i)=>{const x=x0+(i%4)*(W+.35),y=1.3+Math.floor(i/4)*2.6,up=ST.mem.open.includes(i)||ST.mem.done.includes(i);
+   h+=B(x,y,W,W,{act:'mem:'+i,fill:up?(ST.mem.done.includes(i)?'#BDEBB0':WHITE):PURPLE,html:up?PA(k,.3,.3,1.7,1.7):T(0,0,W-.06,W-.06,'?',{font:'px',size:44,color:WHITE})});});
+  return h+circ(12.25,1.3,.75,'↺',{act:'memNew',size:20});}},
+
+/* WORLD 4 — desk, chair, board, bookshelf (p.10) */
+{key:'u1c',bg:'bg_sky',hint:'▶ 011 — нові слова. Натисніть на картку — слово прозвучить. Анфіса показує: Where’s the desk? (у кімнаті).',
+ notes:'Listen, point and repeat (011): desk, chair, board, bookshelf.\nLook and say: показуємо в кімнаті. What’s different? (012) — у нас гра на наступному екрані.',
+ html:()=>HUD('WORLD 4-1','CLASSROOM','u1c')+AB(9.05,1.08,3.9,'011','Listen & repeat')
+  +U1C.map((k,i)=>CARD(.55+i*3.1,1.95,2.85,4.25,k,k,{say:`${art(k)} ${k}`,size:22})).join('')},
+{key:'missing',bg:'bg_sand',hint:'CLOSE YOUR EYES! — одна річ ховається. Анфіса відкриває очі й обирає, чого немає. ▶ 012 — What’s different?',
+ notes:'What’s different? (012) → у нас «What’s missing?». Вчитель: Close your eyes! … Open your eyes! What’s missing? Анфіса натискає відповідь унизу.\nГраємо 3–4 рази.',
+ html:()=>{let h=HUD('WORLD 4-2','WHAT’S MISSING?','missing')+AB(9.05,1.08,3.9,'012','What’s different?');
+  U1C.forEach((k,i)=>h+=B(.95+i*3.0,1.95,2.5,2.5,{fill:ST.ms===i?GOLD:WHITE,html:ST.ms===i?T(0,0,2.44,2.44,'?',{font:'px',size:50}):PA(k,.25,.25,2,2)}));
+  if(ST.ms<0)return h+NAV(3.9,5,5.5,'CLOSE YOUR EYES!','msGo');
+  return h+T(.9,4.75,3.6,.8,'What’s missing?',{size:24,act:'say:What is missing?'})+U1C.map((k,i)=>B(4.9+i*1.95,4.65,1.6,1.6,{act:`msAns:${i}`,html:PA(k,.15,.15,1.25,1.25)})).join('');}},
+
+/* WORLD 5 — numbers 1, 2, 3 (p.11) */
+{key:'n3',bg:'bg_lilac',hint:'▶ 013 / 014 — числа і лічилка. Натисніть на число або на картинки — котик рахує.',
+ notes:'Listen, point and repeat (013), chant (014). Обводимо цифри пальчиком у повітрі.\nНатискаємо картинки: one pencil, two crayons, three rulers.',
+ html:()=>HUD('WORLD 5-1','1  2  3','n3')+AB(.6,1.1,3.6,'013','Listen & repeat')+AB(4.5,1.1,3,'014','Chant')
+  +[['pencil',1],['crayon',2],['ruler',3]].map(([k,n],i)=>{const x=.7+i*4.15;
+   return B(x,1.95,1.6,2,{fill:TILE[i],t:String(n),font:'px',size:44,color:WHITE,act:'say:'+NUM[n]})+T(x+1.85,2.3,2,1.2,NUM[n],{size:30,left:1})
+    +B(x,4.15,3.75,2.1,{act:`say:${NUM[n]} ${k}${n>1?'s':''}`,html:Array.from({length:n},(_,j)=>PA(k,.15+j*(3.4/n),.25,3.4/n-.05,1.55)).join('')});}).join('')},
+COUNT('cnt3a','WORLD 5-2','notebook',3,[1,2,3],'cnt3b'),
+COUNT('cnt3b','WORLD 5-3','chair',2,[1,2,3],'st1'),
+
+/* WORLD 6 — story «Teacher's helper» (p.12–13) */
+{key:'st1',bg:'bg_jungle',hint:'▶ 015 — історія. Хто це? Натисніть на героя. Потім: Who is the teacher? — Анфіса натискає.',
+ notes:'Talk about the pictures: Who is it? It’s a bird / a rabbit / a squirrel / a bear (впізнаємо, слова тварин — наперед).\nListen and point (015). Питання: Who is the teacher? — пташка в окулярах.\nЦінність: Be helpful — допомагаємо (наступна гра).',
+ html:()=>HUD('WORLD 6-1','TEACHER’S HELPER','st1')+AB(.6,1.1,3.9,'015','Listen to the story')
+  +[['bird','a bird'],['rabbit','a rabbit'],['squirrel','a squirrel'],['bear','a bear']].map(([k,w],i)=>B(.75+i*3.1,2.05,2.7,2.7,{act:`ans:st1:${k==='bird'?1:0}`,html:PA(k,.3,.3,2.1,2.1)})+B(.75+i*3.1+.35,4.9,2,.6,{fill:GOLD,t:w,size:17,act:`say:It's ${w}!`})).join('')
+  +B(4.75,1.1,4.1,.62,{t:'Who is the teacher?',size:18,act:'say:Who is the teacher?'})},
+VID('video1','v1','WORLD 6-2','tidy'),
+{key:'tidy',bg:'bg_sand',hint:'Be helpful! Допоможи котику прибрати: натискай речі — вони летять у рюкзак. Котик каже Thanks!',
+ notes:'Think, feel, grow: Be helpful. Анфіса натискає річ і називає її: a pencil! — котик: Thanks!\nПотім «Bag game» (Team Up 3): покладіть у справжній рюкзак 3 речі; Анфіса на дотик вгадує: It’s a ruler!',
+ html:()=>{let h=HUD('WORLD 6-3','BE HELPFUL!','tidy');
+  TIDY.forEach(([k,x,y,r])=>{if(!ST.tidy.includes(k))h+=`<div class="a" data-act="tidy:${k}" style="${box(x,y,1.75,1.75)}transform:rotate(${r}deg)">${PA(k,0,0,1.75,1.75)}</div>`;});
+  return h+B(8.3,1.35,4.3,4.6,{html:PA('bag',.4,.3,3.4,3.4)+T(.1,3.75,4.1,.7,`${ST.tidy.length} / 6`,{font:'px',size:22})})+P('lingo-px',7.1,4.6,null,1.9);}},
+
+/* WORLD 7 — phonics Aa Bb Cc (p.14–15) */
+{key:'abcw',bg:'bg_lilac',hint:'▶ 016–019 — звуки й лічилки. Натисніть літеру або картинку: A — apple, ant!',
+ notes:'Listen, point and repeat (016 Aa; 018 Bb Cc), chant (017; 019).\nПротягуємо звук: a-a-apple, b-b-boat, c-c-crab. «Пишемо» літеру пальцем у повітрі.',
+ html:()=>HUD('WORLD 7-1','A  B  C','abcw')+AB(.6,1.06,2.6,'016','Aa')+AB(3.4,1.06,2.9,'017','Aa chant')+AB(6.5,1.06,2.6,'018','Bb Cc')+AB(9.3,1.06,3.4,'019','Bb Cc chant')
+  +[['A',['apple','ant']],['B',['boat','butterfly']],['C',['crab','caterpillar']]].map(([L,ws],i)=>{const x=.6+i*4.15;
+   return B(x,1.95,3.75,1.45,{fill:TILE[i],t:L+L.toLowerCase(),size:58,color:WHITE,act:'say:'+L})
+    +ws.map((w,j)=>CARD(x+j*1.93,3.6,1.82,2.65,w,w,{size:w.length>8?13:17,say:`${L}. ${w}`})).join('');}).join('')},
+FIND('findA','WORLD 7-2','FIND A AND a',FINDA,['A','a'],'fa','A, a — apple!'),
+BC('bc1','WORLD 7-3','butterfly','B','bc2'),
+BC('bc2','WORLD 7-4','crab','C','u2w'),
+
+/* WORLD 8 — colours (p.16–17) */
+{key:'u2w',bg:'bg_sky',hint:'▶ 020 — кольори. Натисніть на фарбу — колір прозвучить. Анфіса шукає такий колір у кімнаті.',
+ notes:'Listen, point and repeat (020): red, orange, yellow, green, blue, purple.\nГра «Touch something red!» — Анфіса торкається речі цього кольору в кімнаті.',
+ html:()=>HUD('WORLD 8-1','COLOURS','u2w')+AB(9.05,1.08,3.9,'020','Listen & repeat')
+  +C6.map((c,i)=>B(.55+i*2.07,2.05,1.85,3.9,{act:'say:'+c,html:PA('pot_'+c,.15,.25,1.5,2.3)+`<div class="blk" style="${box(.12,2.85,1.55,.68)}background:${COL[c]};border-width:2px;color:${['yellow','orange'].includes(c)?NAVY:WHITE};font-size:23px">${c}</div>`})).join('')},
+{key:'touch',bg:'bg_sand',hint:'Котик каже колір — Анфіса «лопає» кульку цього кольору. ▶ 021 — Listen and circle.',
+ notes:'Listen and circle (021) → у нас: лопаємо кульки. Touch red! Правильно — кулька зникає.\nПотім навпаки: Анфіса каже колір — вчитель лопає.',
+ html:()=>{const t=TOUCH[ST.tc];let h=HUD('WORLD 8-2','POP THE BALLOON!','touch')+AB(9.05,1.08,3.9,'021','Listen & circle');
+  h+=ST.tc<6?B(3.3,1.1,4.8,.85,{act:'say:Touch '+t+'!',html:T(.1,0,3.2,.8,'Touch…',{size:28})+S(3.4,.08,.65,.65,HEART(COL[t]))+PA('speaker',4.05,.15,.5,.5)}):'';
+  TPOS.forEach((c,i)=>{if(!ST.popped||!ST.popped.includes(c))h+=S(.75+i*2.05,2.3,1.8,3.6,BAL(COL[c]),'tc:'+c);});
+  return h+P('lingo-px',.4,.95,null,1.2);}},
+{key:'fav',bg:'bg_lilac',hint:'▶ 022. Котик питає What’s your favourite colour? Анфіса натискає сердечко: Blue!',
+ notes:'Listen and repeat (022): What’s your favourite colour? — Blue!\nAnfisa → вчитель → котик (його улюблений — purple). Team Up 1: «Make a colour wheel» — можна намалювати коло з кольорами.',
+ html:()=>HUD('WORLD 8-3','FAVOURITE COLOUR','fav')+AB(9.05,1.08,3.9,'022','Listen & repeat')
+  +P('lingo-px',.5,1.15,null,2.2)+B(2.35,1.25,5.6,.95,{act:'say:What\'s your favourite colour?',t:'What’s your favourite colour?',size:20})
+  +C10.map((c,i)=>S(2.45+(i%5)*1.65,2.5+Math.floor(i/5)*1.7,1.45,1.35,HEART(COL[c]),'fav:'+c)).join('')
+  +(ST.fav?S(10.75,2.5,2.2,2,HEART(COL[ST.fav]))+B(10.55,4.6,2.6,.75,{fill:GOLD,t:ST.fav+'!',size:24,act:'say:'+ST.fav}):'')},
+
+/* WORLD 9 — What colour is it? (p.18–19) */
+{key:'u2g',bg:'bg_lilac',hint:'▶ 023–024 — What colour is it? ▶ 025 — пісенька. Натисніть картинку: What colour is it? — It’s green!',
+ notes:'Listen and learn (023), repeat (024), song «What colour is it?» (025; 026 — мінусовка).\nНатискаємо картинку: голос питає, Анфіса відповідає It’s… (голос підтверджує).',
+ html:()=>HUD('WORLD 9-1','WHAT COLOUR IS IT?','u2g')+AB(.6,1.2,3.9,'023','Listen & learn')+AB(.6,2.05,3.9,'024','Listen & repeat')+AB(.6,2.9,3.9,'025','Song: What colour?')+AB(.6,3.75,3.9,'026','Sing along!')
+  +P('lingo-px',1.3,4.6,null,1.95)
+  +[['apple','red'],['leaf','green'],['butterfly','blue'],['blossom','pink'],['bear','brown'],['blackcat','black']].map(([k,c],i)=>B(5.05+(i%3)*2.7,1.2+Math.floor(i/3)*2.65,2.4,2.4,{act:'col:'+c,html:PA(k,.3,.3,1.8,1.8)})).join('')},
+{key:'paint',bg:'bg_sky',hint:'Обери фарбу (внизу), потім натисни на картинку — вона розфарбується. What colour is it? — It’s red!',
+ notes:'Trace and say the colours → у нас: розфарбовуємо. Анфіса обирає фарбу і каже колір, потім фарбує.\nВчитель питає: What colour is the fish? — It’s blue!',
+ html:()=>{let h=HUD('WORLD 9-2','PAINT IT!','paint');
+  Object.keys(SHAPES).forEach((s,i)=>h+=S(.9+i*3.05,1.25,2.6,3.05,SHAPES[s](COL[ST.painted[s]]||'#FFFFFF'),'paint:'+s));
+  C10.forEach((c,i)=>h+=`<div class="a${ST.brush===c?' glow':''}" data-act="brush:${c}" style="${box(.55+i*1.24,4.95,1.1,1.45)}">${P('pot_'+c,0,0,1.1,1.45,{style:'position:absolute'})}</div>`);
+  return h;}},
+
+/* WORLD 10 — black, white, pink, brown (p.20) */
+{key:'u2c',bg:'bg_sky',hint:'▶ 027 — ще 4 кольори. Натисніть на фарбу — колір прозвучить.',
+ notes:'Listen, point and repeat (027): black, white, pink, brown. Match and say — шукаємо в кімнаті.',
+ html:()=>HUD('WORLD 10-1','MORE COLOURS','u2c')+AB(9.05,1.08,3.9,'027','Listen & repeat')
+  +C4.map((c,i)=>B(.85+i*3.05,2.05,2.6,4,{act:'say:'+c,html:PA('pot_'+c,.3,.25,2,2.6)+`<div class="blk" style="${box(.2,3.05,2.15,.72)}background:${COL[c]};border-width:2px;color:${c==='white'?NAVY:WHITE};font-size:26px">${c}</div>`})).join('')},
+{key:'animals',bg:'bg_sand',hint:'Котик питає Where’s the black cat? — Анфіса натискає. ▶ 028 — Listen and tick.',
+ notes:'Listen and tick (028) → у нас: знайди тваринку. Where’s the pink bird? — Here it is!\nЗапитайте ще: What colour is the rabbit? — It’s white!',
+ html:()=>{const r=ST.an<4?ANIM[AORD[ST.an]]:null;let h=HUD('WORLD 10-2','WHERE IS IT?','animals')+AB(9.05,1.08,3.9,'028','Listen & tick');
+  if(r)h+=B(2.4,1.1,5.6,.85,{act:`say:Where's the ${r[1]}?`,html:T(.1,0,4.8,.8,`Where’s the ${r[1]}?`,{size:24})+PA('speaker',4.9,.15,.5,.5)});
+  ANIM.forEach(([k,w],i)=>h+=B(.8+i*3.05,2.3,2.65,2.65,{act:'an:'+i,html:PA(k,.25,.25,2.1,2.1)})+T(.8+i*3.05,5.05,2.65,.55,w,{size:18}));
+  return h+P('lingo-px',.4,.95,null,1.2);}},
+
+/* WORLD 11 — numbers 4, 5, 6 (p.21) */
+{key:'n6',bg:'bg_lilac',hint:'▶ 029 / 030 — числа і лічилка. Натисніть на число або на кульки — котик рахує.',
+ notes:'Listen, point and repeat (029), chant (030). four red, five green, six pink — рахуємо кульки.',
+ html:()=>HUD('WORLD 11-1','4  5  6','n6')+AB(.6,1.1,3.6,'029','Listen & repeat')+AB(4.5,1.1,3,'030','Chant')
+  +[['red',4],['green',5],['pink',6]].map(([c,n],i)=>{const x=.7+i*4.15;
+   return B(x,1.95,1.6,2,{fill:TILE[i+2],t:String(n),font:'px',size:44,color:WHITE,act:'say:'+NUM[n]})+T(x+1.85,2.3,2,1.2,NUM[n],{size:30,left:1})
+    +B(x,4.15,3.75,2.1,{act:`say:${NUM[n]} ${c} balloons`,html:Array.from({length:n},(_,j)=>S(.12+j*(3.45/n),.2,3.45/n-.04,1.65,BAL(COL[c]))).join('')});}).join('')},
+COUNT('cnt6a','WORLD 11-2','ruler',5,[4,5,6],'cnt6b'),
+COUNT('cnt6b','WORLD 11-3','book',6,[4,5,6],'st2'),
+
+/* WORLD 12 — story «What's your favourite colour?» (p.22–23) */
+{key:'st2',bg:'bg_jungle',hint:'▶ 031 — історія про хамелеонів. Натисніть на хамелеона — він скаже свій колір.',
+ notes:'Talk about the pictures: хамелеон змінює колір! Listen and point (031).\nWhat colour is it? — It’s green / pink / brown. What’s your favourite colour?\nЦінність: Show interest in the world around you — що ще змінює колір? (листя восени, небо…)',
+ html:()=>HUD('WORLD 12-1','CHAMELEONS','st2')+AB(.6,1.1,3.9,'031','Listen to the story')
+  +[['green',.7],['pink',4.75],['brown',8.8]].map(([c,x])=>S(x,2.15,3.8,2.6,CHAM(COL[c]),`say:I'm ${c}!`)+B(x+.9,4.95,2,.65,{fill:COL[c],t:c,size:22,color:WHITE,act:`say:It's ${c}!`})).join('')
+  +P('rainbow',9.5,.95,1.3,1.1)},
+VID('video2','v2','WORLD 12-2','hide'),
+{key:'hide',bg:'bg_sky',hint:'Хамелеон ховається! Котик каже колір — Анфіса натискає, де він сховався. Here I am!',
+ notes:'Look and match (у книжці) → у нас: «Де хамелеон?» I’m pink! Where am I? — на квітах. Green — на листі, brown — на дереві.',
+ html:()=>{const R=ST.hr<3?HIDE[ST.hr]:null;let h=HUD('WORLD 12-3','WHERE AM I?','hide');
+  if(R)h+=B(2.6,1.1,6.4,.85,{act:`say:I'm ${R[0]}! Where am I?`,html:T(.1,0,5.6,.8,`I’m ${R[0]}! Where am I?`,{size:24})+PA('speaker',5.7,.15,.5,.5)});
+  [['flowers','#FCE4EC','blossom','pink'],['leaves','#E3F4DF','leaf','green'],['tree','#EFE3D3','tree','brown']].forEach(([n,bg,ic,c],i)=>{const x=.75+i*4.1;
+   h+=B(x,2.2,3.7,3.9,{fill:bg,act:'hide:'+n,html:[0,1,2,3].map(j=>PA(ic,.2+(j%2)*1.7,.2+Math.floor(j/2)*1.75,1.5,1.5)).join('')+(ST.hd.includes(n)?S(.3,1.05,3.1,2.1,CHAM(COL[c])):'')});});
+  return h+P('lingo-px',.4,.95,null,1.2);}},
+
+/* WORLD 13 — phonics Dd (p.23) */
+{key:'dd',bg:'bg_lilac',hint:'▶ 032 / 033 — літера D. Натисніть: D — doll, dinosaur!',
+ notes:'Listen, point and repeat (032), chant (033). d-d-doll, d-d-dinosaur. «Пишемо» D пальцем у повітрі.',
+ html:()=>HUD('WORLD 13-1','D  d','dd')+AB(.6,1.1,3.6,'032','Listen & repeat')+AB(4.5,1.1,3,'033','Chant')
+  +B(.8,2.05,4.4,4.2,{fill:PINK,t:'Dd',size:120,color:WHITE,act:'say:D'})+CARD(5.7,2.05,3.3,4.2,'doll','doll',{say:'D. doll'})+CARD(9.4,2.05,3.3,4.2,'dinosaur','dinosaur',{say:'D. dinosaur',size:20})},
+FIND('findD','WORLD 13-2','FIND D AND d',FINDD,['D','d'],'fd','D, d — doll, dinosaur!'),
+
+{key:'win',bg:'bg_yes',hint:'Підсумок: що ми вивчили? Порахуйте Lingo Coins. Далі — пам’ятка для батьків.',
+ notes:'Підсумок: What’s your favourite colour? What is it? (показуємо річ) — It’s a pencil!\nBye-bye, Anfisa! See you!',
+ html:()=>T(2.2,.55,8.9,1.2,'YOU WIN!',{font:'px',size:54,color:WHITE,sh:NAVY,nowrap:1})+P('trophy',4.9,2,3.5,3.5)+P('lingo-px',.8,2.35,null,4.3)+P('palette',9.3,3.3,2.3,2.3)
+  +[[4,2.3],[8.6,2],[4.6,5],[8.1,5.2]].map(([x,y])=>P('coin',x,y,.7,.7)).join('')+T(3.9,5.75,5.5,.8,'Great job, Anfisa!',{size:32,act:'say:Great job, Anfisa! Bye-bye!'})+NAV(10.1,6.55,2.9,'MAP','go:map',1)},
+{key:'parents',bg:'bg_lilac',hint:'Пам’ятка для батьків — можна зробити скриншот і надіслати.',
+ notes:'Пам’ятка для батьків: слова з перекладом і 4 ігри вдома. Окремі картинки PNG — у папці уроку.',
+ html:()=>HUD('PARENTS','FOR PARENTS','parents')+`<div class="memo">
+<div><h4>Unit 1 · Let’s learn!</h4><p><b>bag</b> <i>рюкзак</i> · <b>book</b> <i>книжка</i> · <b>notebook</b> <i>зошит</i> · <b>ruler</b> <i>лінійка</i> · <b>crayon</b> <i>воскова крейдочка</i> · <b>pencil</b> <i>олівець</i></p>
+<p><b>desk</b> <i>парта</i> · <b>chair</b> <i>стілець</i> · <b>board</b> <i>дошка</i> · <b>bookshelf</b> <i>книжкова полиця</i></p>
+<p><b>Where’s my…?</b> <i>Де мій…?</i> — <b>Here it is!</b> <i>Ось!</i> — <b>Thanks!</b> <i>Дякую!</i></p><p><b>It’s a pencil.</b> <i>Це олівець.</i></p>
+<p><b>1 one · 2 two · 3 three</b></p><p><b>Aa</b> apple, ant · <b>Bb</b> boat, butterfly · <b>Cc</b> crab, caterpillar</p></div>
+<div><h4>Unit 2 · Colours</h4><p><b>red</b> <i>червоний</i> · <b>orange</b> <i>помаранчевий</i> · <b>yellow</b> <i>жовтий</i> · <b>green</b> <i>зелений</i> · <b>blue</b> <i>синій</i> · <b>purple</b> <i>фіолетовий</i> · <b>black</b> <i>чорний</i> · <b>white</b> <i>білий</i> · <b>pink</b> <i>рожевий</i> · <b>brown</b> <i>коричневий</i></p>
+<p><b>What colour is it?</b> <i>Якого кольору?</i> — <b>It’s red.</b> <i>Червоний.</i></p><p><b>What’s your favourite colour?</b> <i>Який твій улюблений колір?</i> — <b>Blue!</b></p>
+<p><b>4 four · 5 five · 6 six</b></p><p><b>Dd</b> doll, dinosaur</p><p>Також знайомимось з абеткою (пісенька ABC) і числами 1–10.</p></div>
+<div><h4>Як повторити вдома (5 хв)</h4><p>1. <b>Хованки «Where’s my…?»</b> — сховайте олівець чи книжку. Анфіса знаходить: <b>Here it is!</b> — ви: <b>Thanks!</b></p>
+<p>2. <b>«Колір дня»</b> — шукайте вдома речі одного кольору: <b>It’s red!</b></p><p>3. <b>Рахуємо до 6</b> англійською — іграшки, ложки, сходинки.</p>
+<p>4. <b>«What is it?»</b> — покажіть шкільну річ, Анфіса каже: <b>It’s a ruler!</b></p><p>Хваліть англійською: <b>Well done! Super!</b> 💜</p><p style="margin-top:12px;color:#7C5AA1">Lingo English School</p></div></div>`},
+];
+const ORDER=SLIDES.map(s=>s.key);
+
+/* ---------- overlays ---------- */
+const YES={odd1:['odd2','book','It’s a book!'],odd2:['where','bag','It’s a bag!'],
+ cnt3a:['cnt3b','3','Three notebooks!'],cnt3b:['st1','2','Two chairs!'],st1:['video1','bird','The bird is the teacher!'],
+ bc1:['bc2','Bb','B — butterfly!'],bc2:['u2w','Cc','C — crab!'],cnt6a:['cnt6b','5','Five rulers!'],cnt6b:['st2','6','Six books!']};
+function ovGood(img,s,nxt,again){
+ const pic=img.svg?S(.22,.17,5.3,4.1,img.svg):(img.length<=2?T(-.03,-.03,5.8,4.5,img,{size:150,color:PURPLE}):PA(img,.22,.17,5.3,4.1));
+ return {bg:'bg_yes',html:T(.8,.6,5.5,1.3,'YES!',{font:'px',size:64,color:WHITE,sh:NAVY,left:1})+B(6.6,.9,5.8,4.5,{html:pic})
+  +T(.8,2.3,5.6,1.4,s,{size:30,act:'say:'+s})+[1,2,3].map(x=>P('coin',x,4,.8,.8)).join('')+T(3.9,4,1.4,.8,'+1',{font:'px',size:24})
+  +(again?NAV(5.6,6.15,3.4,'AGAIN',again,1):'')+NAV(9.4,6.15,3,'NEXT','go:'+nxt),say:s};}
+function ovOops(){return {bg:'bg_oops',html:T(.8,.9,6,1.3,'OOPS!',{font:'px',size:60,color:PINK,sh:NAVY,left:1})+T(.8,2.5,6,1,'Try again!',{size:40})
+  +P('lingo-px-l',8.2,1.4,null,4.6)+P('think',7.1,1.2,1.3,1.3)+NAV(.9,4.4,4.2,'TRY AGAIN','close',1),say:'Oops! Try again!'};}
+const nextKey=()=>ORDER[ST.i+1]||'map';
+
+/* ---------- render ---------- */
+function render(){
+  const s=SLIDES[ST.i];
+  if(!ST.seen.includes(s.key))ST.seen.push(s.key);
+  stage.style.backgroundImage=BG(s.bg);
+  stage.innerHTML=s.html()+HINT(s.hint).replace('class="hint"',s.bg==='bg_yes'?'class="hint dk"':'class="hint"');
+  $('#cnt').textContent=(ST.i+1)+' / '+SLIDES.length;
+  $('#cc').textContent=ST.coins;
+  frame.classList.toggle('nohint',!ST.hint);
+  $('#bHint').textContent='Підказки: '+(ST.hint?'так':'ні');
+  if(!$('#notes').hidden)showNotes();
+}
+function openOv(o){ov.style.backgroundImage=BG(o.bg);ov.innerHTML=o.html;ov.hidden=false;if(o.say)say(o.say);}
+function closeOv(){ov.hidden=true;ov.innerHTML='';render();}
+function go(k){const i=typeof k==='number'?k:ORDER.indexOf(k);if(i<0||i>=SLIDES.length)return;ov.hidden=true;stopA();ST.i=i;render();}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3600);}
+function showNotes(){const s=SLIDES[ST.i],n=$('#notes');n.innerHTML='';const h=document.createElement('h3');h.textContent='Нотатки вчителя · екран '+(ST.i+1);const p=document.createElement('div');p.textContent=s.notes;const b=document.createElement('button');b.textContent='Закрити';b.onclick=()=>n.hidden=true;n.append(h,p,b);n.hidden=false;}
+
+/* speech: a pleasant female English voice if the device has one */
+let VOICE=null;
+const FEM=['Google UK English Female','Libby','Sonia','Serena','Kate','Martha','Hazel','Susan','Samantha','Karen','Moira','Tessa','Fiona','Victoria','Female'];
+function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+  VOICE=FEM.map(n=>v.find(x=>x.name.includes(n))).find(Boolean)||v.find(x=>/en[-_]GB/i.test(x.lang))||v[0]||null;}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
+function say(t,pitch=1.1){stopA();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/’/g,"'"));if(VOICE)u.voice=VOICE;u.lang=VOICE?VOICE.lang:'en-GB';u.rate=.8;u.pitch=pitch;speechSynthesis.speak(u);}catch(e){toast('Звук недоступний у цьому браузері');}}
+function sayList(list,gap,each){let k=0;const step=()=>{if(k>=list.length)return;try{speechSynthesis.cancel();}catch(e){}const u=new SpeechSynthesisUtterance(list[k]);if(VOICE)u.voice=VOICE;u.lang=VOICE?VOICE.lang:'en-GB';u.rate=.85;u.pitch=1.1;try{speechSynthesis.speak(u);}catch(e){}if(each)each(k);k++;setTimeout(step,gap);};step();}
+
+/* textbook audio: audio/NNN.mp3 */
+let AUD=null,AUDN='';
+function stopA(){if(AUD){AUD.pause();AUD=null;}document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));AUDN='';}
+function playA(n){const was=AUDN;stopA();try{speechSynthesis.cancel();}catch(e){}if(was===n)return;
+  const a=new Audio('audio/'+n+'.mp3');AUD=a;AUDN=n;document.querySelectorAll('.aud'+n).forEach(e=>e.classList.add('playing'));
+  a.onended=()=>{if(AUD===a)stopA();};a.onerror=()=>{if(AUD===a)stopA();toast('Трек '+n+' ще не додано — викладачка надішле mp3, і він заграє тут.');};
+  a.play().catch(()=>{});}
+
+/* clicks */
+frame.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const s=el.dataset.act,k=s.indexOf(':'),a=k<0?s:s.slice(0,k),b=k<0?'':s.slice(k+1);
+  el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+  const key=SLIDES[ST.i].key;
+  if(a==='go')go(b);
+  else if(a==='close')closeOv();
+  else if(a==='say')say(b);
+  else if(a==='aud')playA(b);
+  else if(a==='ans'){const [r,ok]=b.split(':');if(ok==='1'){win(r);const y=YES[r];openOv(ovGood(y[1],y[2],y[0]));}else openOv(ovOops());}
+  else if(a==='count10')sayList(NUM.slice(1),800,i=>{document.querySelectorAll('.flag').forEach(f=>f.classList.remove('on'));const f=$('#fl'+i);if(f)f.classList.add('on');});
+  else if(a==='count'){const n=+b;sayList(NUM.slice(1,n+1),750);}
+  else if(a==='spot'){const i=+b,R=WHERE[ST.wh.r%WHERE.length];if(!ST.wh.open.includes(i))ST.wh.open.push(i);render();
+    if(R.at[i]===R.t){win('where');say('Here it is! Thanks!');setTimeout(()=>{openOv(ovGood(R.t,'Here it is! Thanks!','itsa','whereAgain'));},1400);}
+    else say(`It's ${art(R.at[i])} ${R.at[i]}. Where's my ${R.t}?`);}
+  else if(a==='whereAgain'){ST.wh={r:ST.wh.r+1,open:[]};closeOv();say(`Where's my ${WHERE[ST.wh.r%WHERE.length].t}?`);}
+  else if(a==='itsa'){say(`What is it?`);setTimeout(()=>say(`It's ${art(b)} ${b}!`),2600);}
+  else if(a==='col'){say('What colour is it?');setTimeout(()=>say(`It's ${b}!`),2600);}
+  else if(a==='pk'){if(!ST.pk.open.includes(+b))ST.pk.open.push(+b);render();if(ST.pk.open.length===1)say('What is it?');}
+  else if(a==='pkShow'){const k=PEEK[ST.pk.i%PEEK.length];ST.pk.open=[0,1,2,3,4,5];win('peek');render();say(`It's ${art(k)} ${k}!`);}
+  else if(a==='pkNext'){ST.pk={i:ST.pk.i+1,open:[]};render();say('What is it?');}
+  else if(a==='mem'){const i=+b,M=ST.mem;if(M.done.includes(i)||M.open.includes(i)||M.open.length>=2)return;M.open.push(i);say(`${art(M.order[i])} ${M.order[i]}`);render();
+    if(M.open.length===2){const [x,y]=M.open;if(M.order[x]===M.order[y]){M.done.push(x,y);M.open=[];setTimeout(()=>{say(`It's ${art(M.order[x])} ${M.order[x]}!`);render();
+        if(M.done.length===8){win('memory');setTimeout(()=>openOv(ovGood('bag','Well done!','u1c','memNew')),1300);}},600);}
+      else setTimeout(()=>{M.open=[];render();},1300);}}
+  else if(a==='memNew'){ST.mem={order:[],open:[],done:[]};closeOv();}
+  else if(a==='msGo'){ST.ms=-1;render();say('Close your eyes!');setTimeout(()=>{ST.ms=Math.floor(Math.random()*4);render();say("Open your eyes! What's missing?");},2600);}
+  else if(a==='msAns'){const i=+b;if(i===ST.ms){const k=U1C[i];win('missing');ST.ms=-1;openOv(ovGood(k,`The ${k}!`,'n3','close'));}else openOv(ovOops());}
+  else if(a==='tidy'){if(!ST.tidy.includes(b))ST.tidy.push(b);render();say(`${art(b)} ${b}! Thanks!`);if(ST.tidy.length===6){win('tidy');setTimeout(()=>openOv(ovGood('bag','Thanks! Great job!','abcw','tidyAgain')),1600);}}
+  else if(a==='tidyAgain'){ST.tidy=[];closeOv();}
+  else if(a==='find'){const [st,i,ok]=b.split(':');const L=SLIDES[ST.i];
+    if(ok==='1'){if(!ST[st].includes(+i))ST[st].push(+i);render();say(st==='fa'?'A!':'D!');
+      if(ST[st].length===8){win(key);setTimeout(()=>openOv(ovGood(st==='fa'?'Aa':'Dd',st==='fa'?'A, a — apple!':'D, d — doll, dinosaur!',nextKey(),st==='fa'?'faAgain':'fdAgain')),900);}}
+    else{say('Oops!');el.classList.remove('pop');el.classList.add('shake');}}
+  else if(a==='faAgain'){ST.fa=[];closeOv();}
+  else if(a==='fdAgain'){ST.fd=[];closeOv();}
+  else if(a==='tc'){const t=TOUCH[ST.tc];if(b===t){ST.popped=(ST.popped||[]).concat(b);ST.tc++;render();
+      if(ST.tc>=6){win('touch');say(`Yes! ${b}!`);setTimeout(()=>openOv(ovGood('party','You popped them all!','fav','tcAgain')),1300);}else say(`Yes! ${b}! Touch ${TOUCH[ST.tc]}!`);}
+    else{say(`Oops! Touch ${t}!`);el.classList.add('shake');}}
+  else if(a==='tcAgain'){ST.tc=0;ST.popped=[];closeOv();}
+  else if(a==='fav'){ST.fav=b;win('fav');render();say(`${b}! My favourite colour is ${b}!`);}
+  else if(a==='brush'){ST.brush=b;render();say(b);}
+  else if(a==='paint'){ST.painted[b]=ST.brush;render();say(`It's ${ST.brush}!`);if(Object.keys(ST.painted).length===4)win('paint');}
+  else if(a==='an'){const r=ANIM[AORD[ST.an]];if(ST.an>=4)return;if(ANIM[+b]===r){ST.an++;render();
+      if(ST.an>=4){win('animals');say(`Here it is! The ${r[1]}!`);setTimeout(()=>openOv(ovGood('flamingo','Well done!','n6','anAgain')),1500);}
+      else say(`Here it is! Where's the ${ANIM[AORD[ST.an]][1]}?`);}
+    else{say(`Oops! Where's the ${r[1]}?`);el.classList.add('shake');}}
+  else if(a==='anAgain'){ST.an=0;closeOv();}
+  else if(a==='hide'){const R=HIDE[ST.hr];if(!R)return;if(b===R[1]){ST.hd.push(b);ST.hr++;render();
+      if(ST.hr>=3){win('hide');say(`Here I am! I'm ${R[0]}!`);setTimeout(()=>openOv(ovGood({svg:CHAM(COL.green)},'Here I am!','dd','hideAgain')),1500);}
+      else say(`Here I am! I'm ${R[0]}! ... I'm ${HIDE[ST.hr][0]}! Where am I?`);}
+    else{say(`I'm ${R[0]}! Where am I?`);el.classList.add('shake');}}
+  else if(a==='hideAgain'){ST.hr=0;ST.hd=[];closeOv();}
+});
+$('#bPrev').onclick=()=>go(ST.i-1);
+$('#bNext').onclick=()=>go(ST.i+1);
+$('#bNotes').onclick=()=>$('#notes').hidden?showNotes():($('#notes').hidden=true);
+$('#bHint').onclick=()=>{ST.hint=!ST.hint;render();};
+$('#cc').parentElement.title='Lingo Coins: +1 за кожну пройдену гру';
+function fsToggle(){const d=document,el=d.documentElement;
+  try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}
+   const r=(el.requestFullscreen||el.webkitRequestFullscreen);if(!r)throw 0;const p=r.call(el);if(p&&p.catch)p.catch(()=>toast('Повний екран тут заблоковано — відкрийте сторінку в браузері'));}
+  catch(e){toast('Повний екран тут заблоковано — відкрийте сторінку в браузері');}}
+$('#bFs').onclick=fsToggle;
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='VIDEO')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();ov.hidden?go(ST.i+1):closeOv();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();ov.hidden?go(ST.i-1):closeOv();}
+  else if(e.key==='Escape'){if(!ov.hidden)closeOv();$('#notes').hidden=true;}
+  else if(e.key==='f'||e.key==='F')fsToggle();
+});
+function fit(){const W=innerWidth,H=innerHeight,s=Math.min(W/1280,H/776);frame.style.transform=`scale(${s})`;frame.style.left=((W-1280*s)/2)+'px';frame.style.top=((H-776*s)/2)+'px';}
+addEventListener('resize',fit);fit();
+const start=d=>{if(d&&typeof d.i==='number')ST=Object.assign(ST,d);render();};
+window.claude?.hot?.snapshot?.(()=>ST);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
