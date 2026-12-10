@@ -72,7 +72,7 @@ img.a{pointer-events:none}
 const NAVY='#152547',WHITE='#FFFFFF',GOLD='#EDC35F',PURPLE='#7C5AA1',PINK='#E86A92',BLUE='#2F80ED',GREEN='#3E9A36',ORANGE='#F2994A';
 const TILE=[PINK,BLUE,GREEN,ORANGE,PURPLE];
 /* Videos: put a file name (video/story1.mp4) or a YouTube link here when the teacher sends them. */
-const VIDEOS={v1:{title:'Teacher’s helper',src:''},v2:{title:'What’s your favourite colour?',src:''}};
+const VIDEOS={v1:{title:'Teacher’s helper',src:'https://www.youtube.com/watch?v=bVlnxsLK0e8'},v2:{title:'What’s your favourite colour?',src:'https://www.youtube.com/watch?v=0Nf6JiIangM'}};
 const COL={red:'#E53935',orange:'#FB8C00',yellow:'#FDD835',green:'#43A047',blue:'#1E88E5',purple:'#8E44AD',black:'#222222',white:'#FFFFFF',pink:'#F48FB1',brown:'#8D5A2B'};
 const U1=['bag','book','notebook','ruler','crayon','pencil'],U1C=['desk','chair','board','bookshelf'];
 const C6=['red','orange','yellow','green','blue','purple'],C4=['black','white','pink','brown'],C10=[...C6,...C4];
@@ -161,7 +161,7 @@ const VID=(key,v,tag,next)=>({key,bg:'bg_night',hint:'',
  notes:`Відео «${VIDEOS[v].title}». Дивимось 2 рази: 1) просто дивимось; 2) Анфіса показує пальчиком і повторює слова за героями.\nЯкщо відео ще немає — пропустіть цей екран (▶).`,
  html:()=>{const src=VIDEOS[v].src;let inner;
   if(src&&!/^https?:/.test(src))inner=`<video src="${esc(src)}" controls playsinline style="${box(2.45,1.35,8.43,4.74)}position:absolute;background:#000;border:3px solid ${NAVY}"></video>`;
-  else if(src)inner=`<a href="${esc(src)}" target="_blank" rel="noopener" class="a" style="${box(2.45,1.35,8.43,4.74)}background:#0F0A24;border:3px solid ${NAVY};display:block;text-decoration:none"><span class="blk" style="${box(3.5,1.4,1.45,1.45)}border-radius:50%;background:${GOLD};border-width:4px"><span class="tri" style="border-top-width:26px;border-bottom-width:26px;border-left-width:42px;margin-left:10px"></span></span><span class="tx" style="${box(0,3.55,8.43,.9)}color:#C9B6F0;font-size:22px">Відео відкриється в новій вкладці</span></a>`;
+  else if(src)inner=`<a href="${esc(src)}" target="_blank" rel="noopener" class="a" style="${box(2.45,1.35,8.43,4.74)}background:#0F0A24;border:3px solid ${NAVY};display:block;text-decoration:none"><span class="blk" style="${box(3.5,1.4,1.45,1.45)}border-radius:50%;background:${GOLD};border-width:4px"><span class="tri" style="border-top-width:26px;border-bottom-width:26px;border-left-width:42px;margin-left:10px"></span></span><span class="tx" style="${box(0,.45,8.43,.8)}color:#fff;font-size:30px;font-weight:900">${esc(VIDEOS[v].title)}</span><span class="tx" style="${box(0,3.55,8.43,.9)}color:#C9B6F0;font-size:22px">▶ YouTube — відкриється в новій вкладці</span></a>`;
   else inner=`<div class="a" style="${box(2.45,1.35,8.43,4.74)}background:#0F0A24;border:3px solid ${NAVY}"></div>`+T(2.45,2.6,8.43,2.2,`🎬 «${VIDEOS[v].title}»\nВідео додамо, щойно викладачка його надішле`,{size:20,color:'#C9B6F0'});
   return HUD(tag,'WATCH!',key,1)+`<div class="a" style="${box(2.25,1.15,8.83,5.15)}background:#3A2A5C;border:5px solid ${GOLD}"></div>`+inner+P('lingo-px',.25,4.15,null,2.6)+P('popcorn',11.35,4.4,1.7,1.9)+NAV(9.6,6.45,3.2,'NEXT','go:'+next);}});
 const COUNT=(key,tag,img,n,opts,next)=>({key,bg:'bg_sky',hint:`Натисніть на рамку з картинками — котик рахує разом з Анфісою. Потім Анфіса обирає число.`,

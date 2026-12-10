@@ -4,3 +4,6 @@ textbooks/*
 
 __pycache__/
 *.pyc
+
+# Аудіо з підручників — лише в опублікованих артефактах і локально (авторське право)
+teaching/presentations/**/audio/*.mp3
