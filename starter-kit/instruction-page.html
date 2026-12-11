@@ -1,152 +1,329 @@
-<title>Lingo Teaching Studio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600&display=swap">
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lingo Teaching Studio: інструкція з нуля</title>
+<meta name="claude:search" content="Покрокова інструкція з нуля для вчителів англійської школи: що скачати, де взяти і як налаштувати ШІ-асистента Claude для підготовки уроків. Google Chrome, застосунок Claude, реєстрація на GitHub, GitHub Desktop, публікація студії, перша сесія і розширення Claude у Chrome — з посиланнями, скриншотами й галочками. Є варіанти для своєї і спільної підписки, для Windows і Mac, і розділ для адміністраторки.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* Layout: one reading column, steps as a checklist on a light grid-paper ground (як картки слів Lingo) */
-:root{
-  --bg:#F6F2FC; --paper:#FFFFFF; --grid:#E6DCF6; --ink:#152547; --muted:#55607E;
-  --lilac:#E1D4F8; --accent:#7C5AA1; --olive:#C4CBA7; --olive-ink:#4E5536; --gold:#EDC35F;
-  --line:#D9CCEF; --code:#F1ECFA;
-  --display:"Playfair Display",Georgia,"Times New Roman",serif;
-  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --hand:"Caveat","Comic Sans MS",cursive;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#17142A; --paper:#211D38; --grid:#2A2547; --ink:#ECE6FA; --muted:#B5ADD0;
-  --lilac:#3A3163; --accent:#C3A8F0; --olive:#4D553A; --olive-ink:#DCE3BF; --gold:#E9C46A;
-  --line:#3B3460; --code:#2A2547; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#17142A; --paper:#211D38; --grid:#2A2547; --ink:#ECE6FA; --muted:#B5ADD0;
-  --lilac:#3A3163; --accent:#C3A8F0; --olive:#4D553A; --olive-ink:#DCE3BF; --gold:#E9C46A;
-  --line:#3B3460; --code:#2A2547; color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:28px 28px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
-.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-header{background:var(--lilac);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:8px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px}
+/* VOICE a patient colleague sitting next to you: plain words, one action per line, every link clickable
+   IDEA a printed setup checklist pinned into a lilac grid-paper planner; each step is a card you tick off
+   PICTURE real screenshots of the download pages and dialogs inside each step, click to enlarge
+   COLOUR lilac grid paper, navy ink, purple accent, gold notes, olive step numbers
+   TYPE Playfair Display headings + Nunito text + Caveat handwritten hints
+   LAYOUT one reading column; sticky bar with progress and the two switches (subscription, Windows/Mac) */
+:root{--bg:#F6F2FC;--paper:#FFFFFF;--grid:#E6DCF6;--ink:#152547;--muted:#4F5A78;--lilac:#E1D4F8;--accent:#7C5AA1;--olive:#C4CBA7;--olive-ink:#3F4530;--gold:#EDC35F;--goldbg:#FFF4D6;--line:#D9CCEF;--code:#F1ECFA;--ok:#2E9E5B;--warn:#B3261E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17142A;--paper:#211D38;--grid:#2A2547;--ink:#ECE6FA;--muted:#B5ADD0;--lilac:#3A3163;--accent:#C3A8F0;--olive:#4D553A;--olive-ink:#DCE3BF;--gold:#E9C46A;--goldbg:#3A3220;--line:#3B3460;--code:#2A2547;--ok:#5CC98A;--warn:#FF8A80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17142A;--paper:#211D38;--grid:#2A2547;--ink:#ECE6FA;--muted:#B5ADD0;--lilac:#3A3163;--accent:#C3A8F0;--olive:#4D553A;--olive-ink:#DCE3BF;--gold:#E9C46A;--goldbg:#3A3220;--line:#3B3460;--code:#2A2547;--ok:#5CC98A;--warn:#FF8A80;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding:0 16px 64px}
+body.p-own .only-shared,body.p-shared .only-own,body.o-win .only-mac,body.o-mac .only-win{display:none!important}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{margin-top:28px;background:var(--lilac);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px/1 'Playfair Display',Georgia,serif}
+.brand small{font:600 14px/1 'Nunito',sans-serif}
 .flag{width:30px;height:22px;border-radius:3px;flex:none}
-h1{font-family:var(--display);font-size:clamp(30px,6vw,44px);line-height:1.1;margin:4px 0 0;text-wrap:balance}
-.lead{margin:0;max-width:62ch}
-.hand{font-family:var(--hand);font-size:24px;color:var(--accent);margin:0}
-section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 22px}
-h2{font-family:var(--display);font-size:24px;margin:0 0 10px;text-wrap:balance}
-h3{font-size:18px;margin:0}
+h1{font:800 clamp(30px,6vw,44px)/1.1 'Playfair Display',Georgia,serif;margin:4px 0 0;text-wrap:balance}
+.lead{margin:0;max-width:64ch}
+.hand{font:700 25px/1.2 'Caveat',cursive;color:var(--accent);margin:0}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -16px;padding:10px 16px}
+.bar .in{max-width:820px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.seg{display:inline-flex;border:2px solid var(--accent);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:var(--paper);color:var(--ink);font:800 15px/1 'Nunito',sans-serif;padding:9px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--accent)}
+.prog i{display:block;width:120px;height:8px;border-radius:8px;background:var(--lilac);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+section,.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+h2{font:800 26px/1.2 'Playfair Display',Georgia,serif;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:16px 0 6px}
 p{margin:0 0 10px}
-ul,ol{margin:0;padding-left:22px}
-li{margin:4px 0}
-.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.need div{background:var(--code);border-radius:12px;padding:12px 14px;min-width:0}
+ul,ol{margin:0 0 10px;padding-left:24px}
+li{margin:5px 0}
+li::marker{font-weight:800;color:var(--accent)}
+.need{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+.need div{background:var(--code);border-radius:12px;padding:12px 14px}
 .need b{display:block}
-.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
-.step{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}
-.step input{width:22px;height:22px;margin-top:3px;accent-color:var(--accent)}
-.step input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.step.done{background:var(--code)}
-.step.done h3{text-decoration:line-through;color:var(--muted)}
-.step .body{min-width:0}
-.num{display:inline-block;min-width:26px;padding:0 7px;border-radius:999px;background:var(--olive);color:var(--olive-ink);font-weight:800;font-size:14px;text-align:center;margin-right:6px}
-.tag{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted);margin-left:6px}
-code,kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:0.9em;background:var(--code);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
-.prompt{position:relative}
-.prompt pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:340px;overflow:auto;white-space:pre-wrap;font-family:var(--body);font-size:15px;margin:10px 0 0}
-button{font-family:var(--body);font-weight:800;font-size:16px;border:0;border-radius:999px;padding:10px 18px;background:var(--accent);color:var(--paper);cursor:pointer}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.copied{margin-left:10px;color:var(--olive-ink);font-weight:700}
+.map{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.map a{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px;text-decoration:none;color:var(--ink)}
+.map a span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--olive);color:var(--olive-ink);font-size:13px;font-weight:900}
+.map a.done span{background:var(--ok);color:#fff}
+.step{scroll-margin-top:120px}
+.step.done{border-color:var(--ok)}
+.sh{display:flex;gap:12px;align-items:flex-start}
+.sh .num{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--olive);color:var(--olive-ink);font:900 18px/1 'Nunito',sans-serif;margin-top:2px}
+.step.done .sh .num{background:var(--ok);color:#fff}
+.sh h2{margin:0;flex:1}
+.time{display:inline-block;font:700 14px/1 'Nunito',sans-serif;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);margin-top:6px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--code);font-weight:800;cursor:pointer;width:fit-content}
+.chk input{width:22px;height:22px;accent-color:var(--ok);margin:0}
+.note{border-left:4px solid var(--gold);padding:10px 14px;background:var(--goldbg);border-radius:0 12px 12px 0;margin:10px 0}
+.note.warn{border-left-color:var(--warn)}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.tag{display:inline-block;font:800 13px/1.3 'Nunito',sans-serif;border-radius:999px;padding:2px 10px;background:var(--lilac);color:var(--ink);margin-right:6px;vertical-align:1px}
+kbd,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:0 6px;overflow-wrap:anywhere}
+.btn{font-weight:800}
+.shot{margin:12px 0 4px;padding:0;border:0;background:none;display:block;width:100%;cursor:zoom-in;text-align:left}
+.shot img{display:block;max-width:100%;max-height:340px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.shot figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.shots2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--paper);text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:800;margin:4px 0 8px}
+.go::after{content:"↗";font-weight:900}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+details[open]{padding-bottom:18px}
+summary{cursor:pointer;font:800 22px/1.3 'Playfair Display',Georgia,serif;padding:18px 0;list-style-position:outside}
+.admin{border:2px solid var(--accent)}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-td:first-child{white-space:nowrap;font-weight:700}
-.note{border-left:4px solid var(--gold);padding:8px 12px;background:var(--code);border-radius:0 10px 10px 0}
-.progress{font-weight:800;color:var(--accent)}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td:first-child{font-weight:800;white-space:nowrap}
+.prompt pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:320px;overflow:auto;white-space:pre-wrap;font:15px/1.5 'Nunito',sans-serif;margin:10px 0 0}
+button.copy{font:800 16px/1 'Nunito',sans-serif;border:0;border-radius:999px;padding:11px 18px;background:var(--accent);color:var(--paper);cursor:pointer}
+.copied{margin-left:10px;color:var(--ok);font-weight:800}
+.faq dt{font-weight:800;margin-top:12px}
+.faq dd{margin:2px 0 0 0;color:var(--ink)}
+#zoom{position:fixed;inset:0;z-index:20;background:#152547E6;display:grid;place-items:center;padding:16px;border:0;width:100%;cursor:zoom-out}
+#zoom img{max-width:100%;max-height:92vh;background:#fff;border-radius:12px}
 footer{color:var(--muted);font-size:14px;text-align:center}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media (max-width:560px){.need{grid-template-columns:1fr}.prog{margin-left:0}.prog i{width:80px}section,.card{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body class="p-own o-win">
+<div class="bar"><div class="in">
+ <div class="sw">Підписка: <span class="seg" role="group" aria-label="Підписка"><button data-p="own" aria-pressed="true">своя</button><button data-p="shared" aria-pressed="false">спільна</button></span></div>
+ <div class="sw">Комп’ютер: <span class="seg" role="group" aria-label="Комп’ютер"><button data-o="win" aria-pressed="true">Windows</button><button data-o="mac" aria-pressed="false">Mac</button></span></div>
+ <div class="prog"><span id="progT">Готово 0 з 10</span><i><b id="progB"></b></i></div>
+</div></div>
+
 <div class="wrap">
 <header>
-  <div class="brand"><svg class="flag" viewBox="0 0 60 44" aria-hidden="true"><rect width="60" height="44" fill="#1F3A8A"/><path d="M0 0L60 44M60 0L0 44" stroke="#fff" stroke-width="9"/><path d="M0 0L60 44M60 0L0 44" stroke="#C8102E" stroke-width="4"/><path d="M30 0V44M0 22H60" stroke="#fff" stroke-width="13"/><path d="M30 0V44M0 22H60" stroke="#C8102E" stroke-width="7"/></svg>lingo <span style="font-family:var(--body);font-weight:600;font-size:14px">english school</span></div>
-  <h1>Ваша AI-студія для підготовки уроків</h1>
-  <p class="lead">Інструкція для викладачів Lingo. Один раз налаштовуєте, і далі Claude готує уроки на 60 хвилин, презентації та вправи для ReadyTo, Wordwall, Quizlet і Baamboozle у стилі школи.</p>
-  <p class="hand">Налаштування: 30–40 хвилин, один раз</p>
+ <div class="brand"><svg class="flag" viewBox="0 0 60 44" aria-hidden="true"><rect width="60" height="44" fill="#1F3A8A"/><path d="M0 0L60 44M60 0L0 44" stroke="#fff" stroke-width="9"/><path d="M0 0L60 44M60 0L0 44" stroke="#C8102E" stroke-width="4"/><path d="M30 0V44M0 22H60" stroke="#fff" stroke-width="13"/><path d="M30 0V44M0 22H60" stroke="#C8102E" stroke-width="7"/></svg>lingo <small>english school</small></div>
+ <h1>Claude для підготовки уроків: інструкція з нуля</h1>
+ <p class="lead">Що скачати, де взяти і що натискати, крок за кроком. Угорі оберіть свою підписку і свій комп’ютер — інструкція підлаштується. Ставте галочки: прогрес збережеться, можна зупинитися й повернутися.</p>
+ <p class="hand">≈ 40–50 хвилин, один раз. Далі — лише користуватися.</p>
 </header>
 
 <section>
-  <h2>Що знадобиться</h2>
-  <div class="need">
-    <div><b>Комп'ютер</b>Windows 10/11 або Mac</div>
-    <div><b>Підписка Claude</b>Pro або вище (без неї Claude Code не працює)</div>
-    <div><b>Google Chrome</b>для роботи Claude в ReadyTo</div>
-    <div><b>Архів студії</b><code>Lingo-Teaching-Studio-Kit.zip</code> — надішле колега</div>
-  </div>
-  <p class="note" style="margin-top:12px">Паролі нікому не надсилайте, і Claude теж. Він працює у вашому браузері там, де ви вже увійшли.</p>
+ <h2>Що знадобиться</h2>
+ <div class="need">
+  <div><b>Комп’ютер</b>Windows 10/11 або Mac. Телефон для налаштування не підходить.</div>
+  <div><b>Своя пошта</b>Для реєстрації на GitHub (і в Claude, якщо підписка своя).</div>
+  <div class="only-own"><b>Банківська картка</b>Для підписки Claude Pro: $20 на місяць + податок.</div>
+  <div class="only-shared"><b>Адміністраторка поруч</b>Вона один раз увійде в спільний акаунт на вашому комп’ютері.</div>
+  <div><b>Архів студії</b><code>Lingo-Teaching-Studio-Kit.zip</code> — я надішлю в чат.</div>
+ </div>
+ <div class="note warn"><p><b>Паролі й коди — нікому.</b> Ні в загальний чат, ні Claude, ні у файли студії. Claude паролі не потрібні: він працює там, де ви вже увійшли самі.</p></div>
+ <p style="margin-top:12px"><b>Кроки:</b></p>
+ <nav class="map" id="map" aria-label="Кроки">
+  <a href="#s1"><span>1</span>Chrome</a><a href="#s2"><span>2</span>Підписка</a><a href="#s3"><span>3</span>Застосунок Claude</a><a href="#s4"><span>4</span>Акаунт GitHub</a><a href="#s5"><span>5</span>GitHub Desktop</a><a href="#s6"><span>6</span>Студія на GitHub</a><a href="#s7"><span>7</span>GitHub → Claude</a><a href="#s8"><span>8</span>Перша сесія</a><a href="#s9"><span>9</span>Claude у Chrome</a><a href="#s10"><span>10</span>Перевірка</a>
+ </nav>
+ <p class="sm" style="margin:10px 0 0;font-size:15px;color:var(--muted)">Назви кнопок англійською — як на сайтах. Вони можуть трохи відрізнятися: шукайте схожі.</p>
 </section>
 
-<section>
-  <h2>Кроки <span class="progress" id="progress"></span></h2>
-  <ol class="steps" id="steps">
-    <li class="step"><input type="checkbox" id="s1" aria-label="Крок 1 виконано"><div class="body">
-      <h3><span class="num">1</span>Claude і застосунок для комп'ютера</h3>
-      <ul><li>Увійдіть на <b>claude.ai</b>. Перевірте, що план платний (Settings → Billing).</li>
-      <li>Завантажте застосунок: <b>claude.ai/download</b> → встановіть → увійдіть тим самим акаунтом.</li></ul></div></li>
+<details class="admin only-shared" id="admin">
+ <summary>Для адміністраторки спільної підписки (один раз, до зустрічі)</summary>
+ <p>Ці кроки робить одна людина — та, що оплачує спільну підписку. Колегам їх робити не треба.</p>
+ <h3>А. Підписка Claude</h3>
+ <ol>
+  <li>Відкрийте <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> → зареєструйтеся на робочу пошту школи.</li>
+  <li>Оформіть <b>Pro</b>: <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a> → Pro (або в claude.ai: ваше ім’я ліворуч унизу → <b>Upgrade plan</b>).</li>
+ </ol>
+ <h3>Б. Організація школи на GitHub (безкоштовно)</h3>
+ <ol>
+  <li>Зареєструйтеся на GitHub, якщо ще не маєте акаунта (як у кроці 4 нижче).</li>
+  <li>Створіть організацію: <a href="https://github.com/account/organizations/new?plan=free" target="_blank" rel="noopener">github.com/account/organizations/new?plan=free</a> → назва, наприклад <code>lingo-english-school</code> → пошта → <b>My personal account</b> → <b>Next</b> → запрошення можна пропустити → <b>Complete setup</b>.</li>
+  <li>Організація → <b>Settings</b> → <b>Member privileges</b>:
+   <ul><li><b>Base permissions</b> → <b>No permission</b> — тоді кожна бачить лише свою студію;</li>
+   <li><b>Repository creation</b> → поставте галочку <b>Private</b> — щоб колеги могли публікувати свої студії.</li></ul></li>
+  <li>Колеги надішлють вам свій <b>username</b> на GitHub (не пароль!). Організація → <b>People</b> → <b>Invite member</b> → username → роль <b>Member</b> → <b>Send invitation</b>.</li>
+ </ol>
+ <h3>В. Зв’язати спільний Claude з GitHub</h3>
+ <ol>
+  <li>У своєму браузері, де ви увійшли в спільний акаунт Claude: <a href="https://claude.ai/connect-github" target="_blank" rel="noopener">claude.ai/connect-github</a> → увійдіть своїм GitHub → <b>Authorize</b>.</li>
+  <li>Встановіть застосунок Claude в організацію: <a href="https://github.com/apps/claude/installations/select_target" target="_blank" rel="noopener">github.com/apps/claude/installations/select_target</a> → оберіть організацію школи → <b>All repositories</b> (тоді нові студії колег з’являтимуться самі) → <b>Install</b>.</li>
+ </ol>
+ <h3>Г. На зустрічі</h3>
+ <ul>
+  <li>На комп’ютері кожної колеги <b>особисто</b> увійдіть у спільний акаунт: у застосунку Claude (крок 3) і в розширенні Claude у Chrome (крок 9). Коди входу не пересилайте.</li>
+  <li>Розклад днів підготовки — у загальний чат (у презентації є слайд «Чий сьогодні Claude?»).</li>
+ </ul>
+ <div class="note"><p><b>Чесно про правила.</b> В умовах Anthropic написано, що акаунтом не можна ділитися з іншими людьми (anthropic.com/legal/consumer-terms). Ризик — обмеження акаунта. Матеріали при цьому не пропадуть: вони в студіях на GitHub. Кому стане тісно — переходить на свою підписку.</p></div>
+</details>
 
-    <li class="step"><input type="checkbox" id="s2" aria-label="Крок 2 виконано"><div class="body">
-      <h3><span class="num">2</span>Git і Python <span class="tag">лише Windows</span></h3>
-      <ul><li><b>Git for Windows</b>: git-scm.com → Download for Windows → встановлення з налаштуваннями за замовчуванням.</li>
-      <li><b>Python</b>: python.org → Downloads → Python 3. Під час встановлення <b>поставте галочку «Add python.exe to PATH»</b>.</li>
-      <li>Повністю закрийте застосунок Claude і відкрийте знову.</li></ul>
-      <p style="margin-top:6px">На Mac нічого не потрібно. Якщо Mac запропонує «інструменти розробника», погодьтеся.</p></div></li>
+<!-- 1 -->
+<section class="step" id="s1">
+ <div class="sh"><span class="num">1</span><div><h2>Google Chrome</h2><span class="time">5 хв · безкоштовно</span></div></div>
+ <p style="margin-top:12px">Claude у браузері працює <b>лише в Google Chrome</b> на комп’ютері. Edge, Opera, Safari чи Яндекс не підходять. Якщо Chrome уже є — поставте галочку й переходьте далі.</p>
+ <a class="go" href="https://www.google.com/chrome/" target="_blank" rel="noopener">google.com/chrome</a>
+ <ol>
+  <li>Натисніть <b>Завантажити Chrome</b> (Download Chrome).</li>
+  <li class="only-win">Відкрийте завантажений файл <code>ChromeSetup.exe</code> (папка «Завантаження») → <b>Так</b> → Chrome встановиться й відкриється сам.</li>
+  <li class="only-mac">Відкрийте файл <code>googlechrome.dmg</code> → перетягніть значок Chrome у папку <b>Програми</b> (Applications) → запустіть Chrome з «Програм».</li>
+  <li>Увійдіть у Chrome своїм Google-акаунтом (за бажанням) — тоді закладки й паролі збережуться.</li>
+ </ol>
+ <label class="chk"><input type="checkbox" data-s="1"> Chrome є</label>
+</section>
 
-    <li class="step"><input type="checkbox" id="s3" aria-label="Крок 3 виконано"><div class="body">
-      <h3><span class="num">3</span>GitHub: там зберігатиметься студія</h3>
-      <ul><li>Зареєструйтеся на <b>github.com</b> (безкоштовно).</li>
-      <li>Встановіть <b>GitHub Desktop</b> з desktop.github.com і увійдіть.</li></ul></div></li>
-
-    <li class="step"><input type="checkbox" id="s4" aria-label="Крок 4 виконано"><div class="body">
-      <h3><span class="num">4</span>Розпакуйте архів</h3>
-      <p>Розпакуйте <code>Lingo-Teaching-Studio-Kit.zip</code> у <b>Документи</b>. Має вийти <code>Документи\teaching-studio</code>, а в ній папки <code>teaching</code>, <code>ReadyTo</code>, <code>shared</code> і файл <code>ПОЧНИ-ТУТ.md</code>.</p>
-      <p>Якщо вийшла папка в папці, перенесіть внутрішню <code>teaching-studio</code> на рівень вище.</p></div></li>
-
-    <li class="step"><input type="checkbox" id="s5" aria-label="Крок 5 виконано"><div class="body">
-      <h3><span class="num">5</span>Збережіть студію у своєму GitHub</h3>
-      <ol><li>GitHub Desktop → <b>File → Add local repository</b> → <b>Choose…</b> → папка <code>teaching-studio</code>.</li>
-      <li>Натисніть <b>create a repository</b> → <b>Create repository</b>.</li>
-      <li>Угорі <b>Publish repository</b>, залиште <b>Keep this code private</b> → <b>Publish</b>.</li></ol></div></li>
-
-    <li class="step"><input type="checkbox" id="s6" aria-label="Крок 6 виконано"><div class="body">
-      <h3><span class="num">6</span>Перший запуск у Claude</h3>
-      <ol><li>Застосунок Claude → вкладка <b>Code</b> → робота на цьому комп'ютері → папка <code>Документи\teaching-studio</code>.</li>
-      <li>Скопіюйте промпт нижче (кнопка «Скопіювати промпт») і вставте його в Claude.</li>
-      <li>Claude сам перевірить комп'ютер, поставить запитання про ваших учнів і налаштує студію під вас.</li></ol></div></li>
-
-    <li class="step"><input type="checkbox" id="s7" aria-label="Крок 7 виконано"><div class="body">
-      <h3><span class="num">7</span>Claude у Chrome <span class="tag">для ReadyTo, Wordwall</span></h3>
-      <ul><li>Chrome Web Store → розширення <b>Claude</b> від Anthropic → <b>Додати в Chrome</b> → увійдіть тим самим акаунтом.</li>
-      <li>Увійдіть у ReadyTo як зазвичай. Якщо щось незрозуміло, напишіть у студії: «допоможи підключити Claude in Chrome».</li></ul></div></li>
-
-    <li class="step"><input type="checkbox" id="s8" aria-label="Крок 8 виконано"><div class="body">
-      <h3><span class="num">8</span>Робота з телефона <span class="tag">за бажанням</span></h3>
-      <ul><li><b>claude.ai/connect-github</b> → підключіть GitHub і встановіть Claude GitHub App для <code>teaching-studio</code>.</li>
-      <li>У застосунку Claude на телефоні: Claude Code → нова сесія → репозиторій <code>teaching-studio</code>.</li></ul></div></li>
+<!-- 2 -->
+<section class="step" id="s2">
+ <div class="sh"><span class="num">2</span><div><h2>Акаунт і підписка Claude</h2><span class="time only-own">5 хв · $20/міс. + податок</span><span class="time only-shared">0 хв · робить адміністраторка</span></div></div>
+ <div class="only-own">
+  <a class="go" href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>
+  <ol>
+   <li>Відкрийте <b>claude.ai</b> у Chrome → <b>Continue with Google</b> (найпростіше) або впишіть пошту → введіть код із листа.</li>
+   <li>Оформіть підписку <b>Pro</b>: ваше ім’я ліворуч унизу → <b>Upgrade plan</b> → <b>Pro</b> → оплата карткою. Ціни: <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>.</li>
+   <li>Перевірте: ім’я ліворуч унизу → <b>Settings</b> → <b>Billing</b> — там має бути <b>Pro</b>.</li>
   </ol>
+  <div class="note"><p>Безкоштовний план не підходить: у ньому немає Claude Code і Claude у Chrome. Pro — найменший план, де вони є.</p></div>
+ </div>
+ <div class="only-shared">
+  <p style="margin-top:12px">Вам нічого не треба купувати чи реєструвати в Claude. Вхід у спільний акаунт адміністраторка зробить <b>сама</b> на вашому комп’ютері в кроках 3 і 9.</p>
+  <ul><li>Не виходьте з акаунта і не міняйте налаштувань — це спільне.</li><li>Пароль і коди входу вам не потрібні.</li></ul>
+ </div>
+ <label class="chk"><input type="checkbox" data-s="2"> <span class="only-own">Pro оформлено</span><span class="only-shared">Зрозуміло</span></label>
 </section>
 
-<section class="prompt">
-  <h2>Промпт для першого запуску</h2>
-  <p>Цей самий текст лежить в архіві у файлі <code>ПРОМПТ-ПЕРШИЙ-ЗАПУСК.txt</code>.</p>
-  <button type="button" id="copy">Скопіювати промпт</button><span class="copied" id="copied" hidden>Скопійовано</span>
-  <pre id="prompt">Привіт! Це моя нова Teaching Studio — набір інструкцій, пам&#x27;яті та команд для підготовки уроків англійської у школі Lingo English School. Його мені передала колега, і вона вже налаштувала й протестувала систему. Тепер налаштуй її під мене.
+<!-- 3 -->
+<section class="step" id="s3">
+ <div class="sh"><span class="num">3</span><div><h2>Застосунок Claude на комп’ютер</h2><span class="time">5 хв · безкоштовно</span></div></div>
+ <a class="go" href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>
+ <button class="shot"><img src="img/s-claude-download.webp" alt="Сторінка claude.com/download з кнопкою Download for Windows"><figcaption>Знімок: claude.com/download, 09.12.2026. Клацніть, щоб збільшити.</figcaption></button>
+ <ol>
+  <li class="only-win">Натисніть <b>Download for Windows</b>. Якщо ноутбук на процесорі ARM (рідко) — <b>Windows (arm64)</b>.</li>
+  <li class="only-win">Відкрийте завантажений файл із папки «Завантаження» → встановлення пройде саме → Claude відкриється.</li>
+  <li class="only-mac">Натисніть <b>Download for macOS</b> → відкрийте файл <code>.dmg</code> → перетягніть Claude у <b>Програми</b> (Applications).</li>
+  <li class="only-mac">Запустіть Claude з «Програм». Якщо Mac спитає «Відкрити програму, завантажену з інтернету?» → <b>Відкрити</b>.</li>
+  <li class="only-own">Увійдіть тим самим акаунтом, що в кроці 2 (Google або пошта + код).</li>
+  <li class="only-shared">Покличте адміністраторку — вона увійде в спільний акаунт сама.</li>
+  <li>Знайдіть угорі вкладку <b>Code</b>. Саме в ній працює студія. Немає вкладки — оновіть застосунок (завантажте знову з claude.com/download).</li>
+ </ol>
+ <label class="chk"><input type="checkbox" data-s="3"> Claude встановлено, вкладка Code є</label>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4">
+ <div class="sh"><span class="num">4</span><div><h2>Акаунт на GitHub</h2><span class="time">5–10 хв · безкоштовно</span></div></div>
+ <p style="margin-top:12px">GitHub — це «сховище» для вашої студії: там лежать правила школи, ваші групи й готові матеріали. Звідти Claude їх читає.</p>
+ <a class="go" href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>
+ <button class="shot"><img src="img/s-gh-signup.webp" alt="Головна сторінка github.com з полем пошти і кнопкою Sign up for GitHub"><figcaption>Знімок: github.com, 09.12.2026. На github.com можна вписати пошту й натиснути Sign up for GitHub.</figcaption></button>
+ <ol>
+  <li><b>Email</b> — ваша пошта.</li>
+  <li><b>Password</b> — не менше 15 символів, <i>або</i> не менше 8 з цифрою й малою літерою. Запишіть його в надійне місце (не в чат).</li>
+  <li><b>Username</b> — латиницею, лише літери, цифри й дефіс. Наприклад, <code>lingo-anna</code>. Його бачитимуть колеги.</li>
+  <li><b>Your Country/Region</b> — Ukraine → <b>Continue</b> / <b>Create account</b>.</li>
+  <li>Пройдіть перевірку «я не робот» (картинка-головоломка).</li>
+  <li>Відкрийте пошту → лист від GitHub → введіть код на сайті.</li>
+  <li>Якщо спитає про вас чи команду — можна натиснути <b>Skip personalization</b>. План — <b>Free</b>.</li>
+ </ol>
+ <div class="note"><p><b>Двофакторний захист (2FA).</b> GitHub може попросити його ввімкнути — це нормально. Найпростіше: застосунок <b>GitHub Mobile</b> або <b>Google Authenticator</b> на телефоні. <b>Recovery codes</b> збережіть у надійному місці, нікому не пересилайте.</p></div>
+ <div class="note only-shared"><p><b>Спільна підписка:</b> надішліть адміністраторці свій <b>username</b> (не пароль!). Вона запросить вас в організацію школи. Прийде лист <b>«… has invited you to join …»</b> → <b>Join</b>. Без цього в кроці 6 не буде вибору організації.</p></div>
+ <label class="chk"><input type="checkbox" data-s="4"> <span>Акаунт GitHub є<span class="only-shared">, запрошення прийнято</span></span></label>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5">
+ <div class="sh"><span class="num">5</span><div><h2>GitHub Desktop</h2><span class="time">5 хв · безкоштовно</span></div></div>
+ <p style="margin-top:12px">Програма, щоб працювати з GitHub кнопками, без команд.</p>
+ <a class="go" href="https://desktop.github.com/download/" target="_blank" rel="noopener">desktop.github.com/download</a>
+ <button class="shot"><img src="img/s-gh-desktop.webp" alt="Сторінка GitHub Desktop з кнопкою Download for Windows"><figcaption>Знімок: desktop.github.com, 09.12.2026.</figcaption></button>
+ <ol>
+  <li class="only-win">Натисніть <b>Download for Windows</b> → відкрийте файл <code>GitHubDesktopSetup-x64.exe</code> → програма встановиться й відкриється сама.</li>
+  <li class="only-mac">Натисніть <b>Download for macOS</b> → відкрийте завантажений <code>.zip</code> → перетягніть <b>GitHub Desktop</b> у «Програми» → запустіть.</li>
+  <li>У вікні привітання → <b>Sign in to GitHub.com</b> → відкриється браузер → увійдіть → <b>Authorize desktop</b> → якщо браузер спитає «Відкрити GitHub Desktop?» → <b>Відкрити</b>.</li>
+  <li><b>Configure Git</b>: залиште <b>Use my GitHub account name and email</b> → <b>Finish</b>.</li>
+ </ol>
+ <label class="chk"><input type="checkbox" data-s="5"> GitHub Desktop встановлено, вхід є</label>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6">
+ <div class="sh"><span class="num">6</span><div><h2>Ваша студія на GitHub</h2><span class="time">10 хв</span></div></div>
+ <h3>Розпакуйте архів</h3>
+ <ol>
+  <li>Збережіть <code>Lingo-Teaching-Studio-Kit.zip</code>, який я надішлю.</li>
+  <li class="only-win">Правою кнопкою на архіві → <b>Видобути все…</b> (Extract All) → <b>Видобути</b>.</li>
+  <li class="only-mac">Двічі клацніть архів — поруч з’явиться папка <code>teaching-studio</code>.</li>
+  <li>Знайдіть папку <code>teaching-studio</code> і перетягніть її в <b>Документи</b> (Documents). <span class="only-win">Windows кладе її ще в одну папку з назвою архіву — відкрийте ту папку, і <code>teaching-studio</code> буде всередині.</span></li>
+  <li>Перевірте: <b>Документи → teaching-studio</b>, а в ній папки <code>teaching</code>, <code>ReadyTo</code>, <code>shared</code> і файл <code>CLAUDE.md</code>.</li>
+ </ol>
+ <h3>Додайте папку в GitHub Desktop</h3>
+ <div class="shots2">
+  <button class="shot"><img src="img/s-gh-start.webp" alt="Вікно GitHub Desktop Let's get started з кнопкою Add an Existing Repository"><figcaption>Знімок з довідки GitHub Docs.</figcaption></button>
+  <button class="shot"><img src="img/s-gh-choose.webp" alt="Вікно Add Local Repository з кнопкою Choose"><figcaption>Знімок з довідки GitHub Docs.</figcaption></button>
+ </div>
+ <ol start="6">
+  <li>GitHub Desktop → <b>Add an Existing Repository from your Hard Drive…</b> (або меню <b>File → Add local repository</b>, <kbd class="only-win">Ctrl+O</kbd><kbd class="only-mac">⌘O</kbd>).</li>
+  <li><b>Choose…</b> → <b>Документи → teaching-studio</b> → <b>Вибрати папку</b> (Select Folder).</li>
+  <li>Під полем з’явиться: <i>«This directory does not appear to be a Git repository… create a repository here instead?»</i> → клацніть <b>create a repository</b>.</li>
+  <li>У вікні <b>Create a New Repository</b> нічого не міняйте → <b>Create repository</b>.</li>
+ </ol>
+ <h3>Опублікуйте як приватну</h3>
+ <button class="shot"><img src="img/s-gh-publish.webp" alt="Верхня панель GitHub Desktop з виділеною кнопкою Publish repository"><figcaption>Знімок з довідки GitHub Docs.</figcaption></button>
+ <ol start="10">
+  <li>Угорі натисніть <b>Publish repository</b>.</li>
+  <li class="only-own"><b>Name</b>: <code>teaching-studio</code>. Галочка <b>Keep this code private</b> — <b>обов’язково стоїть</b>. Якщо є поле <b>Organization</b> — залиште <b>None</b>.</li>
+  <li class="only-shared"><b>Name</b>: <code>teaching-studio-</code> + ваше ім’я латиницею, наприклад <code>teaching-studio-anna</code>. <b>Organization</b> → організація школи. Галочка <b>Keep this code private</b> — <b>обов’язково стоїть</b>.</li>
+  <li><b>Publish repository</b>.</li>
+  <li>Перевірка: на github.com з’явився ваш репозиторій із позначкою <b>Private</b>.</li>
+ </ol>
+ <div class="note"><p>Приватний — бо там ваші групи й побажання. Публічним студію не робимо ніколи.</p></div>
+ <label class="chk"><input type="checkbox" data-s="6"> Студія опублікована, позначка Private</label>
+</section>
+
+<!-- 7 -->
+<section class="step" id="s7">
+ <div class="sh"><span class="num">7</span><div><h2>Підключіть GitHub до Claude</h2><span class="time only-own">5 хв</span><span class="time only-shared">0 хв · уже зробила адміністраторка</span></div></div>
+ <div class="only-own">
+  <p style="margin-top:12px">Щоб Claude бачив вашу студію. Робіть у Chrome, де ви увійшли в claude.ai.</p>
+  <a class="go" href="https://claude.ai/connect-github" target="_blank" rel="noopener">claude.ai/connect-github</a>
+  <ol>
+   <li>Відкрийте посилання → увійдіть у GitHub, якщо попросить → <b>Authorize</b>.</li>
+   <li>Якщо запропонує встановити застосунок <b>Claude</b> — оберіть свій акаунт → <b>Only select repositories</b> → <code>teaching-studio</code> → <b>Install</b>.</li>
+   <li>Не запропонувало? Відкрийте <a href="https://github.com/apps/claude/installations/select_target" target="_blank" rel="noopener">github.com/apps/claude/installations/select_target</a> і зробіть те саме.</li>
+  </ol>
+  <button class="shot"><img src="img/s-gh-app.webp" alt="Сторінка застосунку Claude на GitHub, розробник anthropics"><figcaption>Знімок: github.com/apps/claude, 09.12.2026. Справжній застосунок — від <b>anthropics</b>.</figcaption></button>
+  <div class="note"><p>Доступ — <b>лише до teaching-studio</b>. Іншим вашим репозиторіям він не потрібен.</p></div>
+ </div>
+ <div class="only-shared">
+  <p style="margin-top:12px">Адміністраторка вже зв’язала спільний Claude з організацією школи. Ваша студія з’явиться в Claude сама, щойно ви її опублікували в організацію (крок 6).</p>
+ </div>
+ <label class="chk"><input type="checkbox" data-s="7"> <span class="only-own">GitHub підключено</span><span class="only-shared">Зрозуміло</span></label>
+</section>
+
+<!-- 8 -->
+<section class="step prompt" id="s8">
+ <div class="sh"><span class="num">8</span><div><h2>Перша сесія: знайомство зі студією</h2><span class="time">10–15 хв</span></div></div>
+ <ol style="margin-top:12px">
+  <li>Застосунок Claude → вкладка <b>Code</b> → <b>нова сесія</b> (New session).</li>
+  <li>Біля поля повідомлення оберіть: середовище — <b>хмарне</b> (Cloud), репозиторій — <b class="only-own">teaching-studio</b><b class="only-shared">ваш teaching-studio-ім’я</b>. <span class="only-shared">Чужі студії не обирайте.</span></li>
+  <li>Не знаходите, де обрати? У Chrome відкрийте <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a> — там те саме: вибір репозиторію і поле для повідомлення.</li>
+  <li>Скопіюйте текст першого запуску (кнопка нижче; той самий текст є в архіві у файлі <code>ПРОМПТ-ПЕРШИЙ-ЗАПУСК.txt</code>) → вставте в Claude <kbd class="only-win">Ctrl+V</kbd><kbd class="only-mac">⌘V</kbd> → <b>Enter</b>.</li>
+  <li class="only-shared">Перший рядок тексту — про спільний акаунт. Перед тим як надіслати, замініть у ньому <code>[моє ім'я]</code> на назву своєї студії.</li>
+  <li>Відповідайте на запитання Claude: про групи, вік, рівні, підручники. Він усе запише у вашу студію.</li>
+  <li>Якщо Claude спитає дозволу зберегти зміни в <code>main</code> — дозвольте («так, збережи в main»).</li>
+ </ol>
+ <button class="copy" type="button" id="copy">Скопіювати текст першого запуску</button><span class="copied" id="copied" hidden>Скопійовано</span>
+ <pre id="prompt"><span class="only-shared">Акаунт Claude у нас спільний на кількох вчителів. Моя студія — teaching-studio-[моє ім'я]; інші репозиторії не відкривай і не змінюй.
+
+</span>Привіт! Це моя нова Teaching Studio — набір інструкцій, пам'яті та команд для підготовки уроків англійської у школі Lingo English School. Його мені передала колега, і вона вже налаштувала й протестувала систему. Тепер налаштуй її під мене.
 
 Працюй українською, простими словами, крок за кроком. Я не програміст. Ніколи не проси в мене паролі.
 
 1. ПРОЧИТАЙ СИСТЕМУ
 Прочитай CLAUDE.md, teaching/CLAUDE.md, ReadyTo/CLAUDE.md і всі файли в shared/. Коротко (5–7 пунктів) скажи, що вмієш у цій студії.
 
-2. ПЕРЕВІР МІЙ КОМП&#x27;ЮТЕР
-Перевір, чи є git і python (python або python3 або py). Якщо чогось бракує — поясни, що встановити й де натиснути (Windows: Git for Windows з git-scm.com, Python з python.org з галочкою «Add python.exe to PATH»). Потім запусти перевірку:
-python ReadyTo/tools/check_import.py ReadyTo/tested/2026-11-09_all-16-types-TESTED.txt
+2. ПЕРЕВІР СТУДІЮ
+Якщо ти працюєш у хмарі — git і python там уже є. Якщо на моєму комп'ютері — перевір, чи є git і python (python, python3 або py); якщо чогось бракує, поясни, що встановити й де натиснути (Windows: Git for Windows з git-scm.com, Python з python.org з галочкою «Add python.exe to PATH»). Потім запусти перевірку (на Windows замість python3 — python або py):
+python3 ReadyTo/tools/check_import.py ReadyTo/tested/2026-11-09_all-16-types-TESTED.txt
 Має бути «помилок: 0». Перевір, що всі команди з CLAUDE.md є в .claude/skills/.
 
 3. ПЕРСОНАЛІЗАЦІЯ
@@ -154,81 +331,155 @@ python ReadyTo/tools/check_import.py ReadyTo/tested/2026-11-09_all-16-types-TEST
 - як до мене звертатися;
 - яких учнів я веду: класи/вік, рівні, групові/індивідуальні/парні, онлайн чи офлайн;
 - чи є учні, які ще не читають;
-- за якими підручниками я працюю (і чи покладу PDF у папку textbooks);
+- за якими підручниками я працюю (сторінки я надсилатиму фото або PDF);
 - який у мене тариф Wordwall (Standard чи Pro), Quizlet, Baamboozle — чи вони платні;
 - чи працюю я в ReadyTo (акаунт школи Lingo Eng School);
 - чи все в шкільних налаштуваннях (shared/preferences.md: урок 60 хв, 5 етапів, Google Slides, бренд Lingo, Lingo Coins) підходить і мені, чи щось у мене інакше.
 Записуй мої відповіді в shared/preferences.md, shared/students.md, shared/textbooks.md, shared/interactive-game-preferences.md. Те, що я не підтвердила, — у shared/pending-confirmation.md. Кожну зміну — рядок у shared/changelog.md.
 
 4. ЗБЕРЕЖЕННЯ В GITHUB
-Перевір, що папка — git-репозиторій з remote origin (я публікувала її через GitHub Desktop). Якщо ні — поясни, як зробити «Add local repository → create a repository → Publish repository (private)» у GitHub Desktop. Після налаштування зроби commit і push. Якщо push не вдається — скажи мені натиснути «Push origin» у GitHub Desktop.
-Онови рядок «Зберігання» в CLAUDE.md: вкажи назву МОГО репозиторію.
+Перевір, що ти працюєш у МОЄМУ репозиторії на GitHub. Онови рядок «Зберігання» в CLAUDE.md: вкажи назву мого репозиторію. Після налаштування зроби commit і push у main — я дозволяю зберігати зміни в main. Якщо push не вдається — простими словами поясни, що сталося і що мені натиснути (на комп'ютері це зазвичай «Push origin» у GitHub Desktop).
 
 5. ТЕСТ READYTO (якщо я працюю в ReadyTo)
 Поясни, як створити в ReadyTo тестовий урок і через «Імпорт зі списку (кілька вправ)» вставити вміст ReadyTo/tested/2026-11-09_all-16-types-TESTED.txt, натиснути «Перевірити» й «Створити вправи». Я скажу результат — запиши в shared/readyto-formats.md (журнал тестів).
 
 6. ЯК КОРИСТУВАТИСЯ
-Наприкінці дай мені коротку шпаргалку: головні команди (/lesson, /readyto-lesson, /wordwall, /quizlet, /baamboozle, /slides, /remember), як надсилати фото підручника, як працювати з телефона (claude.ai/connect-github → репозиторій teaching-studio), і як підключити Claude in Chrome, щоб ти міг працювати прямо в ReadyTo.
+Наприкінці дай мені коротку шпаргалку: головні команди (/lesson, /readyto-lesson, /wordwall, /quizlet, /baamboozle, /slides, /remember), як надсилати фото підручника, як працювати з телефона (застосунок Claude → Code або claude.ai/code → мій репозиторій), і як користуватися Claude in Chrome, щоб ти міг працювати прямо в ReadyTo.
 
 Правила, яких дотримуйся завжди: не вигадуй функцій платформ, позначай що перевірено, а що ні; з підручника бери лише матеріал, вправи створюй власні; англійська без помилок; після кожної завершеної роботи — commit і push.
 </pre>
+ <label class="chk"><input type="checkbox" data-s="8"> Перша сесія пройшла</label>
+</section>
+
+<!-- 9 -->
+<section class="step" id="s9">
+ <div class="sh"><span class="num">9</span><div><h2>Claude у Chrome</h2><span class="time">5 хв · у підписці</span></div></div>
+ <p style="margin-top:12px">Розширення, з яким Claude сам клікає й заповнює прямо на сторінці — наприклад, вносить вправи в урок ReadyTo.</p>
+ <a class="go" href="https://claude.com/chrome" target="_blank" rel="noopener">claude.com/chrome</a> <a class="go" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener">Chrome Web Store: Claude</a>
+ <div class="shots2">
+  <button class="shot"><img src="img/s-chrome-page.webp" alt="Сторінка Claude in Chrome з кнопкою Add to Chrome"><figcaption>Знімок: claude.com/chrome, 09.12.2026.</figcaption></button>
+  <button class="shot"><img src="img/s-cws-item.webp" alt="Сторінка розширення Claude у Chrome Web Store, видавець claude.com"><figcaption>Chrome Web Store. Знімок зроблено не в Chrome, тому кнопка сіра — у вас вона синя.</figcaption></button>
+ </div>
+ <ol>
+  <li>Відкрийте одне з посилань <b>у Chrome</b> → <b>Add to Chrome</b> (Додати в Chrome) → <b>Add extension</b> (Додати розширення).</li>
+  <li>Перевірте, що це справжнє: назва <b>Claude</b>, видавець <b>claude.com</b> з галочкою, понад 27 млн користувачів. У магазині є схожі розширення-копії — їх не ставимо.</li>
+  <li>Закріпіть значок: праворуч від адресного рядка <b>значок пазла</b> → <b>шпилька</b> біля Claude.</li>
+  <li>Клацніть значок Claude — збоку відкриється панель → <span class="only-own">увійдіть тим самим акаунтом Claude.</span><span class="only-shared">адміністраторка входить у спільний акаунт сама.</span></li>
+  <li>За бажанням — зв’язок із застосунком: Claude → ваші ініціали ліворуч унизу → <b>Settings</b> → <b>Customize</b> → <b>Connectors</b> → <b>Claude in Chrome</b> → <b>Configure</b> → увімкнути.</li>
+ </ol>
+ <label class="chk"><input type="checkbox" data-s="9"> Розширення є, значок закріплено</label>
+</section>
+
+<!-- 10 -->
+<section class="step" id="s10">
+ <div class="sh"><span class="num">10</span><div><h2>Перевірка: перше завдання</h2><span class="time">5–10 хв</span></div></div>
+ <h3>У студії</h3>
+ <ol>
+  <li>Claude → <b>Code</b> → нова сесія → ваш репозиторій (як у кроці 8).</li>
+  <li>Напишіть, наприклад: <code>/quizlet 10 слів на тему Food, A1</code> → отримаєте готовий набір для Quizlet.</li>
+ </ol>
+ <h3>Прямо на сторінці ReadyTo</h3>
+ <div class="shots2">
+  <button class="shot"><img src="img/s-allow.webp" alt="Вікно New permissions required з кнопками Allow this action і Always allow actions on this site"><figcaption>Знімок з довідки Claude: дозвіл для сайту.</figcaption></button>
+ </div>
+ <ol start="3">
+  <li>У Chrome <b>самі</b> увійдіть у ReadyTo і відкрийте урок, у який треба внести вправи.</li>
+  <li>Клацніть значок Claude → у панелі напишіть: <i>«Внеси в цей урок вправи з тексту нижче»</i> і вставте текст, який підготувала студія (<code>/readyto-lesson</code>).</li>
+  <li>Claude спитає дозвіл: <b>Allow this action</b> — один раз, <b>Always allow actions on this site</b> — для ReadyTo назавжди.</li>
+  <li>Дивіться, як він заповнює. Зупинити можна будь-коли. Наприкінці — перегляньте урок.</li>
+ </ol>
+ <label class="chk"><input type="checkbox" data-s="10"> Перше завдання вийшло</label>
 </section>
 
 <section>
-  <h2>Як користуватися щодня</h2>
-  <p>Пишіть звичайними словами або командами. Наприклад: надішліть фото сторінки підручника і напишіть <code>/readyto-lesson 3 клас, A1</code>.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>Команда</th><th>Що робить</th></tr></thead>
-    <tbody>
-      <tr><td>/lesson</td><td>повний урок на 60 хв за структурою школи</td></tr>
-      <tr><td>/slides</td><td>презентація для Google Slides у стилі Lingo</td></tr>
-      <tr><td>/readyto-lesson</td><td>урок ReadyTo: текст для «Імпорт зі списку (кілька вправ)»</td></tr>
-      <tr><td>/readyto · /readyto-check</td><td>вправи ReadyTo · перевірка тексту імпорту</td></tr>
-      <tr><td>/wordwall · /quizlet · /baamboozle</td><td>матеріали для цих платформ</td></tr>
-      <tr><td>/interactive</td><td>з одного матеріалу: Quizlet, Wordwall і Baamboozle разом</td></tr>
-      <tr><td>/games · /brainbreak</td><td>ігри й руханки</td></tr>
-      <tr><td>/vocabulary · /grammar · /worksheet</td><td>лексика, граматика, роздатки</td></tr>
-      <tr><td>/review · /adapt</td><td>повторення · адаптація до іншого рівня</td></tr>
-      <tr><td>/remember</td><td>запам'ятати ваше побажання назавжди</td></tr>
-    </tbody>
-  </table></div>
-  <p style="margin-top:12px"><b>Підручники:</b> покладіть PDF у папку <code>teaching-studio\textbooks</code> і назвіть їх Claude. Далі пишіть: «Unit 4, сторінки 30–31». Claude бере з підручника лише матеріал, а вправи складає свої.</p>
+ <h2>Як користуватися щодня</h2>
+ <ul>
+  <li><b>Одне завдання — одна нова сесія.</b> Довга розмова з’їдає ліміт.</li>
+  <li><b>Усе в першому повідомленні:</b> група, вік, рівень, хвилини, що вже пройшли. Фото сторінки — просто вставте в повідомлення.</li>
+  <li class="only-shared"><b>Працюйте у свої дні</b> з розкладу. Ліміт один на всіх.</li>
+  <li><b>Скільки лишилося ліміту</b> — напишіть у сесії <code>/status</code>.</li>
+ </ul>
+ <div class="tbl"><table>
+  <thead><tr><th>Команда</th><th>Що робить</th></tr></thead>
+  <tbody>
+   <tr><td>/lesson</td><td>повний урок на 60 хв за структурою школи</td></tr>
+   <tr><td>/slides</td><td>презентація в стилі Lingo</td></tr>
+   <tr><td>/readyto-lesson</td><td>урок ReadyTo: текст для «Імпорт зі списку (кілька вправ)»</td></tr>
+   <tr><td>/readyto · /readyto-check</td><td>вправи ReadyTo · перевірка тексту імпорту</td></tr>
+   <tr><td>/wordwall · /quizlet · /baamboozle</td><td>матеріали для цих платформ</td></tr>
+   <tr><td>/interactive</td><td>з одного матеріалу: Quizlet, Wordwall і Baamboozle разом</td></tr>
+   <tr><td>/games · /brainbreak</td><td>ігри й руханки</td></tr>
+   <tr><td>/vocabulary · /grammar · /worksheet</td><td>лексика, граматика, роздатки</td></tr>
+   <tr><td>/review · /adapt</td><td>повторення · адаптація до іншого рівня</td></tr>
+   <tr><td>/remember</td><td>запам’ятати ваше побажання назавжди</td></tr>
+  </tbody>
+ </table></div>
 </section>
 
 <section>
-  <h2>Якщо щось не працює</h2>
-  <ul>
-    <li>Немає вкладки <b>Code</b> або вона не відкривається: перевірте крок 2 і перезапустіть Claude.</li>
-    <li>«python не знайдено»: перевстановіть Python з галочкою «Add python.exe to PATH».</li>
-    <li>Будь-що інше: напишіть Claude «щось не працює» і вставте текст помилки.</li>
-  </ul>
+ <h2>Якщо щось не працює</h2>
+ <dl class="faq">
+  <dt>Немає вкладки Code</dt><dd>Завантажте застосунок заново з <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> і перевірте, що підписка платна<span class="only-shared"> (спитайте адміністраторку)</span>.</dd>
+  <dt>У Claude немає мого репозиторію</dt><dd class="only-own">Перевірте крок 7: застосунок Claude на GitHub встановлено саме для <code>teaching-studio</code>.</dd><dd class="only-shared">Перевірте, що студію опубліковано в <b>організацію школи</b> (крок 6). Якщо так — напишіть адміністраторці: застосунок Claude має стояти на всій організації (All repositories).</dd>
+  <dt>Після розпакування — папка в папці</dt><dd>Відкривайте папки, доки не побачите всередині <code>teaching</code>, <code>ReadyTo</code>, <code>shared</code>. Саме цю <code>teaching-studio</code> перетягніть у «Документи».</dd>
+  <dt class="only-shared">У Publish repository немає вибору організації</dt><dd class="only-shared">Ви ще не прийняли запрошення: знайдіть у пошті лист від GitHub → <b>Join</b>. Потім закрийте вікно Publish і відкрийте знову.</dd>
+  <dt>Розширення пише «Switch to Chrome»</dt><dd>Ви не в Google Chrome. Відкрийте посилання саме в Chrome (крок 1).</dd>
+  <dt>«Usage limit reached»</dt><dd>Ліміт на ці 5 годин закінчився. Зачекайте — він оновиться. Скільки лишилося — <code>/status</code>.<span class="only-shared"> Не ваш день? Поміняйтеся в чаті.</span></dd>
+  <dt>Забула пароль від GitHub</dt><dd><a href="https://github.com/password_reset" target="_blank" rel="noopener">github.com/password_reset</a> → лист на пошту.</dd>
+  <dt>Будь-що інше</dt><dd>Напишіть Claude у студії: <i>«щось не працює: …»</i> і вставте текст помилки. Або напишіть мені в чат — розберемося разом.</dd>
+ </dl>
 </section>
-<footer>Lingo English School · Teaching Studio</footer>
+
+<details>
+ <summary>Необов’язково: PDF підручників і робота на самому комп’ютері</summary>
+ <p>Основний спосіб вище — хмарний: Claude працює зі студією на GitHub, а сторінки підручника ви надсилаєте фото. Якщо хочете, щоб Claude брав сторінки прямо з PDF підручників на вашому комп’ютері, — додайте робочий режим «на цьому комп’ютері».</p>
+ <ol>
+  <li class="only-win">Встановіть <b>Git for Windows</b>: <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a> → усе за замовчуванням (Next, Next…).</li>
+  <li class="only-win">Встановіть <b>Python</b>: <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a> → у першому вікні <b>обов’язково галочка «Add python.exe to PATH»</b> → Install Now.</li>
+  <li class="only-win">Повністю закрийте застосунок Claude і відкрийте знову.</li>
+  <li class="only-mac">На Mac нічого ставити не треба. Якщо Mac запропонує «інструменти розробника» — погодьтеся.</li>
+  <li>Покладіть PDF підручників у <b>Документи → teaching-studio → textbooks</b>. На GitHub вони не потрапляють (вони великі).</li>
+  <li>Claude → <b>Code</b> → нова сесія → <b>на цьому комп’ютері</b> (Local) → папка <b>Документи → teaching-studio</b>.</li>
+  <li>Пишіть: <i>«Prepare 5, Unit 8, сторінки 98–99»</i>. Після роботи Claude збереже зміни на GitHub; якщо не вийде — у GitHub Desktop натисніть <b>Push origin</b>.</li>
+ </ol>
+</details>
+
+<footer>Lingo English School · Teaching Studio · посилання й знімки перевірено 09–11.12.2026</footer>
 </div>
+<button id="zoom" hidden aria-label="Закрити збільшений знімок"><img alt=""></button>
 <script>
-(function(){
-  var boxes=[].slice.call(document.querySelectorAll('#steps input[type=checkbox]'));
-  var key='lingo-ts-steps';
-  var saved={};
-  try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){saved={};}
-  function render(){
-    var n=0;
-    boxes.forEach(function(b){var li=b.closest('.step');li.classList.toggle('done',b.checked);if(b.checked)n++;});
-    document.getElementById('progress').textContent=n+' з '+boxes.length;
+{
+const KEY = 'lingo-guide-v2';
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+let st = { p: 'own', o: 'win', done: [] };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = Object.assign(st, s); } catch (e) {}
+if (!/(Win)/.test(navigator.platform || '') && /Mac/.test(navigator.platform || '') && !localStorage.getItem(KEY)) st.o = 'mac';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+function render() {
+  document.body.className = 'p-' + st.p + ' o-' + st.o;
+  $$('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === st.p));
+  $$('[data-o]').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === st.o));
+  $$('[data-s]').forEach(c => { const n = +c.dataset.s, on = st.done.includes(n); c.checked = on; $('#s' + n).classList.toggle('done', on); $(`#map a[href="#s${n}"]`).classList.toggle('done', on); });
+  const n = st.done.length; $('#progT').textContent = 'Готово ' + n + ' з 10'; $('#progB').style.width = n * 10 + '%';
+}
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-p]'); if (p) { st.p = p.dataset.p; save(); render(); return; }
+  const o = e.target.closest('[data-o]'); if (o) { st.o = o.dataset.o; save(); render(); return; }
+  const sh = e.target.closest('.shot'); if (sh) { const im = $('img', sh); $('#zoom img').src = im.src; $('#zoom img').alt = im.alt; $('#zoom').hidden = false; return; }
+  if (e.target.closest('#zoom')) { $('#zoom').hidden = true; return; }
+  if (e.target.closest('#copy')) {
+    const pre = $('#prompt'), ok = $('#copied');
+    const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); ok.textContent = 'Текст виділено — натисніть Ctrl+C (на Mac ⌘C)'; ok.hidden = false; };
+    try { navigator.clipboard.writeText(pre.innerText).then(() => { ok.textContent = 'Скопійовано'; ok.hidden = false; setTimeout(() => ok.hidden = true, 2500); }, sel); } catch (er) { sel(); }
   }
-  boxes.forEach(function(b){
-    b.checked=!!saved[b.id];
-    b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}render();});
-  });
-  render();
-  var btn=document.getElementById('copy'),pre=document.getElementById('prompt'),ok=document.getElementById('copied');
-  function selectText(){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
-  btn.addEventListener('click',function(){
-    var t=pre.textContent;
-    try{
-      navigator.clipboard.writeText(t).then(function(){ok.textContent='Скопійовано';ok.hidden=false;setTimeout(function(){ok.hidden=true;},2500);},
-        function(){selectText();ok.textContent='Текст виділено, натисніть Ctrl+C';ok.hidden=false;});
-    }catch(e){selectText();ok.textContent='Текст виділено, натисніть Ctrl+C';ok.hidden=false;}
-  });
-})();
+});
+document.addEventListener('change', e => {
+  const c = e.target.closest('[data-s]'); if (!c) return;
+  const n = +c.dataset.s; st.done = st.done.filter(x => x !== n); if (c.checked) st.done.push(n); save(); render();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#zoom').hidden = true; });
+render();
+}
 </script>
+</body>
+</html>
