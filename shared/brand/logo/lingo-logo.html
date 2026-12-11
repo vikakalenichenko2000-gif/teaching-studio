@@ -1,0 +1,14 @@
+<!-- Логотип Lingo English School для HTML-сторінок і інтерактивних презентацій.
+     Вставте CSS у <style>, а блок .lingo-logo — у шапку кожного слайду (маленький) і на титульний (великий: font-size:2.2em).
+     Шрифти: Playfair Display 800 + Nunito 800 (Google Fonts). На темному тлі додайте клас .on-dark. -->
+<style>
+.lingo-logo{display:inline-flex;align-items:center;gap:.45em;color:#152547;font-size:28px;line-height:1;text-decoration:none}
+.lingo-logo svg{width:1.15em;height:1.15em;border-radius:.1em;flex:none}
+.lingo-logo b{font:800 1em/.9 'Playfair Display',Georgia,serif;display:block}
+.lingo-logo small{font:800 .26em/1 'Nunito',sans-serif;letter-spacing:.15em;display:block;margin:.35em 0 0 .05em;opacity:.85}
+.lingo-logo.on-dark{color:#fff}
+</style>
+<span class="lingo-logo" aria-label="Lingo English School">
+ <svg viewBox="0 0 50 50" aria-hidden="true"><clipPath id="lingoFlagClip"><rect width="50" height="50" rx="3"/></clipPath><g clip-path="url(#lingoFlagClip)"><rect width="50" height="50" fill="#012169"/><path d="M0 0L50 50M50 0L0 50" stroke="#fff" stroke-width="10"/><path d="M0 0L50 50M50 0L0 50" stroke="#C8102E" stroke-width="4"/><path d="M25 0V50M0 25H50" stroke="#fff" stroke-width="16"/><path d="M25 0V50M0 25H50" stroke="#C8102E" stroke-width="9"/></g></svg>
+ <span><b>lingo</b><small>english school</small></span>
+</span>

@@ -26,7 +26,9 @@ EXCLUDE_EXACT = {
     "ReadyTo/platform-guide/screenshots/create-lesson-dialog.png",  # видно імена учнів
     "ReadyTo/platform-guide/screenshots/lesson-editor.webp",
 }
-EXCLUDE_PREFIX = ("starter-kit/", "shared/inbox/", "textbooks/")
+EXCLUDE_PREFIX = ("starter-kit/", "shared/inbox/", "textbooks/",
+                  "1-Соломія/", "2-Віка/", "3-Поліна/", "4-Галя/", "5-Lingo-загальне/",  # папки шкільного акаунта
+                  "tools/library/seeds/")
 MATERIAL_DIRS = ("teaching/", "ReadyTo/lessons/", "ReadyTo/exercises/", "ReadyTo/drafts/")
 DATED = re.compile(r"(^|/)\d{4}-\d{2}-\d{2}_")
 
@@ -61,6 +63,7 @@ PREFERENCES = """# Уподобання викладача
 ## Презентації
 - **Google Slides** (Canva — допустимо). Технічно: .pptx → Google Drive → Google Slides.
 - Бренд: `shared/brand-guide.md` (бузковий + світло-оливковий, темно-синій текст, котик, Lingo Coins).
+- **Логотип Lingo — на кожній презентації**: великий на титульному слайді, маленький у куті кожного слайду. Файли: `shared/brand/logo/`.
 
 ## Мотивація
 - **Lingo Coins** — до 5 коїнів за урок (офлайн; онлайн — планується). `shared/lingo-coins.md`.
@@ -133,6 +136,18 @@ def sanitize(path, text):
         text = re.sub(r"- \*\*Зберігання:\*\*.*",
                       "- **Зберігання:** система лежить у вашому приватному GitHub-репозиторії (назву впише Claude під час першого запуску). Після кожної завершеної зміни зроби commit і push у `main`.",
                       text)
+    if path == "CLAUDE.md":  # у власній студії колеги немає папок вчительок шкільного акаунта
+        text = re.sub(r"\n## Вчительки[\s\S]*?(?=\n## )", "\n", text)
+        text = re.sub(r"\n0\. З'ясуй, \*\*для якої вчительки\*\*.*", "", text)
+        text = re.sub(r"\n\| `1-Соломія/`.*", "", text)
+        text = re.sub(r"\n\| `5-Lingo-загальне/`.*", "", text)
+        text = text.replace(" (мають пріоритет над усім, крім прямого запиту і профілю вчительки для її учнів)", " (мають пріоритет над усім, крім прямого запиту)")
+        text = text.replace("шкільний профіль учнів і покажчик: учні кожної вчительки — у її `профіль.md`", "групи/учні, рівні, вік (без зайвих персональних даних)")
+    if path == "teaching/CLAUDE.md":
+        text = text.replace("Спершу прочитай профіль вчительки (`../<N>-<Ім'я>/профіль.md`), ", "Спершу прочитай `../shared/students.md`, ")
+        text = re.sub(r"Зберігай у папку вчительки.*\n", "", text)
+    if path == "ReadyTo/CLAUDE.md":
+        text = text.replace("`<папка вчительки>/ReadyTo/YYYY-MM-DD_тема_рівень.txt` (+ `.md` з Варіантом B і ключами); `ReadyTo/lessons/` — матеріали Віки до 2026-12-11.", "`lessons/YYYY-MM-DD_тема_рівень.txt` (+ `.md` з Варіантом B і ключами).")
     text = text.replace("https://quizlet.com/ua/1206489076/unit-8-flash-cards/", "https://quizlet.com/…/назва-набору/")
     text = text.replace("vikakalenichenko2000-gif/teaching-studio", "<ваш-логін>/teaching-studio")
     return text

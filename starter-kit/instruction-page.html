@@ -22,6 +22,9 @@
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding:0 16px 64px}
 body.p-own .only-shared,body.p-shared .only-own,body.o-win .only-mac,body.o-mac .only-win{display:none!important}
+body.p-shared .own-step>:not(.sh):not(.skipnote):not(.chk){display:none!important}
+body.p-shared .own-step .time{display:none}
+body.p-shared .own-step{opacity:.8}
 .wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -109,17 +112,18 @@ footer{color:var(--muted);font-size:14px;text-align:center}
  <div class="brand"><svg class="flag" viewBox="0 0 60 44" aria-hidden="true"><rect width="60" height="44" fill="#1F3A8A"/><path d="M0 0L60 44M60 0L0 44" stroke="#fff" stroke-width="9"/><path d="M0 0L60 44M60 0L0 44" stroke="#C8102E" stroke-width="4"/><path d="M30 0V44M0 22H60" stroke="#fff" stroke-width="13"/><path d="M30 0V44M0 22H60" stroke="#C8102E" stroke-width="7"/></svg>lingo <small>english school</small></div>
  <h1>Claude для підготовки уроків: інструкція з нуля</h1>
  <p class="lead">Що скачати, де взяти і що натискати, крок за кроком. Угорі оберіть свою підписку і свій комп’ютер — інструкція підлаштується. Ставте галочки: прогрес збережеться, можна зупинитися й повернутися.</p>
- <p class="hand">≈ 40–50 хвилин, один раз. Далі — лише користуватися.</p>
+ <p class="hand"><span class="only-own">≈ 40–50 хвилин</span><span class="only-shared">≈ 15–20 хвилин</span>, один раз. Далі — лише користуватися.</p>
 </header>
 
 <section>
  <h2>Що знадобиться</h2>
  <div class="need">
   <div><b>Комп’ютер</b>Windows 10/11 або Mac. Телефон для налаштування не підходить.</div>
-  <div><b>Своя пошта</b>Для реєстрації на GitHub (і в Claude, якщо підписка своя).</div>
+  <div class="only-own"><b>Своя пошта</b>Для реєстрації в Claude і на GitHub.</div>
   <div class="only-own"><b>Банківська картка</b>Для підписки Claude Pro: $20 на місяць + податок.</div>
   <div class="only-shared"><b>Адміністраторка поруч</b>Вона один раз увійде в спільний акаунт на вашому комп’ютері.</div>
-  <div><b>Архів студії</b><code>Lingo-Teaching-Studio-Kit.zip</code> — я надішлю в чат.</div>
+  <div class="only-own"><b>Архів студії</b><code>Lingo-Teaching-Studio-Kit.zip</code> — я надішлю в чат.</div>
+  <div class="only-shared"><b>Google Chrome</b>Для Claude у браузері. Якщо Chrome уже є — ще простіше.</div>
  </div>
  <div class="note warn"><p><b>Паролі й коди — нікому.</b> Ні в загальний чат, ні Claude, ні у файли студії. Claude паролі не потрібні: він працює там, де ви вже увійшли самі.</p></div>
  <p style="margin-top:12px"><b>Кроки:</b></p>
@@ -130,33 +134,24 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 </section>
 
 <details class="admin only-shared" id="admin">
- <summary>Для адміністраторки спільної підписки (один раз, до зустрічі)</summary>
- <p>Ці кроки робить одна людина — та, що оплачує спільну підписку. Колегам їх робити не треба.</p>
+ <summary>Для адміністраторки шкільного акаунта (один раз, до зустрічі)</summary>
+ <p>Ці кроки робить одна людина — та, що оплачує шкільний акаунт. Колегам їх робити не треба: вони працюють у спільній студії <code>teaching-studio</code>, кожна у своїй папці (1 Соломія · 2 Віка · 3 Поліна · 4 Галя).</p>
  <h3>А. Підписка Claude</h3>
  <ol>
   <li>Відкрийте <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> → зареєструйтеся на робочу пошту школи.</li>
   <li>Оформіть <b>Pro</b>: <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a> → Pro (або в claude.ai: ваше ім’я ліворуч унизу → <b>Upgrade plan</b>).</li>
  </ol>
- <h3>Б. Організація школи на GitHub (безкоштовно)</h3>
+ <h3>Б. Підключити студію</h3>
  <ol>
-  <li>Зареєструйтеся на GitHub, якщо ще не маєте акаунта (як у кроці 4 нижче).</li>
-  <li>Створіть організацію: <a href="https://github.com/account/organizations/new?plan=free" target="_blank" rel="noopener">github.com/account/organizations/new?plan=free</a> → назва, наприклад <code>lingo-english-school</code> → пошта → <b>My personal account</b> → <b>Next</b> → запрошення можна пропустити → <b>Complete setup</b>.</li>
-  <li>Організація → <b>Settings</b> → <b>Member privileges</b>:
-   <ul><li><b>Base permissions</b> → <b>No permission</b> — тоді кожна бачить лише свою студію;</li>
-   <li><b>Repository creation</b> → поставте галочку <b>Private</b> — щоб колеги могли публікувати свої студії.</li></ul></li>
-  <li>Колеги надішлють вам свій <b>username</b> на GitHub (не пароль!). Організація → <b>People</b> → <b>Invite member</b> → username → роль <b>Member</b> → <b>Send invitation</b>.</li>
+  <li>У шкільному акаунті Claude: <a href="https://claude.ai/connect-github" target="_blank" rel="noopener">claude.ai/connect-github</a> → увійдіть <b>своїм</b> GitHub, де лежить <code>teaching-studio</code> → <b>Authorize</b>. Запропонує обрати репозиторії — <code>teaching-studio</code>.</li>
+  <li>Застосунок Claude → <b>Code</b> → нова сесія → репозиторій <code>teaching-studio</code> → вставте текст із файлу студії <code>5-Lingo-загальне/ЗАВДАННЯ-ШКІЛЬНИЙ-АКАУНТ.md</code>. Claude сам зробить папки вчительок, закріплені полиці «Підручники · …» і розклад.</li>
  </ol>
- <h3>В. Зв’язати спільний Claude з GitHub</h3>
- <ol>
-  <li>У своєму браузері, де ви увійшли в спільний акаунт Claude: <a href="https://claude.ai/connect-github" target="_blank" rel="noopener">claude.ai/connect-github</a> → увійдіть своїм GitHub → <b>Authorize</b>.</li>
-  <li>Встановіть застосунок Claude в організацію: <a href="https://github.com/apps/claude/installations/select_target" target="_blank" rel="noopener">github.com/apps/claude/installations/select_target</a> → оберіть організацію школи → <b>All repositories</b> (тоді нові студії колег з’являтимуться самі) → <b>Install</b>.</li>
- </ol>
- <h3>Г. На зустрічі</h3>
+ <h3>В. На зустрічі</h3>
  <ul>
-  <li>На комп’ютері кожної колеги <b>особисто</b> увійдіть у спільний акаунт: у застосунку Claude (крок 3) і в розширенні Claude у Chrome (крок 9). Коди входу не пересилайте.</li>
-  <li>Розклад днів підготовки — у загальний чат (у презентації є слайд «Чий сьогодні Claude?»).</li>
+  <li>На комп’ютері кожної колеги <b>особисто</b> увійдіть у шкільний акаунт: у застосунку Claude (крок 3) і в розширенні Claude у Chrome (крок 9). Коди входу не пересилайте.</li>
+  <li>Розклад днів підготовки — у <code>5-Lingo-загальне/розклад.md</code> і в загальний чат (у презентації є слайд «Чий сьогодні Claude?»).</li>
  </ul>
- <div class="note"><p><b>Чесно про правила.</b> В умовах Anthropic написано, що акаунтом не можна ділитися з іншими людьми (anthropic.com/legal/consumer-terms). Ризик — обмеження акаунта. Матеріали при цьому не пропадуть: вони в студіях на GitHub. Кому стане тісно — переходить на свою підписку.</p></div>
+ <div class="note"><p><b>Чесно про правила.</b> В умовах Anthropic написано, що акаунтом не можна ділитися з іншими людьми (anthropic.com/legal/consumer-terms). Ризик — обмеження акаунта. Матеріали при цьому не пропадуть: вони в студії на GitHub. Кому стане тісно — переходить на свою підписку.</p></div>
 </details>
 
 <!-- 1 -->
@@ -210,8 +205,10 @@ footer{color:var(--muted);font-size:14px;text-align:center}
 </section>
 
 <!-- 4 -->
-<section class="step" id="s4">
+<section class="step own-step" id="s4">
  <div class="sh"><span class="num">4</span><div><h2>Акаунт на GitHub</h2><span class="time">5–10 хв · безкоштовно</span></div></div>
+ <div class="note skipnote only-shared"><p><b>Шкільний акаунт:</b> цей крок не потрібен — студію школи вже підключила адміністраторка. Поставте галочку і переходьте далі.</p></div>
+ 
  <p style="margin-top:12px">GitHub — це «сховище» для вашої студії: там лежать правила школи, ваші групи й готові матеріали. Звідти Claude їх читає.</p>
  <a class="go" href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>
  <button class="shot"><img src="img/s-gh-signup.webp" alt="Головна сторінка github.com з полем пошти і кнопкою Sign up for GitHub"><figcaption>Знімок: github.com, 09.12.2026. На github.com можна вписати пошту й натиснути Sign up for GitHub.</figcaption></button>
@@ -225,13 +222,14 @@ footer{color:var(--muted);font-size:14px;text-align:center}
   <li>Якщо спитає про вас чи команду — можна натиснути <b>Skip personalization</b>. План — <b>Free</b>.</li>
  </ol>
  <div class="note"><p><b>Двофакторний захист (2FA).</b> GitHub може попросити його ввімкнути — це нормально. Найпростіше: застосунок <b>GitHub Mobile</b> або <b>Google Authenticator</b> на телефоні. <b>Recovery codes</b> збережіть у надійному місці, нікому не пересилайте.</p></div>
- <div class="note only-shared"><p><b>Спільна підписка:</b> надішліть адміністраторці свій <b>username</b> (не пароль!). Вона запросить вас в організацію школи. Прийде лист <b>«… has invited you to join …»</b> → <b>Join</b>. Без цього в кроці 6 не буде вибору організації.</p></div>
- <label class="chk"><input type="checkbox" data-s="4"> <span>Акаунт GitHub є<span class="only-shared">, запрошення прийнято</span></span></label>
+ <label class="chk"><input type="checkbox" data-s="4"> <span class="only-own">Акаунт GitHub є</span><span class="only-shared">Не потрібно</span></label>
 </section>
 
 <!-- 5 -->
-<section class="step" id="s5">
+<section class="step own-step" id="s5">
  <div class="sh"><span class="num">5</span><div><h2>GitHub Desktop</h2><span class="time">5 хв · безкоштовно</span></div></div>
+ <div class="note skipnote only-shared"><p><b>Шкільний акаунт:</b> цей крок не потрібен — студію школи вже підключила адміністраторка. Поставте галочку і переходьте далі.</p></div>
+ 
  <p style="margin-top:12px">Програма, щоб працювати з GitHub кнопками, без команд.</p>
  <a class="go" href="https://desktop.github.com/download/" target="_blank" rel="noopener">desktop.github.com/download</a>
  <button class="shot"><img src="img/s-gh-desktop.webp" alt="Сторінка GitHub Desktop з кнопкою Download for Windows"><figcaption>Знімок: desktop.github.com, 09.12.2026.</figcaption></button>
@@ -241,12 +239,14 @@ footer{color:var(--muted);font-size:14px;text-align:center}
   <li>У вікні привітання → <b>Sign in to GitHub.com</b> → відкриється браузер → увійдіть → <b>Authorize desktop</b> → якщо браузер спитає «Відкрити GitHub Desktop?» → <b>Відкрити</b>.</li>
   <li><b>Configure Git</b>: залиште <b>Use my GitHub account name and email</b> → <b>Finish</b>.</li>
  </ol>
- <label class="chk"><input type="checkbox" data-s="5"> GitHub Desktop встановлено, вхід є</label>
+ <label class="chk"><input type="checkbox" data-s="5"> <span class="only-own">GitHub Desktop встановлено, вхід є</span><span class="only-shared">Не потрібно</span></label>
 </section>
 
 <!-- 6 -->
-<section class="step" id="s6">
+<section class="step own-step" id="s6">
  <div class="sh"><span class="num">6</span><div><h2>Ваша студія на GitHub</h2><span class="time">10 хв</span></div></div>
+ <div class="note skipnote only-shared"><p><b>Шкільний акаунт:</b> цей крок не потрібен — студію школи вже підключила адміністраторка. Поставте галочку і переходьте далі.</p></div>
+ 
  <h3>Розпакуйте архів</h3>
  <ol>
   <li>Збережіть <code>Lingo-Teaching-Studio-Kit.zip</code>, який я надішлю.</li>
@@ -271,17 +271,18 @@ footer{color:var(--muted);font-size:14px;text-align:center}
  <ol start="10">
   <li>Угорі натисніть <b>Publish repository</b>.</li>
   <li class="only-own"><b>Name</b>: <code>teaching-studio</code>. Галочка <b>Keep this code private</b> — <b>обов’язково стоїть</b>. Якщо є поле <b>Organization</b> — залиште <b>None</b>.</li>
-  <li class="only-shared"><b>Name</b>: <code>teaching-studio-</code> + ваше ім’я латиницею, наприклад <code>teaching-studio-anna</code>. <b>Organization</b> → організація школи. Галочка <b>Keep this code private</b> — <b>обов’язково стоїть</b>.</li>
   <li><b>Publish repository</b>.</li>
   <li>Перевірка: на github.com з’явився ваш репозиторій із позначкою <b>Private</b>.</li>
  </ol>
  <div class="note"><p>Приватний — бо там ваші групи й побажання. Публічним студію не робимо ніколи.</p></div>
- <label class="chk"><input type="checkbox" data-s="6"> Студія опублікована, позначка Private</label>
+ <label class="chk"><input type="checkbox" data-s="6"> <span class="only-own">Студія опублікована, позначка Private</span><span class="only-shared">Не потрібно</span></label>
 </section>
 
 <!-- 7 -->
-<section class="step" id="s7">
+<section class="step own-step" id="s7">
  <div class="sh"><span class="num">7</span><div><h2>Підключіть GitHub до Claude</h2><span class="time only-own">5 хв</span><span class="time only-shared">0 хв · уже зробила адміністраторка</span></div></div>
+ <div class="note skipnote only-shared"><p><b>Шкільний акаунт:</b> цей крок не потрібен — студію школи вже підключила адміністраторка. Поставте галочку і переходьте далі.</p></div>
+ 
  <div class="only-own">
   <p style="margin-top:12px">Щоб Claude бачив вашу студію. Робіть у Chrome, де ви увійшли в claude.ai.</p>
   <a class="go" href="https://claude.ai/connect-github" target="_blank" rel="noopener">claude.ai/connect-github</a>
@@ -293,10 +294,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
   <button class="shot"><img src="img/s-gh-app.webp" alt="Сторінка застосунку Claude на GitHub, розробник anthropics"><figcaption>Знімок: github.com/apps/claude, 09.12.2026. Справжній застосунок — від <b>anthropics</b>.</figcaption></button>
   <div class="note"><p>Доступ — <b>лише до teaching-studio</b>. Іншим вашим репозиторіям він не потрібен.</p></div>
  </div>
- <div class="only-shared">
-  <p style="margin-top:12px">Адміністраторка вже зв’язала спільний Claude з організацією школи. Ваша студія з’явиться в Claude сама, щойно ви її опублікували в організацію (крок 6).</p>
- </div>
- <label class="chk"><input type="checkbox" data-s="7"> <span class="only-own">GitHub підключено</span><span class="only-shared">Зрозуміло</span></label>
+ <label class="chk"><input type="checkbox" data-s="7"> <span class="only-own">GitHub підключено</span><span class="only-shared">Не потрібно</span></label>
 </section>
 
 <!-- 8 -->
@@ -304,17 +302,16 @@ footer{color:var(--muted);font-size:14px;text-align:center}
  <div class="sh"><span class="num">8</span><div><h2>Перша сесія: знайомство зі студією</h2><span class="time">10–15 хв</span></div></div>
  <ol style="margin-top:12px">
   <li>Застосунок Claude → вкладка <b>Code</b> → <b>нова сесія</b> (New session).</li>
-  <li>Біля поля повідомлення оберіть: середовище — <b>хмарне</b> (Cloud), репозиторій — <b class="only-own">teaching-studio</b><b class="only-shared">ваш teaching-studio-ім’я</b>. <span class="only-shared">Чужі студії не обирайте.</span></li>
+  <li>Біля поля повідомлення оберіть: середовище — <b>хмарне</b> (Cloud), репозиторій — <b>teaching-studio</b>.<span class="only-shared"> Це спільна студія школи: у ній у кожної вчительки своя папка (1 Соломія · 2 Віка · 3 Поліна · 4 Галя).</span></li>
   <li>Не знаходите, де обрати? У Chrome відкрийте <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a> — там те саме: вибір репозиторію і поле для повідомлення.</li>
-  <li>Скопіюйте текст першого запуску (кнопка нижче; той самий текст є в архіві у файлі <code>ПРОМПТ-ПЕРШИЙ-ЗАПУСК.txt</code>) → вставте в Claude <kbd class="only-win">Ctrl+V</kbd><kbd class="only-mac">⌘V</kbd> → <b>Enter</b>.</li>
-  <li class="only-shared">Перший рядок тексту — про спільний акаунт. Перед тим як надіслати, замініть у ньому <code>[моє ім'я]</code> на назву своєї студії.</li>
-  <li>Відповідайте на запитання Claude: про групи, вік, рівні, підручники. Він усе запише у вашу студію.</li>
+  <li>Скопіюйте текст першого запуску (кнопка нижче<span class="only-own">; той самий текст є в архіві у файлі <code>ПРОМПТ-ПЕРШИЙ-ЗАПУСК.txt</code></span>) → вставте в Claude <kbd class="only-win">Ctrl+V</kbd><kbd class="only-mac">⌘V</kbd> → <b>Enter</b>.</li>
+  <li class="only-shared">Перед тим як надіслати, замініть <b>Соломія</b> і <code>1-Соломія</code> на своє ім’я і свою папку: <code>2-Віка</code>, <code>3-Поліна</code> або <code>4-Галя</code>.</li>
+  <li>Відповідайте на запитання Claude: про групи, вік, рівні, підручники. Він усе запише <span class="only-own">у вашу студію</span><span class="only-shared">у ваш профіль і на вашу полицю «Підручники · …»</span>.</li>
+  <li class="only-shared">Далі кожну сесію починайте словами <i>«Я — Галя.»</i> (своє ім’я) — так Claude знає, чиї це учні й куди зберігати.</li>
   <li>Якщо Claude спитає дозволу зберегти зміни в <code>main</code> — дозвольте («так, збережи в main»).</li>
  </ol>
  <button class="copy" type="button" id="copy">Скопіювати текст першого запуску</button><span class="copied" id="copied" hidden>Скопійовано</span>
- <pre id="prompt"><span class="only-shared">Акаунт Claude у нас спільний на кількох вчителів. Моя студія — teaching-studio-[моє ім'я]; інші репозиторії не відкривай і не змінюй.
-
-</span>Привіт! Це моя нова Teaching Studio — набір інструкцій, пам'яті та команд для підготовки уроків англійської у школі Lingo English School. Його мені передала колега, і вона вже налаштувала й протестувала систему. Тепер налаштуй її під мене.
+ <pre id="prompt"><span class="only-shared">Я — Соломія, вчителька англійської Lingo English School. Це моя перша сесія у шкільному акаунті. Познайомся зі мною: став мені запитання по 2–3 (як до мене звертатися; мої учні й групи — вік або клас, рівень, формат, чи читають; мої підручники й поточні юніти; чи працюю я у Wordwall, Quizlet, Baamboozle, ReadyTo; що в мене інакше, ніж у шкільних налаштуваннях). Записуй відповіді в мій профіль (1-Соломія/профіль.md) і мої підручники — на мою полицю «Підручники · Соломія». Шкільних правил не змінюй. Наприкінці — commit і push у main.</span><span class="only-own">Привіт! Це моя нова Teaching Studio — набір інструкцій, пам'яті та команд для підготовки уроків англійської у школі Lingo English School. Його мені передала колега, і вона вже налаштувала й протестувала систему. Тепер налаштуй її під мене.
 
 Працюй українською, простими словами, крок за кроком. Я не програміст. Ніколи не проси в мене паролі.
 
@@ -347,7 +344,7 @@ python3 ReadyTo/tools/check_import.py ReadyTo/tested/2026-11-09_all-16-types-TES
 Наприкінці дай мені коротку шпаргалку: головні команди (/lesson, /readyto-lesson, /wordwall, /quizlet, /baamboozle, /slides, /remember), як надсилати фото підручника, як працювати з телефона (застосунок Claude → Code або claude.ai/code → мій репозиторій), і як користуватися Claude in Chrome, щоб ти міг працювати прямо в ReadyTo.
 
 Правила, яких дотримуйся завжди: не вигадуй функцій платформ, позначай що перевірено, а що ні; з підручника бери лише матеріал, вправи створюй власні; англійська без помилок; після кожної завершеної роботи — commit і push.
-</pre>
+</span></pre>
  <label class="chk"><input type="checkbox" data-s="8"> Перша сесія пройшла</label>
 </section>
 
@@ -420,12 +417,11 @@ python3 ReadyTo/tools/check_import.py ReadyTo/tested/2026-11-09_all-16-types-TES
  <h2>Якщо щось не працює</h2>
  <dl class="faq">
   <dt>Немає вкладки Code</dt><dd>Завантажте застосунок заново з <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> і перевірте, що підписка платна<span class="only-shared"> (спитайте адміністраторку)</span>.</dd>
-  <dt>У Claude немає мого репозиторію</dt><dd class="only-own">Перевірте крок 7: застосунок Claude на GitHub встановлено саме для <code>teaching-studio</code>.</dd><dd class="only-shared">Перевірте, що студію опубліковано в <b>організацію школи</b> (крок 6). Якщо так — напишіть адміністраторці: застосунок Claude має стояти на всій організації (All repositories).</dd>
-  <dt>Після розпакування — папка в папці</dt><dd>Відкривайте папки, доки не побачите всередині <code>teaching</code>, <code>ReadyTo</code>, <code>shared</code>. Саме цю <code>teaching-studio</code> перетягніть у «Документи».</dd>
-  <dt class="only-shared">У Publish repository немає вибору організації</dt><dd class="only-shared">Ви ще не прийняли запрошення: знайдіть у пошті лист від GitHub → <b>Join</b>. Потім закрийте вікно Publish і відкрийте знову.</dd>
+  <dt>У Claude немає мого репозиторію</dt><dd class="only-own">Перевірте крок 7: застосунок Claude на GitHub встановлено саме для <code>teaching-studio</code>.</dd><dd class="only-shared">Студію <code>teaching-studio</code> підключає адміністраторка. Немає в списку — напишіть їй.</dd>
+  <dt class="only-own">Після розпакування — папка в папці</dt><dd class="only-own">Відкривайте папки, доки не побачите всередині <code>teaching</code>, <code>ReadyTo</code>, <code>shared</code>. Саме цю <code>teaching-studio</code> перетягніть у «Документи».</dd>
   <dt>Розширення пише «Switch to Chrome»</dt><dd>Ви не в Google Chrome. Відкрийте посилання саме в Chrome (крок 1).</dd>
   <dt>«Usage limit reached»</dt><dd>Ліміт на ці 5 годин закінчився. Зачекайте — він оновиться. Скільки лишилося — <code>/status</code>.<span class="only-shared"> Не ваш день? Поміняйтеся в чаті.</span></dd>
-  <dt>Забула пароль від GitHub</dt><dd><a href="https://github.com/password_reset" target="_blank" rel="noopener">github.com/password_reset</a> → лист на пошту.</dd>
+  <dt class="only-own">Забула пароль від GitHub</dt><dd class="only-own"><a href="https://github.com/password_reset" target="_blank" rel="noopener">github.com/password_reset</a> → лист на пошту.</dd>
   <dt>Будь-що інше</dt><dd>Напишіть Claude у студії: <i>«щось не працює: …»</i> і вставте текст помилки. Або напишіть мені в чат — розберемося разом.</dd>
  </dl>
 </section>

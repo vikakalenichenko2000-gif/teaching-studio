@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Підручники · {{ВЧИТЕЛЬКА}}</title>
+<meta name="claude:search" content="Полиця підручників вчительки {{ВЧИТЕЛЬКА}} (Lingo English School): уроки, презентації, вправи ReadyTo і файли для друку, розкладені по підручниках, з правилами для Claude і готовим запитом до кожного підручника.">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* Layout: a bookshelf of textbook covers; each textbook opens its own page (#book-id) with rules for Claude, a ready request, and materials grouped by kind. Brand: Lingo lilac + navy + gold. */
+:root{
+  --bg:#F4EEFC; --paper:#FFFFFF; --ink:#152547; --muted:#5D6382; --line:#E3D8F6; --soft:#EEE6FB;
+  --accent:#7C5AA1; --gold:#EDC35F; --ok:#2E8B57; --warn:#B26A00;
+  --display:'Playfair Display',Georgia,'Times New Roman',serif; --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14111D;--paper:#201B2E;--ink:#F1ECFA;--muted:#ABA4C2;--line:#352D4A;--soft:#2A2340;--accent:#B99BE6;--gold:#EDC35F;--ok:#5CC98B;--warn:#F0B35A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14111D;--paper:#201B2E;--ink:#F1ECFA;--muted:#ABA4C2;--line:#352D4A;--soft:#2A2340;--accent:#B99BE6;--gold:#EDC35F;--ok:#5CC98B;--warn:#F0B35A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 60px}
+a{color:var(--accent)}
+button,input{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header.top{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.brand{font:800 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 clamp(34px,5vw,52px)/1.05 var(--display);margin:4px 0 0;text-wrap:balance}
+.lede{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.search{margin-left:auto;min-width:0;flex:0 1 320px}
+.search input{width:100%;font-size:16px;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+/* shelf */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.book{position:relative;text-align:left;border:none;cursor:pointer;background:var(--paper);color:var(--ink);border-radius:6px 16px 16px 6px;min-height:230px;
+  padding:18px 18px 16px 34px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(21,37,71,.35);transition:transform .15s,box-shadow .15s}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:18px;border-radius:6px 0 0 6px;background:var(--bc)}
+.book::after{content:"";position:absolute;left:18px;top:0;bottom:0;width:3px;background:color-mix(in srgb,var(--bc) 45%,transparent)}
+.book:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 18px 30px -14px rgba(21,37,71,.45)}
+.book .cls{font:800 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--bcText,var(--accent))}
+.book h2{font:800 25px/1.12 var(--display);margin:0;text-wrap:balance}
+.book .about{color:var(--muted);font-size:14px;margin:0}
+.book .meta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--soft);font-size:13px;font-weight:800;color:var(--ink)}
+.pill.warn{border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--paper))}
+.folder{position:relative;margin-top:44px;background:var(--soft);border:2px solid var(--line);border-radius:0 18px 18px 18px;padding:18px}
+.folder .ftab{position:absolute;left:-2px;top:-36px;background:var(--soft);border:2px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:6px 18px 4px;font:800 17px var(--body);color:var(--ink)}
+.section-title{font:800 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px}
+/* book page */
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--accent);background:none;border:none;cursor:pointer;padding:6px 0;font-size:15px}
+.bookhead{position:relative;background:var(--paper);border-radius:8px 20px 20px 8px;padding:24px 24px 22px 44px;margin:8px 0 18px;box-shadow:0 1px 0 var(--line)}
+.bookhead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:24px;border-radius:8px 0 0 8px;background:var(--bc)}
+.bookhead h2{font:800 clamp(30px,4.4vw,44px)/1.05 var(--display);margin:4px 0 6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--paper);border-radius:16px;padding:18px 20px;box-shadow:0 1px 0 var(--line)}
+.panel h3{font:800 20px var(--display);margin:0 0 10px}
+.rules{margin:0;padding-left:20px}
+.rules li{margin:6px 0}
+.ask{border:2px dashed color-mix(in srgb,var(--accent) 50%,transparent)}
+.ask pre{white-space:pre-wrap;font:600 13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border-radius:10px;padding:12px;margin:10px 0;max-height:220px;overflow:auto;color:var(--ink);overflow-wrap:anywhere}
+.btn{font:800 15px var(--body);border:none;border-radius:12px;padding:11px 16px;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.copied{color:var(--ok);font-weight:800;margin-left:10px}
+.pending li{color:var(--warn);font-weight:700}
+.group{margin-top:18px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.item{background:var(--paper);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 var(--line);min-width:0}
+.item .k{font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.item h4{margin:0;font:800 17px/1.3 var(--body)}
+.item p{margin:0;color:var(--muted);font-size:14px}
+.item .row{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:6px}
+.item .open{font:800 15px var(--body);text-decoration:none;background:var(--soft);color:var(--accent);padding:7px 12px;border-radius:10px;border:none;cursor:pointer}
+.item .open:disabled{opacity:.6;cursor:wait}
+.item .dlmsg{flex-basis:100%;font-size:13.5px;font-weight:800;color:var(--muted)}
+.item .thumb{width:100%;max-height:150px;object-fit:contain;border-radius:10px;background:var(--soft)}
+.item .date{font-size:12.5px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.empty,.note{color:var(--muted);background:var(--paper);border-radius:14px;padding:18px 20px;box-shadow:0 1px 0 var(--line)}
+.results .item{border-left:6px solid var(--bc)}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.search{flex-basis:100%}}
+.panel,.item,.bookhead{min-width:0;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.book{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">Lingo English School</div>
+      <h1>Підручники · {{ВЧИТЕЛЬКА}}</h1>
+      <p class="lede">Усі уроки, презентації та файли для друку, розкладені по підручниках. Відкрийте підручник: там є його матеріали, правила для Claude і готовий запит для нового чату.</p>
+    </div>
+    <label class="search"><span class="brand" style="display:block;margin-bottom:4px">Пошук</span><input id="q" type="search" placeholder="Наприклад: past simple, Unit 5, PDF" autocomplete="off"></label>
+  </header>
+  <main id="app"><div class="note" id="loading">Завантажую полиці…</div></main>
+</div>
+
+<script>
+const KIND={interactive:['Інтерактивний урок','🎮'],slides:['Презентація','🖥️'],gslides:['Google Slides','📊'],pdf:['Для друку · PDF','🖨️'],image:['Картинки','🖼️'],file:['Файл, надісланий у чаті','📎'],readyto:['Для ReadyTo','📝'],doc:['Документ','📄']};
+const GROUPS=[['Уроки й презентації',['interactive','slides','gslides','readyto','doc']],['Для друку',['pdf','image']],['Файли, надіслані в чаті',['file']]];
+const state={books:[],items:[],meta:{},ready:{b:false,i:false}};
+const app=document.getElementById('app'),q=document.getElementById('q');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{if(!d)return '';const m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}.${m[2]}.${m[1]}`:esc(d)};
+const itemsOf=id=>state.items.filter(i=>i.book===id).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(a.order||0)-(b.order||0));
+function itemCard(it,showBook){const [kn,ki]=KIND[it.kind]||['Матеріал','•'];const b=state.books.find(x=>x.id===it.book);
+ const blob=/^\/_blob\//.test(it.url||'');const fname=it.file||((it.title||'file').replace(/[\\/:*?"<>|]+/g,'').trim()+(it.kind==='image'?'.png':'.pdf'));
+ const link=!it.url?'':blob?`<button class="open dl" data-url="${esc(it.url)}" data-file="${esc(fname)}">⬇ Завантажити</button><span class="dlmsg" hidden></span>`:`<a class="open" href="${esc(it.url)}" target="_blank" rel="noopener">Відкрити ↗</a>`;
+ const prev=blob&&it.kind==='image'?`<img class="thumb" src="${esc(it.url)}" alt="">`:'';
+ return `<article class="item" style="--bc:${esc(b?.color||'var(--line)')}"><div class="k">${ki} ${kn}${showBook&&b?' · '+esc(b.name):''}</div><h4>${esc(it.title)}</h4>${it.desc?`<p>${esc(it.desc)}</p>`:''}${prev}<div class="row">${link}${it.date?`<span class="date">${fmt(it.date)}</span>`:''}</div></article>`}
+function shelf(){
+ const books=[...state.books].sort((a,b)=>(a.order||0)-(b.order||0));
+ if(!books.length){app.innerHTML='<div class="empty">Полиці поки порожні. Попросіть Claude додати ваші підручники й матеріали.</div>';return}
+ const main=books.filter(b=>!b.side&&!b.group),side=books.filter(b=>b.side),groups=[...new Set(books.filter(b=>b.group&&!b.side).map(b=>b.group))];
+ const card=b=>{const n=itemsOf(b.id).length,p=(b.pending||[]).length;return `<button class="book" style="--bc:${esc(b.color)}" data-go="${esc(b.id)}"><span class="cls">${esc(b.cls||'')}</span><h2>${esc(b.name)}</h2>${b.about?`<p class="about">${esc(b.about)}</p>`:''}<span class="meta"><span class="pill">${n} ${n===1?'матеріал':n>=2&&n<=4?'матеріали':'матеріалів'}</span>${p?`<span class="pill warn">чекає: ${p}</span>`:''}</span></button>`};
+ app.innerHTML=`<div class="shelf">${main.map(card).join('')}</div>${groups.map(g=>`<section class="folder"><div class="ftab">📁 ${esc(g)}</div><div class="shelf">${books.filter(b=>b.group===g&&!b.side).map(card).join('')}</div></section>`).join('')}${side.length?`<div class="section-title">Не підручник / треба розподілити</div><div class="shelf">${side.map(card).join('')}</div>`:''}`;
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go})}
+function requestText(b){const hub=state.meta.url?state.meta.url+'#'+b.id:'';const done=itemsOf(b.id).map(i=>i.title);
+ return `${b.group?'Папка: '+b.group+' → '+b.name:'Підручник: '+b.name}${b.cls?' ('+b.cls+(b.level?', '+b.level:'')+')':''}.\n${hub?'Мій хаб підручників: '+hub+'\n':''}Правила${b.group?'':' для цього підручника'}:\n${(b.rules||[]).map(r=>'- '+r).join('\n')}\n${done.length?'Уже зроблено: '+done.join('; ')+'.\n':''}${(b.pending||[]).length?'Чекає: '+b.pending.join('; ')+'.\n':''}Нове завдання: `}
+function bookPage(id){const b=state.books.find(x=>x.id===id);if(!b){shelf();return}
+ const its=itemsOf(id);
+ const groups=GROUPS.map(([t,ks])=>{const list=its.filter(i=>ks.includes(i.kind));return list.length?`<section class="group"><div class="section-title">${t}</div><div class="items">${list.map(i=>itemCard(i)).join('')}</div></section>`:''}).join('');
+ app.innerHTML=`<button class="back" id="back">← Усі підручники</button>
+ <div class="bookhead" style="--bc:${esc(b.color)}"><span class="brand" style="color:var(--muted)">${b.group?'📁 '+esc(b.group)+' · ':''}${esc(b.cls||'')}${b.level?' · '+esc(b.level):''}</span><h2>${esc(b.name)}</h2>${b.about?`<p class="lede" style="margin:0">${esc(b.about)}</p>`:''}</div>
+ <div class="cols"><div class="panel"><h3>Правила для Claude</h3>${(b.rules||[]).length?`<ul class="rules">${b.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'<p class="lede">Правил ще немає.</p>'}
+ ${(b.pending||[]).length?`<h3 style="margin-top:16px">Чекає</h3><ul class="rules pending">${b.pending.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}</div>
+ <div class="panel ask"><h3>Попросити Claude</h3><p class="lede" style="margin:0">Скопіюйте цей текст на початок нового чату й допишіть завдання. Так Claude одразу знатиме підручник і ваші правила.</p><pre id="req">${esc(requestText(b))}</pre><button class="btn" id="copy">Скопіювати запит</button><span class="copied" id="cp" hidden>Скопійовано ✓</span></div></div>
+ ${groups||'<div class="empty" style="margin-top:18px">Матеріалів ще немає.</div>'}`;
+ document.getElementById('back').onclick=()=>{location.hash=''};
+ document.getElementById('copy').onclick=()=>{const t=requestText(b),cp=document.getElementById('cp');
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('req'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Текст виділено — натисніть Ctrl+C';cp.hidden=false};
+  try{navigator.clipboard.writeText(t).then(()=>{cp.textContent='Скопійовано ✓';cp.hidden=false;setTimeout(()=>cp.hidden=true,2500)},sel)}catch(e){sel()}};
+ window.scrollTo(0,0)}
+function results(term){const t=term.toLowerCase();const hits=state.items.filter(i=>[i.title,i.desc,state.books.find(b=>b.id===i.book)?.name].join(' ').toLowerCase().includes(t));
+ app.innerHTML=`<div class="section-title">Знайдено: ${hits.length}</div>${hits.length?`<div class="items results">${hits.map(i=>itemCard(i,true)).join('')}</div>`:'<div class="empty">Нічого не знайшлося. Спробуйте інше слово.</div>'}`}
+function render(){if(!(state.ready.b&&state.ready.i))return;const term=q.value.trim();if(term){results(term);return}const id=(location.hash||'').slice(1);id?bookPage(id):shelf()}
+addEventListener('hashchange',()=>{q.value='';render()});q.addEventListener('input',render);
+let DL;async function dlns(){if(DL===undefined){try{DL=await claude.use('downloads')}catch(e){DL=null}}return DL}
+app.addEventListener('click',async e=>{const b=e.target.closest('.dl');if(!b||b.disabled)return;const msg=b.parentElement.querySelector('.dlmsg');
+ const say=t=>{if(msg){msg.textContent=t;msg.hidden=!t}};b.disabled=true;say('Готую файл…');
+ try{const d=await dlns();if(!d){say('Тут завантаження недоступне. Відкрийте цю сторінку на claude.ai.');return}
+  const r=await fetch(b.dataset.url);if(!r.ok)throw {code:'fetch'};const data=await r.blob();
+  await d.save({filename:b.dataset.file,data});say('Збережено ✓ Шукайте файл у «Завантаженнях».')}
+ catch(err){const c=err&&err.code;say(c==='declined'?'':c==='rate_limited'?'Зачекайте кілька секунд і спробуйте ще раз.':'Не вдалося завантажити файл. Спробуйте ще раз або попросіть Claude надіслати його в чат.')}
+ finally{b.disabled=false}});
+dlns();
+(async()=>{let db=null;try{db=await claude.use('db')}catch(e){}
+ if(!db){app.innerHTML='<div class="empty">Не вдалося відкрити дані полиць у цьому перегляді. Відкрийте сторінку на claude.ai, увійшовши в акаунт.</div>';return}
+ const timer=setTimeout(()=>{const l=document.getElementById('loading');if(l)l.textContent='Дані поки не завантажилися. Перевірте з’єднання — сторінка оновиться сама.'},10000);
+ const done=()=>{if(state.ready.b&&state.ready.i)clearTimeout(timer);render()};
+ const fail=()=>{clearTimeout(timer);app.innerHTML='<div class="empty">Не вдалося завантажити полиці. Оновіть сторінку трохи пізніше.</div>'};
+ db.collection('books').onSnapshot(s=>{state.books=s.docs.map(d=>({id:d.id,...d.data()}));state.ready.b=true;done()},fail);
+ db.collection('items').onSnapshot(s=>{state.items=s.docs.map(d=>({id:d.id,...d.data()}));state.ready.i=true;done()},fail);
+ db.doc('meta/hub').onSnapshot(s=>{state.meta=s.exists?s.data():{};render()},()=>{});
+})();
+</script>
+</body>
+</html>
